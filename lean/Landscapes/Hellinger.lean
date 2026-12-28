@@ -34,7 +34,7 @@ theorem hellSq_le_one (p q : ι → ℝ) : hellSq p q ≤ 1 := by
 theorem hell_nonneg (p q : ι → ℝ) : 0 ≤ hell p q := Real.sqrt_nonneg _
 
 theorem hell_le_one (p q : ι → ℝ) : hell p q ≤ 1 := by
-  unfold hell; rw [Real.sqrt_le_one_iff]; exact hellSq_le_one p q
+  exact Real.sqrt_le_one.mpr (hellSq_le_one p q)
 
 theorem hell_sq {p q : ι → ℝ} (hp : IsLaw p) (hq : IsLaw q) : hell p q ^ 2 = hellSq p q :=
   Real.sq_sqrt (hellSq_nonneg hp hq)

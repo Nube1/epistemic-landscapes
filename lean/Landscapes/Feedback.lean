@@ -11,7 +11,7 @@ theorem stability_interval {κ l c s : ℝ} (hl : 0 < l) (hc : 0 < c) :
   rw [div_lt_iff₀ (by positivity), lt_div_iff₀ (by positivity)]
   constructor
   · rintro ⟨h1, h2⟩
-    have := pos_of_mul_pos_of_pos_left h1 hl.le
+    have := (mul_pos_iff_of_pos_left hl).mp h1
     constructor <;> nlinarith
   · rintro ⟨h1, h2⟩
     constructor

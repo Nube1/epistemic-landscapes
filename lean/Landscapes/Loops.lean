@@ -49,7 +49,8 @@ theorem ring_edges :
   have h := root_lower
   unfold hellSq R0 R1 R2 R3
   simp only [aff4, s1, s2, s1', s2', s3, s3', s4]
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_, ?_⟩ <;> norm_num <;> linarith
+  generalize √(0.21:ℝ) = q at *
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_, ?_⟩ <;> norm_num at * <;> linarith
 
 /-- All four models are equally adequate for the uniform law, so they enter the adequacy filtration together. -/
 theorem ring_same_adequacy :

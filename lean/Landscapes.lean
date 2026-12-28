@@ -5,3 +5,8 @@ import Landscapes.Risk
 import Landscapes.Loops
 import Landscapes.Numbers
 import Landscapes.Feedback
+import Landscapes.Scale
+import Landscapes.Layers
+import Landscapes.Merge
+import Landscapes.Barriers
+import Landscapes.Correlation

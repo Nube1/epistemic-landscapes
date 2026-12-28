@@ -51,6 +51,7 @@ theorem tilt_sum {p : ι → ℝ} (hp : ∀ i, 0 < p i) (z : ι → ℝ) (s : �
   rw [← Finset.sum_div]
   exact div_self (partition_pos hp z s).ne'
 
+omit [Nonempty ι] in
 theorem tilt_zero {p : ι → ℝ} (h1 : ∑ i, p i = 1) (z : ι → ℝ) : tilt p z 0 = p := by
   funext i; simp [tilt, h1]
 

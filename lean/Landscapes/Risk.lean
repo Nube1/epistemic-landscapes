@@ -118,7 +118,7 @@ theorem sharp_envelope {q s ε : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (hs0 : 0 �
     q ≤ Real.sin (min (Real.pi / 2) (Real.arcsin √s + Real.arccos (1 - ε ^ 2))) ^ 2 := by
   have hrt : ∀ x : ℝ, 0 ≤ x → x ≤ 1 → Real.sin (Real.arcsin √x) = √x ∧ Real.cos (Real.arcsin √x) = √(1 - x) := by
     intro x hx0 hx1
-    have a : √x ≤ 1 := by rw [Real.sqrt_le_one_iff]; exact hx1
+    have a : √x ≤ 1 := Real.sqrt_le_one.mpr hx1
     refine ⟨Real.sin_arcsin (by linarith [Real.sqrt_nonneg x]) a, ?_⟩
     rw [Real.cos_arcsin, Real.sq_sqrt hx0]
   obtain ⟨sq, cq⟩ := hrt q hq0 hq1
