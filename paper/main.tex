@@ -1,0 +1,777 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype,hyperref,natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Hdist}{d_{\mathrm H}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\PD}{\operatorname{Dgm}}
+\newcommand{\VR}{\operatorname{VR}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Pstar}{P^{\ast}}
+\title{Persistent Homology of Epistemic Landscapes:\\ Model Monoculture and Performative Drift in Financial Markets}
+\author{Ronald R. Mahomane$^{1}$ \and Samuel M. Nuugulu$^{2}$ \and Johnny Mahlangu$^{1}$}
+\date{\small $^1$Faculty of Health Sciences, University of the Witwatersrand, Johannesburg, South Africa\\
+$^2$Department of Computing, Mathematical \& Statistical Sciences, University of Namibia, Namibia\\[4pt]
+26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A financial market may settle on accurate forecasting models and lose variety among its forecasts at the same time. This paper gives a way of measuring that loss. We treat competing models as probability laws on a common outcome space, weight them by Bayesian evidence, and measure the distance between them with the Hellinger metric. Our main measure, posterior-weighted component diversity, is the expected scale at which two models drawn at random from the posterior become connected. It can be computed exactly from a minimum spanning tree, does not change when a model is duplicated under another name, and is stable when the models or their weights change slightly. Selection by evidence does not always lower it. We show that diversity falls exactly when the models gaining weight are those closest to the rest, that it can rise while a wrong incumbent is being replaced, and that it must fall once the leading model holds enough weight. We also prove stability of the persistence diagrams of the model landscape when the data law drifts, and a local stability boundary for a system in which use of a model changes the data. Diversity limits how much can be gained by averaging forecasts, however no level of diversity by itself bounds the probability of a loss. Seven synthetic experiments illustrate the results. In one of them the mean pairwise distance detects concentration on similar models with fewer observations than component diversity does. In an example with daily S\&P 500 returns from 1993 to 2022, eight forecasting models were far apart in late 2008 and in March 2020, at times when the evidence placed almost all weight on a few that were nearly alike. The weights describe evidence and not the use of the models by investors, and in this example we find no clear sign that low diversity was followed by larger falls in the index.
+\end{abstract}
+\noindent\textbf{Keywords:} epistemic arbitrage; persistent homology; information geometry; Bayesian model selection; model performativity; systemic risk.\\
+\textbf{JEL classification:} C11, C14, G11, G14, G17.
+
+\section{Introduction}
+Forecasts in a financial market are inputs to capital allocation, pricing, hedging and risk limits. A collection of competing models may look diverse by label, architecture or posterior weight while producing nearly identical conditional distributions. When many participants rely on such models, errors can become correlated and alternative descriptions of the distribution can be scarce. The losses of quantitative equity funds in August 2007 are consistent with the forced sale of similarly built portfolios \citep{khandani}, and models of overlapping portfolios show how common holdings pass losses from one institution to another \citep{caccioli}. \citet{haldane} observe that instruments meant to serve individual institutions spread before the financial crisis with little attention to the stability of the system as a whole. Accuracy is therefore only one of the questions to ask of a set of models. We also need to know whether the plausible forecasts are distinct from one another, and whether their use alters the distribution being forecast.
+
+We address this question using a finite dictionary of predictive probability laws on a common outcome space. Bayesian weights encode relative predictive evidence. Hellinger geometry encodes differences between the laws, and persistent connectivity measures how they coalesce at increasing similarity scales. We call concentration of posterior or deployment mass among geometrically similar forecasts \emph{model monoculture}. The term follows \citet{kleinberg}, who show that when many decision makers adopt one algorithm the quality of their decisions taken together can fall, even if that algorithm is the most accurate for each of them alone. Their setting is the ranking of candidates; ours is the distance between probability forecasts. Evidence of monoculture is distinct from evidence of poor calibration, a common realised market exposure, or systemic fragility. Where the difference matters we write \emph{epistemic} monoculture for concentration of evidence weights and \emph{deployment} monoculture for concentration of the capital or decisions that rest on the models. This distinction is important because even a diversified forecast dictionary can omit a consequential tail event.
+
+\subsection{Related literature and gap}
+Three bodies of research motivate the framework. First, market-selection models study how relative performance changes wealth shares \citep{blume}. In complete markets selection favours traders with accurate beliefs \citep{sandroni}, however this can fail when markets are incomplete \citep{blumeb}. The prequential approach judges a model by its sequence of one-step forecasts \citep{dawid}, and proper scoring rules distinguish probabilistic forecast quality from realised investment returns \citep{gneiting}. \citet{mahomane} articulate epistemic arbitrage, a financial selection mechanism in which superior predictive models attract weight and deployment can alter their environment. \citet{perdomo} formalise performative prediction as a distribution-response mechanism. The idea that a model can change what it describes is older in economics. \citet{lucas} argued that estimated relations shift when policy built on them changes, \citet{mackenzie} documents how option pricing theory altered the markets it described, and \citet{mcleanpontiff} find that return predictors weaken after publication. \citet{brock} study a market in which traders switch between forecasting rules according to past performance, and show that such switching can destabilise prices. The present paper independently specifies its learning and feedback equations, including their probabilistic and dynamical assumptions: it does not require any results from those articles to be accepted without proof.
+
+Second, hierarchical clustering represents multiscale connectivity through ultrametrics \citep{carlssonmemoli}; similarity-sensitive diversity accounts for both weights and pairwise differences \citep{leinster}. The weighted mean distance between two random draws is the quadratic entropy of \citet{rao}, and \citet{pavoine} show that this index is best behaved when the distances are ultrametric. Persistent homology \citep{edelsbrunner,zomorodian} generalises connectivity to higher-dimensional structures and supplies stable summaries across filtration values \citep{cohenstability,bubenik,chazal}. We combine posterior probability mass, distances between predictive laws and the whole of the zero-dimensional filtration in one measure, which differs from both label entropy and unweighted barcode lengths. We state precisely how this functional relates to quadratic diversity and single linkage; neither of those established constructions is claimed as new in isolation.
+
+Third, topological financial analytics often analyse realised return clouds, not the space of predictive laws. \citet{gidea} study persistence landscapes around financial crises, while \citet{mantegna} studies asset-correlation hierarchies and \citet{onnela} find that the spanning tree of stock correlations shrinks during crashes. A topology of predictive distributions answers a different question, because its vertices are models rather than assets or observations. This distinction permits separate measures of model geometry and observed market dependence and avoids equating an increase in jump frequency with an increase in loop persistence.
+
+\subsection{Contributions and scope}
+The paper contributes six linked results. (i) Finite-sample Bayesian selection under bounded conditional log likelihood ratios gives a nonasymptotic bound on posterior mass (Section~\ref{sec:learning}). (ii) An adequacy-filtered model complex has an explicit Hellinger and KL stability bound, and a long finite bar has a stated meaning: it measures how poor a model must be passed through on the way to a better one (Section~\ref{sec:barriers}). (iii) Integrated posterior-weighted component diversity has an exact merge-tree representation, duplication invariance and stability under both fixed and varying dictionaries, and we give the exact condition under which selection lowers it (Sections~\ref{sec:component} to \ref{sec:concave}). (iv) An explicit endogenous feedback model gives a local stability criterion and connects deployment dynamics to geometric diversity (Section~\ref{sec:endogenous}). (v) A sharp event-probability envelope establishes what stress-law coverage can guarantee about losses, and two further results state what diversity adds and what it cannot add (Section~\ref{sec:loss}). (vi) Controlled synthetic experiments illustrate both positive mechanisms and counterexamples (Section~\ref{sec:experiments}), followed by a market example (Section~\ref{sec:market}) and a prospective empirical design (Section~\ref{sec:prospective}).
+
+The paper is theory-led, and its scope is measurement. Systemic risk is the reason for measuring model monoculture; we do not model the spread of losses through a financial system, and we do not show that low diversity causes them. Epistemic arbitrage is likewise the motivation and not a result: Theorem~\ref{thm:selection} concerns Bayesian weights, and we do not model trading profits or flows of capital. The seven experiments use simulated data. One further example applies the measures to index returns and is descriptive. No result about hedge funds is inferred. The separate mathematical supplement states and proves the supporting results, including finite-sample inference, changing dictionaries, exact merge identities, feedback stability and limits of risk-control claims. Table~\ref{tab:notation} lists the main symbols.
+
+\begin{table}[htbp]\centering
+\caption{Main symbols.}\label{tab:notation}
+\small
+\begin{tabular}{p{.2\linewidth}p{.7\linewidth}}\toprule
+Symbol & Meaning\\\midrule
+\(\Pstar_t\), \(M_i\) & Law of the next outcome at time \(t\); forecast law of model \(i\)\\
+\(\pi_i\), \(w_i\) & Weight of model \(i\) by evidence; weight by use (deployment)\\
+\(\Hdist\), \(\KL\), \(\TV\) & Hellinger distance, KL divergence, total variation distance\\
+\(D_i\) & KL divergence of model \(i\) from the data law, a number for each model\\
+\(\mathcal D(\pi)\), \(\mathcal D_\mathrm{pair}(\pi)\) & Component diversity and mean pairwise distance, one number for the weighted dictionary\\
+\(u_{ij}\) & Scale at which models \(i\) and \(j\) become connected\\
+\(f_t(M_i)\) & Inadequacy of model \(i\): its Hellinger distance from \(\Pstar_t\)\\
+\(\delta\), \(a\) & Similarity threshold between models; adequacy threshold\\
+\(d_B\) & Bottleneck distance between persistence diagrams\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Learning and information-geometric model space}\label{sec:learning}
+\subsection{Epistemic selection and performative drift}
+Let \(\Pstar_t\) be the conditional law of a future return \(X_{t+1}\), given information \(\mathcal F_t\). The finite dictionary is \(\M_t=\{M_{1,t},\ldots,M_{K,t}\}\), with densities \(p_{k,t}\) relative to a common dominating measure \(\mu\); write \(p_t^\ast\) for the DGP density. We assume a common predictive horizon and target, positive priors, finite KL divergences when used, and finite expected log-score differences. The posterior update is
+\begin{equation}
+ \pi_{k,t+1}=\frac{\pi_{k,t}p_{k,t}(X_{t+1})}{\sum_j\pi_{j,t}p_{j,t}(X_{t+1})}.
+ \label{eq:bayes}
+\end{equation}
+Let \(D_{k,t}=\KL(\Pstar_t\Vert M_{k,t})\) be the divergence of \citet{kullback}. Conditional on \(\mathcal F_t\),
+\begin{equation}
+ \E\left[\log\frac{\pi_{j,t+1}}{\pi_{k,t+1}}-
+ \log\frac{\pi_{j,t}}{\pi_{k,t}}\mid\mathcal F_t\right]
+ =D_{k,t}-D_{j,t}.\label{eq:score}
+\end{equation}
+We call this expected log-score difference an epistemic advantage. It is not a guarantee of traded excess return net of costs. The learning equation is sequential: each predictive law is \(\mathcal F_t\)-measurable, and the next observation is drawn from \(\Pstar_t\) conditional on \(\mathcal F_t\). A finite-state complete-claims market provides one explicit interpretation. If agent \(k\) allocates the fraction \(p_{k,t}(x)\) of wealth to a claim paying one unit in state \(x\), at a common strictly positive price \(c_t(x)\), which is the betting rule of \citet{kelly}, realised wealth is \(W_{k,t}p_{k,t}(x)/c_t(x)\). Relative wealth shares therefore obey \eqref{eq:bayes} with weights \(w_{k,t}\) in place of \(\pi_{k,t}\); if the initial weights agree, they coincide at every subsequent date. This identity follows from this specified ideal market, not from an unrestricted trading environment. Transaction costs, incomplete markets, borrowing constraints and heterogeneous allocation rules can break it. Outside the stylised market, posterior weights and deployment weights must be measured separately.
+
+\begin{theorem}[Finite-sample selection]\label{thm:selection}
+Let \(K\geq2\), all initial weights be positive, and suppose a distinguished label \(k^\star\) satisfies, for \(k\ne k^\star\) and each epoch \(t<n\),
+\[
+ Z_{k,t+1}=\log\frac{p_{k^\star,t}(X_{t+1})}{p_{k,t}(X_{t+1})}\in[-B,B]\quad\text{a.s.},\qquad
+ \E[Z_{k,t+1}\mid\mathcal F_t]\geq g>0
+\]
+for deterministic \(B>0,g>0\). For \(0<\alpha<1\), with probability at least \(1-\alpha\), simultaneously for all competitors,
+\begin{align}
+ L_n&=ng-B\sqrt{2n\log((K-1)/\alpha)},\\
+ \log\frac{\pi_{k^\star,n}}{\pi_{k,n}}&\geq\log\frac{\pi_{k^\star,0}}{\pi_{k,0}}+L_n\quad(k\ne k^\star),\\
+ \pi_{k^\star,n}&\geq
+ \left[1+\frac{1-\pi_{k^\star,0}}{\pi_{k^\star,0}}e^{-L_n}\right]^{-1}.\label{eq:selectionbound}
+\end{align}
+The theorem permits predictable nonstationary DGPs and predictors provided the gap and boundedness hold.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Iterate posterior odds. Centre each log likelihood ratio by its conditional mean and apply the conditional Hoeffding bound to its martingale-difference sum \citep{hoeffding,azuma}. A union bound over \(K-1\) competitors gives the log-odds lower bound. Summing the corresponding upper bounds on competing odds gives \eqref{eq:selectionbound}. The supplement proves the conditional exponential bound and every step of the argument.
+\end{proof}
+A positive KL gap translates into learning only under adequate observation, support and concentration conditions. This theorem supplies explicit finite-sample sufficient conditions instead of assuming instantaneous selection; for stationary iid predictors, weaker integrability conditions also give an almost-sure log-odds limit by the law of large numbers. When no model in the dictionary is correct, the posterior still concentrates on the models closest to the data law in KL divergence \citep{berk}, so selection by evidence ends in less variety whether or not the surviving model is true.
+
+At the slow timescale consider an illustrative distribution map
+\begin{equation}
+ \Pstar_{t+1}=(1-\lambda_t)\Pstar_t+\lambda_t F(w_t),\quad 0\leq\lambda_t\leq1,
+ \label{eq:feedback}
+\end{equation}
+where \(F\) maps deployment weights \(w_t\) into a law. This is one possible performative map in the sense of \citet{perdomo}; it is not assumed to be identified from prices. Equation \eqref{eq:feedback} alone does not ensure convergence or tracking: the uniform gap in Theorem~\ref{thm:selection} can fail when the best model changes. The mixture form does not mean that the data law moves towards the popular model, because \(F(w)\) can itself lie on the far side of it. Section~\ref{sec:endogenous} specifies such an \(F\) and derives its stability boundary for any rates of learning and drift, without assuming that one is much faster than the other. A structural change in \(P^\ast_t\) need not be endogenous.
+
+\subsection{Hellinger geometry}\label{sec:hellinger}
+Define
+\begin{equation}
+ \Hdist(P,Q)=\left(\frac12\int(\sqrt p-\sqrt q)^2\,d\mu\right)^{1/2}
+ =\sqrt{1-\int\sqrt{pq}\,d\mu}\in[0,1].
+ \label{eq:h}
+\end{equation}
+This is a metric on probability laws, independent of the common dominating measure; identical laws with different labels have zero distance. The square-root density map embeds laws in a Hilbert sphere. Its relations to total variation, KL divergence and other metrics are collected by \citet{gibbs}. Under differentiability in quadratic mean for a parametric family with Fisher information \(I(\theta)\) \citep{vaart},
+\[
+ \Hdist^2(P_\theta,P_{\theta+h})=\tfrac18 h^\top I(\theta)h+o(\|h\|^2).
+\]
+The local information geometry does not imply global equality of KL and Hellinger rankings. For \(P=(0.9,0.1)\), \(Q=(0.7,0.3)\), \(R=(0.99,0.01)\), KL divergences from \(P\) are 0.1163 and 0.1445, whereas the Hellinger distances are 0.1819 and 0.1564. KL prefers \(Q\) while Hellinger prefers \(R\). We retain KL as the learning criterion, because it is what the log score estimates, and use Hellinger for geometry, because it is a metric. The weighted measures below therefore depend on two choices, the scoring rule that sets the weights and the distance between laws. Another scoring rule would give other weights. The theorems on \(\mathcal D\) hold for any weights, however they were obtained.
+
+\subsection{Two filtrations}
+For a fixed dictionary and similarity threshold \(\delta\in[0,1]\), define
+\begin{equation}
+ K_\delta=\VR(\M,\Hdist,\delta)
+ =\{\sigma\subseteq\M:\max_{i,j\in\sigma}\Hdist(M_i,M_j)\leq\delta\}.
+\end{equation}
+At time \(t\), put \(f_t(M_i)=\Hdist(\Pstar_t,M_i)\) and extend the function to simplices by \(f_t(\sigma)=\max_{i\in\sigma}f_t(M_i)\). The adequacy filtration is
+\begin{equation}
+ K_{\delta,a}(t)=\{\sigma\in K_\delta:f_t(\sigma)\leq a\},\qquad
+ a\in[0,1].\label{eq:filtration}
+\end{equation}
+We use ordinary simplicial homology over \(\mathbb F_2\). At levels \(a\geq1\) the filtration is held fixed, so surviving intervals have infinite death; they are distinguished from the finite intervals used in landscape summaries. \(\PD_q(f_t;K_\delta)\) denotes the persistence diagram in degree \(q\), and \(d_B\) is its bottleneck distance: the infimum over bijections (including diagonal copies) of the maximum \(L^\infty\) endpoint displacement, with essential intervals matched to essential intervals.
+Degree zero describes connected basins of relatively adequate models, and Proposition~\ref{prop:longbar} states what the length of a bar means. A degree-one class of the model complex would be a ring of at least four models, each similar to its neighbours, with no model similar to all of them. It would show a gap in the dictionary and not a missing economic mechanism. Such classes can occur in both filtrations, and the supplement gives an example with four models. No result or experiment in this paper uses them. The loops in Section~\ref{sec:observable-main} belong to a third construction, the Rips complex of a cloud of lagged returns, whose points are observations and not models. At \(\delta=1\), each nonempty adequacy level is a simplex; at \(\delta=0\), distinct laws are isolated. Intermediate scales can be informative, and a scale grid should be reported.
+
+We distinguish the adequacy filtration (varying \(a\) at fixed \(\delta\)) from the full similarity filtration (varying \(\delta\) on the dictionary). The former responds to DGP drift even if models are fixed; the latter does not. They answer different questions. The first asks how the models are placed around the current data law, and the second how varied the weighted models are among themselves. Our main measure uses the second, and we do not merge the two into one index. The unrestricted Bayesian mixture simplex does not automatically create interesting topology: for \(\bar M_\pi=\sum_i\pi_i M_i\), squared Hellinger distance \(\Hdist^2(P,\bar M_\pi)\) is convex in \(\pi\) by concavity of the square root. Its exact nonempty sublevel sets are convex and contractible. Nonconvex constraints or a different filtration are needed for higher homology.
+
+\subsection{Why the geometry is not built from scores}
+It is tempting to place models on a line by their estimated divergences \(D_i=\KL(\Pstar\Vert M_i)\) and to study the distances \(|D_i-D_j|\). This discards what the geometry is meant to record. First, laws that differ can be equally wrong. With \(\Pstar=(.5,.5)\), the laws \((.8,.2)\) and \((.2,.8)\) have the same divergence, so their distance on the line is zero, while their Hellinger distance is .447 and they imply opposite forecasts. Secondly, points on a line have no degree-one persistence, as Section~\ref{sec:observable-main} explains, so any index of loops computed from scores is zero whatever the data. Distances must therefore be taken between the predictive laws themselves. Scores remain the right basis for the posterior weights, because comparing two models by their log scores in \eqref{eq:score} does not require the unknown entropy of \(\Pstar\).
+
+\section{Stability and epistemic switching barriers}\label{sec:barriers}
+\begin{theorem}[Epistemic--topological stability]\label{thm:stable}
+On a fixed finite complex \(K_\delta\), for all \(q,s,t\),
+\begin{align}
+ d_B(\PD_q(f_t;K_\delta),\PD_q(f_s;K_\delta))
+ &\leq\Hdist(\Pstar_t,\Pstar_s)\\
+ &\leq\sqrt{1-e^{-\KL(\Pstar_t\Vert\Pstar_s)/2}}
+ \leq\sqrt{\KL(\Pstar_t\Vert\Pstar_s)/2}.\label{eq:stable}
+\end{align}
+When the directed KL divergence is infinite, the Hellinger bound remains valid.
+\end{theorem}
+\begin{proof}
+At each vertex the reverse triangle inequality yields
+\(\left|f_t(M_i)-f_s(M_i)\right|\leq\Hdist(\Pstar_t,\Pstar_s)\).
+Taking maxima preserves this inequality on simplices. The lower-star filtrations are interleaved by shifts of this size; applying bottleneck stability on the fixed finite complex gives the first inequality \citep{cohenstability,proximity}. Essential classes match essential classes in the extended bottleneck convention. For finite KL, Jensen's inequality applied to \(\E_P \exp[-\tfrac12\log(p/q)]\) implies \(\int\sqrt{pq}\,d\mu\geq e^{-\KL(P\Vert Q)/2}\). Equation \eqref{eq:h} and \(1-e^{-x}\leq x\) give the remaining inequalities.
+\end{proof}
+The bounds run in one direction. A small KL divergence forces the diagrams to be close, however close diagrams do not imply a small KL divergence, which can be infinite between laws at a small Hellinger distance.
+
+\begin{corollary}[Performative drift]\label{cor:drift}
+Under \eqref{eq:feedback}, on a fixed dictionary,
+\[
+ d_B(\PD_q(t+1),\PD_q(t))
+ \leq\sqrt{\lambda_t}\,\Hdist(F(w_t),\Pstar_t)\leq\sqrt{\lambda_t}.
+\]
+Moreover if \(\Hdist(\Pstar_t,\Pstar_s)\leq L|t-s|\), the diagram path is \(L\)-Lipschitz in bottleneck distance.
+\end{corollary}
+\begin{proof}
+Squared Hellinger distance is convex in either law by concavity of the square root. Apply convexity to the mixture in \eqref{eq:feedback}, then Theorem~\ref{thm:stable}. The Lipschitz claim follows directly.
+\end{proof}
+A continuous family of diagrams can be represented by persistence vineyards \citep{vineyard}. The theorem bounds bottleneck motion, not the derivative of every chosen labelled bar through a tie. Empirical diagram velocity must also account for estimation error, for which \citet{fasy} give confidence sets in the case of sampled point clouds.
+
+\begin{proposition}[Joint adequacy and similarity stability]\label{prop:bi}
+For matched dictionaries at \(t,s\), assume
+\(\max_i\Hdist(M_{i,t},M_{i,s})\leq\eta\) and
+\(\Hdist(\Pstar_t,\Pstar_s)\leq\epsilon\). Then
+\[
+ K_{\delta,a}(t)\subseteq K_{\delta+2\eta,a+\epsilon+\eta}(s),
+\]
+and reciprocally (thresholds exceeding one are permitted). If all pairwise distances at \(t\) are more than \(2\eta\) from the fixed \(\delta\), then the two fixed-scale complexes coincide and the one-parameter bottleneck bound is \(\epsilon+\eta\).
+\end{proposition}
+\begin{proof}
+The triangle inequality bounds the difference of each matched edge length by \(2\eta\), and each vertex value by \(\epsilon+\eta\). Both inclusions follow. Under the margin condition, edge membership and hence flag-complex membership cannot change. Apply Theorem~\ref{thm:stable}'s uniform-function argument.
+\end{proof}
+When models appear or disappear, a correspondence or an explicitly dynamic complex is required; the fixed-complex theorem alone is insufficient. General stability of geometric complexes is developed by \citet{chazal}.
+
+\subsection{Finite H0 classes and the elder rule}
+Let \(G_\delta\) be the one-skeleton of \(K_\delta\). For connected vertices define the adequacy barrier
+\begin{equation}
+ B_t(i,j)=\min_{\gamma:i\leadsto j}\max_{v\in\gamma} f_t(v),\label{eq:barrier}
+\end{equation}
+minimising over graph paths. It equals the first adequacy level at which the vertices connect, and is not a monetary switching cost.
+\begin{proposition}[Minimax death time]\label{prop:minimax}
+Assume distinct vertex filter values. For any local minimum \(i\) other than its full component's lowest vertex, the finite degree-zero bar born at \(f_t(i)\) dies at
+\[
+ d_t(i)=\min_{j:f_t(j)<f_t(i)}B_t(i,j),\qquad
+ \ell_t(i)=d_t(i)-f_t(i),
+\]
+where the minimum is over accessible vertices. A minimum with no accessible lower vertex yields an essential bar.
+\end{proposition}
+\begin{proof}
+The component of \(i\) contains an earlier-born vertex at level \(a\) exactly when a path to a vertex \(j\) with lower value exists using only vertices of value at most \(a\). Minimising this level over paths and such vertices gives \(d_t(i)\). The elder rule \citep{edelsbrunner} absorbs the later-born component at that merger. If no such vertex exists, its interval is essential.
+\end{proof}
+At ties the barcode multiplicity is well defined, but assigning a surviving class to a specific label requires a tie-breaking convention. Our code lets the model listed first survive; bar lengths do not depend on this.
+
+\begin{proposition}[Meaning of a long bar]\label{prop:longbar}
+Let model \(i\) carry a finite bar born at \(f_t(i)\) with death \(d_t(i)\) and length \(\ell=d_t(i)-f_t(i)>0\).
+\begin{enumerate}
+\item Every sequence of models that starts at \(i\), ends at a more adequate model and moves by steps of at most \(\delta\) contains a model \(M\) with \(\Hdist(\Pstar_t,M)\geq d_t(i)\), and hence with \(\KL(\Pstar_t\Vert M)\geq-2\log(1-d_t(i)^2)\).
+\item If \(\Hdist(\Pstar_t,\Pstar_s)\leq\epsilon<\ell/2\), the diagram at \(s\) has a finite bar of length at least \(\ell-2\epsilon\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The first statement is the definition of the barrier in \eqref{eq:barrier} together with \(\Hdist^2\leq1-e^{-\KL/2}\) from \eqref{eq:stable}. For the second, Theorem~\ref{thm:stable} gives a matching of cost at most \(\epsilon\). A bar of length \(\ell>2\epsilon\) is too long to be matched to the diagonal, so it is matched to a finite bar whose endpoints each differ by at most \(\epsilon\).
+\end{proof}
+A long bar therefore marks a rival that is separated from better models. A user who changes models only in small steps, for example because each change must be approved against the model in force, would have to accept a worse model on the way, and the first statement gives a floor on its expected log-score loss. The second says that small drift in the data cannot remove the bar.
+
+\begin{proposition}[Conditional basin contraction]\label{prop:contract}
+On a time interval where a finite bar retains its birth vertex and death barrier, suppose \(f_t(i)\) and \(d_t(i)\) are absolutely continuous. Then \(\dot\ell_t(i)=\dot d_t(i)-\dot f_t(i)\) almost everywhere. If \(\dot d_t(i)\leq\dot f_t(i)\) almost everywhere, \(\ell_t(i)\) is nonincreasing.
+\end{proposition}
+\begin{proof}
+Differentiate the difference of absolutely continuous functions and integrate.
+\end{proof}
+Consequently alpha decay does not imply basin contraction without an additional link between the changing KL gap and the two moving Hellinger landmarks. The dominant global-minimum class is essential and does not collapse to a finite bar on the diagonal. A switch of the elder class is not necessarily a switch of the KL-optimal model or actual capital shares. A causal feedback cycle also requires a specified map \(F\).
+For an explicit counterexample, choose
+\(M_1=(.64,.35,.01)\), \(M_2=(.49,.255,.255)\), \(M_3=(.64,.01,.35)\) and \(\delta=0.4\). The graph is a path with edges \(\{1,2\}\) and \(\{2,3\}\). When the reference law is \(M_1\), there is no positive finite \(H_0\) bar. At reference law \(P'=(.98,.011,.009)\), the KL advantage of \(M_1\) over \(M_3\) declines from 1.20882 to 0.00711 but the longest finite bar rises from zero to 0.07799. This follows directly from \eqref{eq:barrier}; the supplement provides the full distance and divergence calculations.
+
+The reason is visible in the numbers. Under \(P'\) the first outcome has probability .98. Models \(M_1\) and \(M_3\) both give it .64 and become almost equally adequate, while the model between them, \(M_2\), gives it only .49 and becomes the worst of the three. The rivals draw level and the step between them becomes more costly, so the bar grows. The lesson is that a bar measures the separation of rivals and not the quality of the leading model. It misleads if it is read as a measure of quality, and it should be reported with the values \(f_t(M_i)\), which do measure quality.
+
+\section{Geometric epistemic humility and risk control}
+\subsection{Posterior-weighted component diversity}\label{sec:component}
+For the full similarity complex at scale \(r\), let \(\mathcal C_r\) be the components of its graph and \(m_C=\sum_{i\in C}\pi_i\), with \(\sum_i\pi_i=1\). Define
+\begin{equation}
+ C_r(\pi)=1-\sum_{C\in\mathcal C_r} m_C^2,\qquad
+ \mathcal D(\pi)=\int_0^1 C_r(\pi)\,dr.\label{eq:diversity}
+\end{equation}
+\(C_r\) is the probability that two independent posterior draws belong to different components at scale \(r\). The integrated index is dimensionless and uses every Hellinger scale. There is no cutoff in the scale. The index is nevertheless conditional on the dictionary, whose choice is a modelling decision of the first importance: adding or removing a model can change it, within the limits of Theorem~\ref{thm:correspond}. The weights may be evidence weights or deployment weights, and Theorems~\ref{thm:div} to \ref{thm:concave} hold for both. The construction connects persistent connectivity with similarity-sensitive diversity \citep{leinster}. Theorem~\ref{thm:div} shows that it is the quadratic entropy of \citet{rao} with the single-linkage distance as the dissimilarity.
+
+\begin{theorem}[Ultrametric representation and duplicate invariance]\label{thm:div}
+For the full dictionary let
+\[
+ u_{ij}=\min_{\gamma:i\leadsto j}\max_{(v,w)\in\gamma}\Hdist(M_v,M_w),\quad u_{ii}=0.
+\]
+Then \(u\) is a pseudoultrametric and
+\begin{equation}
+ \mathcal D(\pi)=\sum_{i,j}\pi_i\pi_j u_{ij}.\label{eq:identity}
+\end{equation}
+This quantity is invariant to replacing any model by identical copies whose weights sum to the original weight. If the dictionary diameter tends to zero, \(\mathcal D\) tends to zero regardless of label entropy.
+\end{theorem}
+\begin{proof}
+Concatenating paths yields \(u_{ij}\leq\max(u_{ik},u_{kj})\), and symmetry and nonnegativity follow from metric symmetry and nonnegativity. The vertices \(i,j\) are disconnected at scale \(r\) precisely if \(u_{ij}>r\); thus \(C_r=\sum_{ij}\pi_i\pi_j\mathbf1\{u_{ij}>r\}\). Integrating the finite sum yields \eqref{eq:identity}. Copies have mutual distance zero and identical distances to every other model. Paths through copies can be replaced by paths through the original law, so original minimax distances are unchanged. Grouping masses proves invariance. Finally \(0\leq\mathcal D\leq\operatorname{diam}(\M)\) because direct edges are available paths.
+\end{proof}
+
+\begin{theorem}[Joint stability of weighted diversity]\label{thm:divstable}
+For matched dictionaries with \(\max_i\Hdist(M_i,M_i')\leq\eta\) and weights \(\pi,\pi'\),
+\[
+ |\mathcal D(\pi)-\mathcal D'(\pi')|
+ \leq2\eta+2\TV(\pi,\pi'),\qquad
+ \TV(\pi,\pi')=\tfrac12\sum_i|\pi_i-\pi_i'|.
+\]
+\end{theorem}
+\begin{proof}
+Matched edge lengths change by at most \(2\eta\), and so do the maximum along any path and its minimum over paths. The change in \eqref{eq:identity} at fixed weights is bounded by \(2\eta\). For fixed distances, \(u_{ij}\in[0,1]\); the difference in expectations under \(\pi\otimes\pi\) and \(\pi'\otimes\pi'\) is at most their total variation distance, bounded by \(2\TV(\pi,\pi')\). Combine the bounds.
+\end{proof}
+Report also the direct weighted mean Hellinger distance \(\mathcal D_\mathrm{pair}=\sum_{ij}\pi_i\pi_j\Hdist(M_i,M_j)\). Since \(u_{ij}\leq\Hdist(M_i,M_j)\), we have \(\mathcal D\leq\mathcal D_\mathrm{pair}\). Their gap reflects single-linkage chaining: intermediate models, even with zero posterior mass, may connect distant high-weight models. Both summaries are informative; posterior-mass trimming is a sensitivity analysis, not part of the primary definition.
+
+\subsection{Merge-tree representation and changing dictionaries}
+\begin{theorem}[Posterior-weighted merge identity]\label{thm:merge}
+Run Kruskal's algorithm \citep{kruskal} on the complete Hellinger graph. At a merger of disjoint components \(A,B\) at edge length \(e\), let their accumulated posterior masses be \(m_A,m_B\). Then
+\begin{equation}
+ \mathcal D(\pi)=2\sum_{\text{mergers }(A,B,e)} e\,m_A m_B .\label{eq:merge}
+\end{equation}
+The formula is independent of tie order. If \(d_{\max}\) is the dictionary diameter,
+\[
+ 0\leq\mathcal D(\pi)\leq d_{\max}\bigl(1-\textstyle\sum_i\pi_i^2\bigr)
+ \leq 2d_{\max}(1-\pi_{k^\star}).
+\]
+Moreover \(\mathcal D=0\) exactly when the positive-weight models define one predictive law.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Each ordered pair of distinct vertices first connects at its minimax distance; a binary merger records cross-pairs of total mass \(2m_A m_B\). Summing over mergers gives \eqref{eq:merge}. Simultaneous edges can be processed in any order because each pair is charged at the same level. The inequalities follow from the pair sum representation and \(1-\pi_{k^\star}^2\leq2(1-\pi_{k^\star})\). A finite dictionary of distinct laws has positive distance between its distinct zero-distance equivalence classes. Full details and complexity are in the supplement.
+\end{proof}
+That the minimum spanning tree holds all the information in a single-linkage clustering is due to \citet{gower}. The theorem adds the posterior masses and so turns the tree into a formula for \(\mathcal D\). The cost is modest. With \(K\) models the distances take \(O(K^2)\) evaluations and the tree \(O(K^2\log K)\) time, and our code handles 1,000 models with 66 outcomes in under a second on one processor.
+
+The finite-sample posterior bound in Theorem~\ref{thm:selection} now also bounds \(\mathcal D\) from above: substitute its lower bound into the last inequality. Hence diversity must vanish in the end if one model keeps its advantage, without any change in the geometry of the dictionary. This is an upper bound and does not say that diversity falls at every step. The next theorem states when it does.
+
+\begin{theorem}[Selection and diversity]\label{thm:direction}
+Fix a dictionary and positive weights \(\pi\). Let \(z_i\) be the log likelihood of model \(i\) on the new data, let \(\pi(s)_i\propto\pi_ie^{sz_i}\) for \(0\leq s\leq1\), so that \(\pi(1)\) is the posterior, and let \(v_i(s)=\sum_j\pi(s)_ju_{ij}\) be the mean distance of model \(i\) from a random draw.
+\begin{enumerate}
+\item The change in diversity is
+\begin{equation}
+ \mathcal D(\pi(1))-\mathcal D(\pi)=2\int_0^1\operatorname{Cov}_{\pi(s)}\bigl(z,v(s)\bigr)\,ds.\label{eq:direction}
+\end{equation}
+\item Suppose the leader \(k^\star\) has \(z_{k^\star}>z_j\) for all \(j\ne k^\star\), and let \(u_-\) and \(u_+\) be the smallest and largest of the \(u_{k^\star j}\), with \(u_->0\) and \(\kappa_u=u_+/u_-\). If
+\[
+ \pi_{k^\star}\geq\frac{\sqrt{1+4\kappa_u^2}-1}{2\kappa_u},
+\]
+then \(\mathcal D(\pi(1))<\mathcal D(\pi)\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof sketch]
+Along the path \(\dot\pi_i=\pi_i(z_i-\bar z)\), and differentiating \eqref{eq:identity} gives twice the covariance. For the second part, the ultrametric inequality gives \(u_{jk}\leq u_+\) for all pairs, so \(\mathcal D<u_+(1-\pi_{k^\star}^2)\), while \(v_j\geq\pi_{k^\star}u_-\) for each competitor. Above the stated weight every competitor is therefore farther from the rest than average. Since the competitors lose weight relative to the leader, the covariance is negative, and the leader's weight only grows along the path. The supplement gives the details.
+\end{proof}
+The first part says that diversity falls when the models that score well are those already close to the rest, and rises when they are distant from it. The threshold in the second part is .618 when all competitors are equally far from the leader, and tends to one as their distances become more unequal. It is sufficient and not necessary; with two models the exact value is one half.
+
+A rise is therefore to be expected when evidence overturns an incumbent. Figure~\ref{fig:direction} takes the three laws of Section~\ref{sec:hellinger}. The data come from \(P\), most of the initial weight (.8) is on the wrong model \(R\), and the weights follow their expected log scores. Diversity rises from .058 to .094 over the first 14 observations, while the weight of the true model grows from .10 to .44, and then falls towards zero. A market that is abandoning a poor model can look more varied for a time, and one that has settled on a good model will look less so.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.9\linewidth]{figures/selection.pdf}
+\caption{Diversity while evidence replaces a wrong incumbent. (a) Weights along the expected log-score path. (b) Component diversity on the same path. The third model is \(Q\).}\label{fig:direction}
+\end{figure}
+
+
+A fixed vertex correspondence is not always realistic when predictive models are introduced or removed. For two finite dictionaries \(X,Y\), let \(R\subset X\times Y\) be a correspondence (both coordinate projections are surjective) of distortion at most \(\xi\):
+\[
+ \sup_{(x,y),(x',y')\in R}|d_X(x,x')-d_Y(y,y')|\leq\xi.
+\]
+Correspondences and couplings of this kind also underlie the Gromov--Wasserstein distances between weighted metric spaces \citep{memoli}. Let \(\Gamma\) couple their weight measures \(\pi,\nu\), with \(\Gamma(R)\geq1-\zeta\). 
+\begin{theorem}[Weighted diversity under dictionary replacement]\label{thm:correspond}
+For Hellinger distances in \([0,1]\),
+\[
+ |\mathcal D_X(\pi)-\mathcal D_Y(\nu)|
+ \leq \min\{1,\xi+2\zeta-\zeta^2\}.
+\]
+\end{theorem}
+\begin{proof}[Proof sketch]
+Lift minimax paths through the correspondence in both directions to obtain \(|u_X(x,x')-u_Y(y,y')|\leq\xi\) for two related pairs. Under two independent draws from \(\Gamma\), both pairs are related with probability at least \((1-\zeta)^2\); elsewhere the discrepancy is bounded by 1. Apply the ultrametric representation. See the supplement for repeated vertices, endpoints and the sharper conditional form.
+\end{proof}
+The correspondence assumption controls structural changes, including model replacement by close laws. A low-weight new bridge can change connectivity sharply if it lacks a close match: single-linkage chaining is a substantive limitation, not resolved merely by using posterior weights.
+
+\subsection{Concavity and a diversity-constrained decision problem}\label{sec:concave}
+\begin{theorem}[Concavity on the posterior simplex]\label{thm:concave}
+For a fixed finite dictionary, \(\mathcal D\) is concave in its weights and strictly concave on the simplex of distinct predictive laws. More precisely, for \(0<\theta<1\),
+\[
+ \mathcal D(\theta\pi+(1-\theta)\nu)-\theta\mathcal D(\pi)
+ -(1-\theta)\mathcal D(\nu)
+ =\theta(1-\theta)\int_0^1\sum_{C\in\mathcal C_r}
+   \big(m_C(\pi)-m_C(\nu)\big)^2\,dr.
+\]
+\end{theorem}
+\begin{proof}[Proof sketch]
+Expand the squared component masses in each \(C_r\) and integrate. If the two weights differ on the quotient by identical laws, the integrand is positive on the interval below the smallest strictly positive distance. See the supplement for the equivalent conditionally negative definite matrix formulation.
+\end{proof}
+Quadratic entropy is known to be well suited to ultrametric distances: \citet{pavoine} prove that its maximum then keeps every category, whereas other distances can remove some. The property itself is therefore not new. The theorem gives the exact size of the concavity gap in terms of component masses and applies it to weights on predictive laws.
+
+Consequently a hypothetical analyst can examine the statistical trade-off between forecast quality and redundancy using the optimisation problem
+\[
+ \max_{\pi\in\Delta_{K-1}}\ \mathcal D(\pi)
+ \quad\text{subject to}\quad \sum_i\pi_i D_i\leq \min_iD_i+\tau,\quad \tau\geq0 .
+\]
+For distinct laws, the feasible set is compact and convex and the continuous strictly concave objective has a unique maximiser. This is an allocation of probability weights to predictive models, not a portfolio of securities; the \(D_i\) would be replaced by carefully estimated or prequential losses for empirical use. The problem is related to the optimal prediction pools of \citet{geweke}, who choose weights to maximise the log score of the mixture and find that several models can keep positive weight where Bayesian weights would select one. Here variety is the objective and accuracy the constraint. If two distinct models have a score gap \(g>0\), the optimal weight of the less adequate one is \(\min\{1/2,\tau/g\}\). This formulation exposes the cost of maintaining diversification of beliefs. It does not guarantee a successful hedge or robust protection from loss.
+ 
+\subsection{Estimation error}
+The DGP is latent. If a categorical law \(P\) on \(m\) outcomes is estimated from \(n\) iid draws by empirical frequencies \(\widehat P\), then
+\begin{equation}
+ \E\,d_H^2(\widehat P,P)\leq\frac{m-1}{2n},
+ \qquad
+ \Pr\left(d_H(\widehat P,P)\leq
+ \min\left\{1,\sqrt{\frac{m-1}{2n\alpha}}\right\}\right)\geq1-\alpha .
+ \label{eq:estimate}
+\end{equation}
+The supplement proves this from the multinomial variance and Markov's inequality, with the exact support size replacing \(m\) when known. Combining error radii for \(P\) and \(M_i\) by a union bound yields a simultaneous interleaving envelope via Proposition~\ref{prop:bi} and a diversity envelope via Theorem~\ref{thm:divstable}. No independence among estimators is needed for that union bound, but the iid sampling condition for \eqref{eq:estimate} must hold individually. Dependent financial observations require other justified concentration or resampling methods, not an iid guarantee.
+
+\subsection{Entropy and monoculture}
+For comparison let \(e_1,\ldots,e_{K-1}\) be the finite MST edge lengths of the full Hellinger dictionary. Truncate the sole essential \(H_0\) bar at \(e_K=1\), put \(q_j=e_j/\sum_l e_l\), and compute
+\[
+ \operatorname{PE}^{(1)}_0=-\sum_{j=1}^{K}q_j\log q_j,\qquad 0\log0=0.
+\]
+Unlike standard scale-invariant persistent entropy \citep{atienza}, this fixed truncation is scale-sensitive: for fixed \(K\), as all distances tend to zero, \(q_K\to1\) and the entropy tends to zero. It is not posterior-weighted and is sensitive to the number and placement of nonidentical models. Our \(\mathcal D\) is the primary measure.
+
+Label entropy \(H(\pi)=-\sum_i\pi_i\log\pi_i\) \citep{shannon} can be made arbitrarily high by distributing mass among identical labelled laws, although \(\mathcal D=0\) in that case. Low geometric diversity can also occur for a genuinely well-calibrated single law. It is therefore a diagnostic of redundancy, not necessarily misspecification.
+
+\subsection{An endogenous two-model system}\label{sec:endogenous}
+A concrete feedback law illustrates when deployment converges and when it destabilises the statistical environment. Let the outcome be binary, with models \(M_+=\mathrm{Bern}(1-a)\), \(M_-=\mathrm{Bern}(a)\), \(0<a<1/2\); let the observed law be \(\mathrm{Bern}(p_t)\). Write \(h_t\) for log deployment odds and \(w_t=(1+e^{-h_t})^{-1}\) for the positive-model weight. Set \(c=\log((1-a)/a)>0\), \(\beta=1/2-a\). Model selection uses a discounted \emph{expected} log-score update, while deployment pulls the DGP away from the popular law:
+\begin{align}
+ h_{t+1}&=(1-\kappa)h_t+c(2p_t-1),\\
+ p_{t+1}&=(1-\lambda)p_t+\lambda\left(\tfrac12-\beta\tanh(h_t/2)\right),
+ \label{eq:dynamical}
+\end{align}
+with \(0<\kappa,\lambda\leq1\). The map is deterministic and represents the expected-score mean field, not the sample path of the stochastic filter \eqref{eq:bayes}. Discounting permits adaptation; negative feedback expresses a simple crowding mechanism, not a fitted model of any actual market. The system is much simpler than that of \citet{brock}, whose traders also choose among forecasting rules by past performance, and it has no price equation. One reading of \eqref{eq:dynamical} is that those who act on the popular forecast trade ahead of the move it predicts. If a share \(\iota\) of the move is lost in this way, the chance of an up move becomes \(\tfrac12-\iota(w-\tfrac12)\), and the law above is the case \(\iota=2\beta\).
+
+\begin{theorem}[Local feedback stability]\label{thm:feedback}
+The unique fixed point of \eqref{eq:dynamical} is \((h,p)=(0,1/2)\). Let
+\[
+ \Delta=(1-\kappa)(1-\lambda)+c\lambda\beta .
+\]
+If \(\Delta<1\), the fixed point is locally asymptotically stable; if \(\Delta>1\), it is unstable. The equality case is not decided by linearisation. At the fixed point diversity is maximal over the possible deployments:
+\[
+ \mathcal D(w_t)=2w_t(1-w_t)d_H(M_+,M_-)
+ =\frac{d_H(M_+,M_-)}{2\cosh^2(h_t/2)} .
+\]
+\end{theorem}
+\begin{proof}[Proof sketch]
+At fixed points \(\kappa h=2c(p-1/2)\) and \(p-1/2=-\beta\tanh(h/2)\) force \(h=0\). The Jacobian has trace \(2-\kappa-\lambda\), determinant \(\Delta\), and the two other Schur conditions are strictly positive. Thus both eigenvalues lie inside the unit circle exactly when \(\Delta<1\). If \(\Delta>1\), at least one eigenvalue lies outside. The two-law representation yields the diversity formula. The supplement derives the Schur conditions, proves local stability and instability, and separates them from any assertion about a global attractor.
+\end{proof}
+The same argument covers other responses. Replace \(\tfrac12-\beta\tanh(h/2)\) by any continuously differentiable \(\varphi(h)\) with \(\varphi(0)=\tfrac12\) and \(\varphi'(0)=-s\). The supplement shows that the fixed point \((0,\tfrac12)\) is locally asymptotically stable if
+\begin{equation}
+ -\frac{\kappa}{2c}<s<\frac{\kappa+\lambda-\kappa\lambda}{2c\lambda},\label{eq:general}
+\end{equation}
+and unstable if \(s\) lies strictly outside this interval. A positive \(s\) means that use of a model weakens it and a negative \(s\) that use confirms it, so both strong crowding and strong herding destabilise the system. For the trading interpretation \(s=\iota/4\), and the upper limit becomes a limit on \(\iota\). These results are local and concern two models. We have no result for larger dictionaries, and nothing here identifies \(\kappa\), \(\lambda\) or \(\iota\) from market data.
+
+\subsection{Stress-law coverage and robust loss control}\label{sec:loss}
+Decisions that must hold for every law near a reference law are studied in robust control \citep{hansensargent} and in robust optimisation, where the neighbourhood is often defined by a divergence, the Hellinger distance among them \citep{bental}. \citet{contmodel} measures model uncertainty by the spread of values across a set of admissible models. We use the same idea for the probability of a single loss event.
+
+A long exposure \(L\geq0\) has one-period wealth \(W'=W(1+LX)\). For threshold \(b\in(0,1]\), let \(A_L=\{LX\leq-b\}\). Let \(\mathcal S\) contain stress laws and define the covered ambiguity set
+\[
+ \mathcal U_\varepsilon=\{P:\exists S\in\mathcal S,\ \Hdist(P,S)\leq\varepsilon\}.
+\]
+\begin{proposition}[One-period robust loss bound]\label{prop:risk}
+If \(\sup_{S\in\mathcal S}S(A_L)\leq\alpha-\sqrt2\,\varepsilon\), \(\alpha\in[0,1]\), and the true law belongs to \(\mathcal U_\varepsilon\), then \(P(A_L)\leq\alpha\). A dispersed posterior over distinct models is neither necessary nor sufficient for this conclusion.
+\end{proposition}
+\begin{proof}
+By Cauchy--Schwarz, the total variation satisfies
+\[
+ \TV(P,S)=\tfrac12\int|\sqrt p-\sqrt s||\sqrt p+\sqrt s|\,d\mu
+ \leq\Hdist(P,S)\sqrt{2-\Hdist^2(P,S)}\leq\sqrt2\,\varepsilon .
+\]
+For a covering \(S\), \(P(A_L)\leq S(A_L)+\TV(P,S)\leq\alpha\).
+Distinct models may all assign excessive probability to the same stress event. Conversely one adequately covering stress law suffices. The bound does not depend on entropy or diversity.
+\end{proof}
+This is a conditional statistical guarantee, not investment advice or a long-run solvency theorem. Over a finite horizon, conditional bounds \(\alpha_t\) given available information imply a union bound on the probability of at least one such event, at most \(\sum_{t\leq T}\alpha_t\). Almost-sure survival over infinitely many periods does not follow: independent repetitions of a fixed positive ruin probability imply eventual ruin almost surely. When \(1+LX\leq0\) is possible, a diffusion approximation to log wealth is not an exact proof of survival.
+
+\begin{theorem}[Sharp Hellinger event envelope]\label{thm:sharp}
+If \(S(A)=s\), \(d_H(P,S)\leq\varepsilon\in[0,1]\), then
+\begin{equation}
+ P(A)\leq \sin^2\!\left(\min\left\{\tfrac{\pi}{2},
+ \arcsin\sqrt{s}+\arccos(1-\varepsilon^2)\right\}\right).
+ \label{eq:sharp}
+\end{equation}
+For \(0<s<1\) this bound is attainable by reweighting the masses of \(A\) and \(A^c\) while retaining the conditional laws of \(S\).
+\end{theorem}
+\begin{proof}[Proof sketch]
+Coarse-graining to the binary event cannot increase Hellinger distance, by Cauchy--Schwarz on \(A\) and its complement. Write event masses as squared sines of angles in \([0,\pi/2]\); their affinity is the cosine of the angle difference. Invert the bound and clip at \(\pi/2\). Reweighting conditional laws gives equality. The supplement provides endpoint cases and the inversion for risk control.
+\end{proof}
+Equation \eqref{eq:sharp} gives a sharp, event-specific alternative to a generic total-variation slack. It is informative only if the stress-law coverage radius is justified. Model diversity itself estimates neither that radius nor the chance of a downturn. The bound is attained by an ordinary law: \(P\) keeps the behaviour of \(S\) inside the event and outside it, and only the event becomes more likely. For \(s=.01\) and \(\varepsilon=.1\) the event probability can rise to .057.
+
+It is natural to ask whether high diversity could tighten this bound, so that coverage and variety together would limit losses. The answer is no.
+\begin{proposition}[Diversity does not tighten the envelope]\label{prop:nogo}
+Let \(0<s<1\), \(0\leq\varepsilon\leq1\) and \(0\leq d<\sqrt{1-s}\). There is a dictionary with equal weights and \(\mathcal D=d\), in which every model gives the event \(A\) probability \(s\), such that the largest value of \(P(A)\) over all laws within \(\varepsilon\) of some model equals the right-hand side of \eqref{eq:sharp}.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Let the models agree on \(A\) and differ only outside it. Their distances can be set to any common value below \(\sqrt{1-s}\), and more models bring \(\mathcal D\) closer to that value. The envelope depends only on \(s\) and \(\varepsilon\).
+\end{proof}
+What diversity does limit is the benefit of averaging. For any event \(A\) let \(e_i=M_i(A)-P(A)\) be the error of model \(i\).
+\begin{proposition}[Diversity and pooled errors]\label{prop:pool}
+For any weights \(\pi\),
+\[
+ 0\leq\sum_i\pi_ie_i^2-\Bigl(\sum_i\pi_ie_i\Bigr)^2\leq\sum_{i,j}\pi_i\pi_j\Hdist^2(M_i,M_j)\leq\mathcal D_\mathrm{pair}(\pi).
+\]
+\end{proposition}
+\begin{proof}
+The middle quantity in the first inequality is the variance of \(e_i\) under \(\pi\), which equals \(\tfrac12\sum_{ij}\pi_i\pi_j(M_i(A)-M_j(A))^2\). Each difference is at most \(\TV(M_i,M_j)\leq\sqrt2\,\Hdist(M_i,M_j)\), and \(\Hdist\leq1\).
+\end{proof}
+The first expression is the gain from using the pooled forecast in place of a single model drawn at random, the decomposition of \citet{krogh}. When \(\mathcal D_\mathrm{pair}\) is near zero the gain is near zero for every event, including the rare ones: the models make the same mistake, and averaging them cannot repair it. This is the sense in which monoculture matters for risk. Variety makes it possible for errors to offset one another and does not ensure that they do. Diversity is thus a diagnostic of concentration in what is believed, and control of losses needs the separate condition on stress-law coverage. The bound uses \(\mathcal D_\mathrm{pair}\) and not \(\mathcal D\), because a chain of intermediate models can make \(\mathcal D\) small while the weighted models remain far apart.
+
+\section{Observable market topology}\label{sec:observable-main}
+\subsection{Delay-space loops}
+For regularly sampled returns \(x_j\), define the lagged cloud
+\[
+ X_t^{(m,\tau)}=\{(x_j,x_{j-\tau},\ldots,x_{j-(m-1)\tau}):j\in W_t\},
+\]
+and compute Euclidean Rips persistence. Sliding windows can capture periodic structure \citep{perea}; a stochastic financial process need not satisfy the hypotheses under which delay coordinates reconstruct a deterministic attractor \citep{takens}. For a diagram of finite intervals \((b_i,d_i)\), the persistence landscape comprises ordered tents \citep{bubenik}. Its squared \(L^2\) norm is exactly
+\begin{equation}
+ \|\Lambda_q\|_2^2=\sum_i(d_i-b_i)^3/12.\label{eq:landscape}
+\end{equation}
+Ordering the tents at any point preserves the sum of squares; each squared tent integrates to its lifetime cubed divided by 12. Essential intervals are excluded. Large outliers can create separation without generating loops, whereas a periodic signal can produce loops without jumps.
+
+The word scalar matters here. The Euclidean Rips complex of returns taken as single numbers, that is of points on a line, has no positive-length degree-one bars: in sorted order the leftmost vertex has a clique of neighbours to its right. Its removal collapses its star onto that clique or removes an isolated component. Induction gives components homotopy equivalent to points. Delay or multivariate clouds avoid this degeneracy, which is why the loop statistic is computed from vectors of three successive returns. The result is about points on a line. It does not say that a filtration with one parameter has no loops.
+
+\subsection{Excursion persistence}
+Use lower-star persistence on the time-ordered path graph of cumulative returns. Finite bars pair a local minimum with the level where it first connects to a lower minimum. The oldest minimum is essential. Define
+\(T_\mathrm{exc}=\sum_{i\,\mathrm{finite}}(d_i-b_i)^2\).
+The statistic can miss a terminal unrecovered drawdown when the global minimum is essential; report maximum drawdown and essential minimum depth separately. Sorting plus union--find computes the finite bars in \(O(n\log n)\) time. Sampling frequency, deterministic trends and window size affect comparability.
+
+\subsection{Correlation compression}
+For standardised nonconstant return vectors over a common window, the correlation distance \(d_{ij}=\sqrt{2(1-\widehat\rho_{ij})}\) is Euclidean distance between centred unit-norm vectors \citep{mantegna}. A generic tail-dependence coefficient need not define a metric. The finite degree-zero Rips death times are MST edge lengths, because Kruskal's algorithm joins components at exactly those scales \citep{gower}. \citet{onnela} follow such trees through time and find that they become more compact around their centre in market crashes.
+
+\begin{proposition}[Correlation compression]\label{prop:corr}
+If all pairwise population correlations equal \(\rho\), for \(N\geq2\) the mean MST edge length is
+\[
+ \overline L_\mathrm{MST}=(N-1)^{-1}\sum_{j=1}^{N-1}e_j=\sqrt{2(1-\rho)} .
+\]
+If all \(\rho_{ij}\geq1-\epsilon\), then \(\overline L_\mathrm{MST}\leq\sqrt{2\epsilon}\).
+\end{proposition}
+\begin{proof}
+Under equicorrelation every edge has identical length and any spanning tree contains \(N-1\) edges. Under the lower bound on correlations each edge is at most \(\sqrt{2\epsilon}\).
+\end{proof}
+Increased correlation is not proof of common model adoption. Measured correlation also rises with volatility when the underlying dependence is unchanged \citep{forbes}. A composite \(J_t=\|\Lambda_{1,t}^\mathrm{delay}\|_2/(\overline L_{\mathrm{MST},t}+\eta_0)\), \(\eta_0>0\), is exploratory: it can increase from denominator compression alone. Report both components and fix scales and regularisation using training data.
+
+\section{Synthetic experiments}\label{sec:experiments}
+\subsection{Design and implementation}
+The experiments run in C++ and Python with fixed seeds (20261226 and 20261227 for the first six, 20261230 for the seventh). All data in the seven experiments are synthetic. Hellinger distances are exact for finite categorical probability vectors. Minimax distances are computed by the Floyd--Warshall update with minimum and maximum in place of addition; lower-star \(H_0\) uses union--find with the elder rule. Return-space \(H_1\) uses the full Euclidean Rips two-skeleton and exact binary boundary reduction \citep{zomorodian}, ordered by filtration value with faces before cofaces. We evaluate \eqref{eq:landscape} directly; no persistence-grid approximation is necessary. Unit assertions check duplicate invariance, the analytic two-law diversity, a four-point square's loop lifetime, trivial scalar \(H_1\), a path's finite lower-star interval and a known MST.
+
+\subsection{Experiment 1: label entropy and geometric redundancy}
+Use 12 equally weighted categorical laws on three outcomes:
+\[
+ M_k=(1/3,1/3,1/3)+r(\cos(2\pi k/12)u+\sin(2\pi k/12)v),
+\quad k=0,\ldots,11,
+\]
+where \(u=(1,-1,0)/\sqrt2\), \(v=(1,1,-2)/\sqrt6\), and \(r\) ranges from 0.001 to 0.34 across 30 equally spaced values. All probabilities are positive. Label entropy is fixed at \(\log12=2.4849\). Table~\ref{tab:div} and Figure~\ref{fig:div} show the geometric measures increase as the dictionary expands. The direct pairwise measure exceeds component diversity because chain-connected intermediate laws lower minimax distances.
+
+\begin{table}[htbp]\centering
+\caption{Equal-weight categorical dictionaries.}\label{tab:div}
+\begin{tabular}{lrrrr}\toprule
+Radius & Shannon entropy & \(\mathcal D\) & \(\mathcal D_\mathrm{pair}\) & \(\operatorname{PE}^{(1)}_0\)\\\midrule
+0.001 & 2.4849 & 0.00029 & 0.00078 & 0.0315\\
+0.340 & 2.4849 & 0.12175 & 0.28986 & 2.0394\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\linewidth]{figures/diversity.pdf}
+\caption{Label entropy remains identical as the model dictionary expands; geometric summaries detect the change. All values use the same posterior weights.}\label{fig:div}
+\end{figure}
+
+\subsection{Experiment 2: a changing adequacy landscape}
+Place 13 categorical models along an arc in the same simplex with radius \(0.30\) and angles equally spaced between \(-1.25\) and \(1.25\) radians. Freeze the dictionary and let \(P_s^\ast=(1-s)M_0+sM_{12}\), \(s=0,0.01,\ldots,1\). Choose \(\delta=0.05720\), the midpoint between the largest adjacent distance and smallest second-neighbour distance, giving a graph path. This is an imposed drift trajectory, not a simulation demonstrating identified endogenous market feedback.
+
+The Hellinger and KL winners disagree at three of 101 epochs. The longest finite \(H_0\) bar reaches 0.01431 at its maximum; at \(s=0.5\) it is 0.00495. Finite bars can appear and disappear while the essential class continues. The experiment therefore shows why a leader's change of label must be distinguished from persistence lifetime and KL advantage (Figure~\ref{fig:landscape}). It does not test a universal contraction law or assign vineyard identities through ties.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.78\linewidth]{figures/landscape.pdf}
+\caption{Fixed model graph and interpolated DGP. Top: endpoint adequacy and longest finite \(H_0\) lifetime. Bottom: winning model indices for Hellinger and KL scores.}\label{fig:landscape}
+\end{figure}
+
+\subsection{Experiment 3: are delay-space loops signatures of jumps?}
+Generate 100 independent windows of 50 observations for each of three processes. The Gaussian reference is \(X_j\sim N(0,1)\). The rare-jump process is \(X_j=(Z_j+6B_j)/\sqrt{2.8}\), with independent \(Z_j\sim N(0,1)\) and \(B_j\in\{-1,0,1\}\) with probabilities \((0.025,0.95,0.025)\). The two processes have the same population variance. The oscillatory comparison is
+\(X_j=(\sqrt2\sin(2\pi j/13+\Phi)+0.15Z_j)/\sqrt{1+0.15^2}\), with \(\Phi\) uniform on \([0,2\pi]\) independently per window. The marginal variance is also one. Use \(m=3,\tau=1\), yielding 48 points per window. Report median and interquartile range (IQR) across independent windows, and the rank AUC for discriminating each alternative from Gaussian using higher scores as evidence of the alternative. The AUC is the probability that a randomly chosen window of the alternative ranks above a randomly chosen Gaussian window \citep{hanley}. It is descriptive, not a trained or externally validated classifier.
+
+\begin{table}[htbp]\centering
+\caption{Return-cloud persistence and conventional baselines. Median [IQR] across 100 synthetic windows per regime.}\label{tab:returns}
+\small
+\begin{tabular}{lrrr}\toprule
+& Gaussian & Rare jumps & Oscillatory\\\midrule
+\(H_1\) landscape norm & 0.0916 & 0.0454 & 0.2176\\
+& [0.0708, 0.1199] & [0.0317, 0.0632] & [0.1815, 0.2477]\\
+Maximum \(|X|\) & 2.396 & 3.963 & 1.602\\
+& [2.195, 2.666] & [3.577, 4.318] & [1.540, 1.656]\\
+Sample excess kurtosis & -0.218 & 5.967 & -1.464\\
+& [-0.501, 0.160] & [4.256, 7.672] & [-1.500, -1.428]\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]\centering
+\caption{Rank AUC against Gaussian windows (larger statistic indicates alternative).}\label{tab:auc}
+\begin{tabular}{lrr}\toprule
+Statistic & Rare jumps & Oscillatory\\\midrule
+\(H_1\) landscape norm & 0.1451 & 0.9688\\
+Maximum \(|X|\) & 0.9295 & 0.0126\\
+Excess kurtosis & 0.9699 & 0.0000\\\bottomrule
+\end{tabular}
+\end{table}
+The result is contrary to a generic jump-loop-increase hypothesis: the rare-jump median is about half the Gaussian median, whereas oscillatory windows have a more than twofold larger median. Higher landscape norms distinguish oscillations in this setting; conventional extremes and kurtosis are more informative for the particular iid jump law (Tables~\ref{tab:returns}--\ref{tab:auc}). Figure~\ref{fig:returns} shows both distributions: the jump windows sit lowest on the loop statistic and highest on the largest return. 
+
+Most of the difference is a matter of scale. A jump makes the variance large, so dividing by \(\sqrt{2.8}\) to equate the variances shrinks the ordinary returns, and it is the ordinary returns that form the loops. Multiplying a cloud by \(c\) multiplies its landscape norm by \(c^{3/2}\), which here predicts a ratio of .46 to the Gaussian value. In 1,000 further windows the medians were .095 for Gaussian returns, .044 for Gaussian returns shrunk by the same factor, .043 for the jump process and .092 for the jump process without the scaling. Jumps themselves therefore have little effect on the loop statistic, and the low values in Table~\ref{tab:returns} come from the scaling. The experiment is a negative control establishing that a loop surge must not be interpreted as a jump-intensity estimator without structural or empirical evidence. Dependence in rebound dynamics may yield different results.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\linewidth]{figures/returns.pdf}
+\caption{Synthetic window distributions. Boxes show IQR and median, whiskers use the conventional 1.5-IQR rule; points outside whiskers are omitted visually but retained in calculation. Rare jumps increase extremes without increasing loop persistence; the lower loop statistic comes mainly from the scaling that equates the variances.}\label{fig:returns}
+\end{figure}
+
+\subsection{Experiment 4: common-factor correlation}
+For \(N=20\) assets and 250 independent observations per correlation setting, simulate \(X_{i,j}=\sqrt{\rho}F_j+\sqrt{1-\rho}\epsilon_{i,j}\), with all factors and errors independent standard normal. Use 20 values of \(\rho\) from 0 to 0.99; calculate sample correlations and the mean MST edge length. The exact population benchmark is \(\sqrt{2(1-\rho)}\). The synthetic estimates exhibit compression near the expected curve (Figure~\ref{fig:corr}). This is a controlled factor model, not evidence of endogenous crowding.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.68\linewidth]{figures/correlation.pdf}
+\caption{Mean correlation-MST edge length in synthetic one-factor samples compared with the exact population equicorrelation curve.}\label{fig:corr}
+\end{figure}
+
+\subsection{Experiment 5: endogenous feedback and stability}
+For the two-model system \eqref{eq:dynamical}, set \(a=0.05\), \(h_0=0.4\), \(p_0=0.52\), and simulate 400 epochs. Compare the two settings in Table~\ref{tab:feedbacksim}. In the stable setting, the calculated spectral radius is below one, the system converges numerically toward \(h=0,p=1/2\), and diversity approaches \(d_H(M_+,M_-)/2=0.37554\). Figure~\ref{fig:feedback} shows the first 100 epochs. In the unstable setting, the radius exceeds one and recurrent variation in deployment and diversity persists over the simulated horizon. Numerical variation does not prove the existence, uniqueness or period of a global attractor or cycle.
+\begin{table}[htbp]\centering
+\caption{Two-model expected-score feedback: local stability and simulated terminal-window diversity.}\label{tab:feedbacksim}
+\small
+\begin{tabular}{lrrrrr}\toprule
+Setting & \(\kappa\) & \(\lambda\) & \(\Delta\) & Spectral radius & Last 100 diversity range\\\midrule
+Stable & 0.20 & 0.20 & 0.9050 & 0.9513 & [0.37554,0.37554]\\
+Unstable & 0.02 & 0.60 & 1.1870 & 1.0895 & [0.11772,0.37534]\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.93\linewidth]{figures/feedback.pdf}
+\caption{Expected-score feedback over the first 100 of 400 epochs. The fixed point is locally stable in the left panels and unstable in the right panels. The horizontal dotted line is the maximum two-law diversity.}\label{fig:feedback}
+\end{figure}
+
+\subsection{Experiment 6: finite-sample posterior concentration}
+Generate binomial outcome counts from \(\mathrm{Bern}(0.65)\) for each \(n\in\{25,100,500,2000,5000,10000\}\) with 5000 independent replications per sample size (seed 20261227). Give equal prior weights to Bernoulli models with success probabilities \(0.35,0.45,0.55,0.65,0.75\). The true model is in the dictionary, \(g=0.0206251\) and \(B=0.6190392\). Figure~\ref{fig:selection} shows actual posterior and geometric concentration alongside the theoretical 95\% lower bound. The bound is conservative, as expected from uniform boundedness and a union bound; at \(n=500\) the median true-model mass is 0.999683 but the rigorous lower bound is only \(1.20\times10^{-14}\). At \(n=10000\) it is 0.9999999996. The median diversity falls from 0.04982 at \(n=25\) to approximately \(4.90\times10^{-5}\) at \(n=500\). The bound is a sufficient nonasymptotic guarantee rather than a calibrated interval for these particular binomial samples. Extreme small values of diversity reflect numerical likelihood concentration, not an empirical financial estimate. Diversity falls throughout in this experiment because the initial weights are equal, with a diversity of .0593. It is not a general property of selection, as Theorem~\ref{thm:direction} and Figure~\ref{fig:direction} show.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\linewidth]{figures/posterior_concentration.pdf}
+\caption{Bayesian selection in synthetic Bernoulli dictionaries. Left: true-model posterior mass and the theoretical finite-sample lower bound. Right: median posterior-weighted diversity.}\label{fig:selection}
+\end{figure}
+An additional computational audit over 100 randomly generated finite categorical dictionaries found a maximum absolute error of \(1.11\times10^{-16}\) between the weighted merger formula and the independent minimax path implementation; no violations of the checked diversity stability or binary event bounds occurred at numerical tolerance \(10^{-12}\). A further independent suite verifies the concavity identity, component integral, correspondence bound and explicit counterexamples, together with Theorem~\ref{thm:direction}, Propositions~\ref{prop:longbar}, \ref{prop:nogo} and \ref{prop:pool}, and the interval \eqref{eq:general}. All checked numerical discrepancies are within the stated tolerances. These checks supplement, not replace, the proofs.
+
+\subsection{Experiment 7: which measure detects monoculture?}
+The last experiment compares five measures on a task with a known answer and shows how many observations each one needs. A dictionary has 12 categorical laws on four outcomes. Four models share 90\% of the weight and eight share the rest, with random shares inside each group. In the varied case the four heavy models are spread over the dictionary, and in the monoculture they are neighbours. The laws and the weights are the same in both cases, and only their pairing differs. We use two dictionaries, one of three separate groups of four similar models and one of 12 models along a chain. Each law is estimated from \(n\) observations, with 1,000 replications for every \(n\). A measure signals monoculture when it falls below its 5\% quantile in the varied case.
+
+Figure~\ref{fig:comparison} gives the share of monocultures detected. Label entropy and the two unweighted bar measures stay near 5\%, the rate of false alarms, for every sample size. They cannot do better, because the first ignores distances and the others ignore weights. Component diversity detects 76\% of cases with 50 observations per model and 99\% with 100 when the models form separate groups. On the chain it reaches only 58\% with 100 observations and 86\% with 1,000, because neighbouring models connect the distant ones. The mean pairwise distance does better in both dictionaries: with 50 observations it detects 94\% and more than 99\%. If the aim is only to detect concentration on similar models, the mean pairwise distance is the better choice in these designs. Component diversity is of use for its direct link to the persistence diagram, the merge tree and the scales at which groups form. We recommend that both be reported.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\linewidth]{figures/comparison.pdf}
+\caption{Share of monocultures detected at a 5\% rate of false alarms, by number of observations used to estimate each model. (a) Three separate groups of models. (b) Models along a chain.}\label{fig:comparison}
+\end{figure}
+
+\section{An example with market data}\label{sec:market}
+The experiments above choose the models and the data law. We now apply the same measures to a dictionary of models that a risk desk might run. The outcome is the daily return of the S\&P 500, divided into bins a quarter of a percentage point wide. Eight models forecast each day from 15 December 1993 to 28 December 2022, 7,312 days in all. Two are Gaussian laws with volatility measured over one and four years. Two use exponentially weighted volatility \citep{riskmetrics}, with Gaussian and Student-$t$ tails. Three are GARCH models: Gaussian \citep{garch}, Student-$t$ \citep{garcht}, and Student-$t$ with an asymmetric response to losses \citep{gjr}. These choices reflect the heavy tails and clustered volatility that daily returns are known to show \citep{contfacts}. The last is the distribution of the past 1,000 returns. Table~\ref{tab:models} gives the details. Each forecast is for one day ahead and uses earlier returns only, and the GARCH parameters are refitted at the start of each year on all returns since January 1990. We chose the eight to cover common practice, and other choices would give other values, as we show below.
+
+\begin{table}[htbp]\centering
+\caption{The eight forecasting models. Every law is turned into probabilities for 66 bins, 64 of width .25 between \(-8\) and 8 percent and one for each tail, and \(10^{-5}\) is added to each bin before rescaling so that no outcome is impossible.}\label{tab:models}
+\small
+\begin{tabular}{p{.24\linewidth}p{.66\linewidth}}\toprule
+Model & Specification\\\midrule
+Gaussian, 1 year & Mean zero, variance from the last 250 returns\\
+Gaussian, 4 years & Mean zero, variance from the last 1,000 returns\\
+Weighted Gaussian & Mean zero, exponentially weighted variance with decay .94\\
+Weighted Student-\(t\) & The same variance, Student-\(t\) with 5 degrees of freedom\\
+GARCH Gaussian & Constant mean, GARCH(1,1), Gaussian errors\\
+GARCH Student-\(t\) & Constant mean, GARCH(1,1), Student-\(t\) errors with estimated degrees of freedom\\
+Asymmetric GARCH & As above, with an extra response of the variance to negative returns\\
+Past returns & Empirical distribution of the last 1,000 returns\\\bottomrule
+\end{tabular}
+\end{table}
+
+The diversity measures need only the forecast laws and the weights. The law \(\Pstar_t\) of the next return is unknown and is not estimated here, and the adequacy filtration, which would need it, is not used in this example.
+
+We weight the models by their past log scores with a daily discount factor of .99, so that a score loses half its influence in about 69 trading days. Forgetting of this kind is used in dynamic model averaging, where it lets the preferred model change over time \citep{dma}. It departs from the undiscounted update \eqref{eq:bayes}, under which one model would hold almost all the weight after a few years and the later evidence would hardly show.
+
+Figure~\ref{fig:market} shows the results. The asymmetric GARCH model has the best average score and holds the largest weight on average (.58), however its lead is interrupted, notably in 2004 to 2006 and in 2017 (panel a). Panel b compares three measures. The dashed line gives each model equal weight and therefore describes the dictionary itself. It rises sharply in late 2008 and in March 2020, because models that adapt quickly move away from those that average over a long past. The solid line weights the models by evidence, and at those same times it falls close to zero.
+
+Two dates show how this happens. On 30 June 2017 the models were close together, with an equal-weight diversity of .072 and an evidence-weighted diversity of .041 (panel c). On 15 October 2008 the dictionary was much more spread out, with an equal-weight diversity of .183, while the evidence-weighted value was .0007 (panel d). Five models that track current volatility had joined into one tight group, and that group held almost all the weight. The three slower models still disagreed with them, but the evidence had discounted them.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{figures/market_diversity.pdf}
+\caption{Eight forecasting models for daily S\&P 500 returns, 1993 to 2022. (a) Evidence weights. (b) Component diversity with evidence weights and with equal weights, and label entropy; shaded periods are the falls of 2000 to 2002, 2007 to 2009 and 2020. (c), (d) Single-linkage trees of the predictive laws on two days.}\label{fig:market}
+\end{figure}
+This is the distinction the measure was built to make. A list of eight models suggests variety, and in the crisis the models did differ, however the forecasts that a user would have relied on were almost the same. That may be the correct response to evidence, since the slow models were wrong about volatility. The example measures epistemic monoculture only. The weights describe evidence, not the models that market participants actually used, and any link from one to the other is an assumption that these data cannot test.
+
+\subsection{Sampling error and comparison of periods}
+The evidence weights rest on a limited number of recent scores, so we estimate their sampling error with a bootstrap. Each block of 20 days of log scores receives a random weight from the exponential distribution with mean one, the whole path of evidence weights is recomputed, and this is repeated 400 times. The forecast laws are held fixed, so the bands do not include error in the GARCH parameters. Figure~\ref{fig:band} shows the monthly path with its 95\% band, and Table~\ref{tab:periods} compares periods.
+
+\begin{table}[htbp]\centering
+\caption{Mean diversity by period, with 95\% bootstrap intervals for the evidence-weighted value.}\label{tab:periods}
+\small
+\begin{tabular}{lrrrr}\toprule
+Period & \(\mathcal D\), evidence weights & \(\mathcal D_\mathrm{pair}\) & \(\mathcal D\), equal weights & Largest weight\\\midrule
+2005 to 2006 & .031 [.023, .038] & .036 & .089 & .50\\
+October 2007 to August 2008 & .019 [.008, .033] & .023 & .082 & .76\\
+September to December 2008 & .007 [.002, .025] & .008 & .146 & .90\\
+2012 to 2013 & .012 [.007, .028] & .014 & .103 & .83\\
+2017 & .028 [.014, .045] & .033 & .092 & .74\\
+19 February to 30 April 2020 & .002 [.000, .018] & .002 & .172 & .98\\
+Whole sample & .024 [.023, .029] & .028 & .084 & .64\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\linewidth]{figures/market_band.pdf}
+\caption{Evidence-weighted diversity of the eight models, monthly averages, with a 95\% bootstrap band. The dotted line is the mean pairwise distance. Shaded periods are as in Figure~\ref{fig:market}.}\label{fig:band}
+\end{figure}
+
+Evidence-weighted diversity was lower in the last four months of 2008 than in 2005 to 2006, by .023 with an interval from .005 to .032. The differences from 2017 (.021) and from the quiet years 2012 to 2013 (.005) have intervals that include zero. Low diversity is thus not special to crises. What sets the crises of 2008 and 2020 apart is the combination of low evidence-weighted diversity with high equal-weight diversity: the models were far apart, and the evidence chose one tight group among them. Equal-weight diversity was highest on 17 March 2020, at .241. The band is wide, and on 15 October 2008 it runs from almost zero to .016.
+
+\subsection{Sensitivity and later outcomes}
+The result depends on the dictionary. When we leave out one model at a time, the daily series keeps a correlation of at least .93 with the original in seven of the eight cases. Without the asymmetric GARCH model, which usually leads, the correlation falls to .51 and mean diversity in late 2008 rises from .007 to .024. The memory of the weights matters as well: mean diversity over the whole sample is .042 with a discount factor of .97 and .012 with .995. Bins half or twice as wide leave it at .024. The scoring rule matters less than the memory. We replaced the log score by the ranked probability score \citep{gneiting}, with its strength set so that the largest weight has the same average. Mean diversity is then .026 over the whole sample, .006 in the last four months of 2008 and .033 in 2005 to 2006, against .024, .007 and .031, and the two daily series have a correlation of .81. Raising the likelihoods to the power one half gives .036 over the whole sample, and squaring them .013. The level of diversity thus depends on how strongly the evidence is allowed to act, while the contrast between the periods remains.
+
+We also asked what followed low diversity. On every 21st trading day we compared diversity with the largest fall of the index over the next 21 days, 348 observations in all. The rank correlation is \(-.12\), with a 95\% block-bootstrap interval from \(-.27\) to .02, and \(-.02\) once current volatility is allowed for (from \(-.13\) to .08). We therefore find no sign that low diversity adds to what volatility already says about falls in the index. The scores of the eight models did not move together more after low diversity either. The rank correlation between diversity and the mean correlation of the models' daily log scores over the next 21 days is .35 (from .17 to .49), the opposite of what a simple account of monoculture would suggest. A likely reason is that evidence-weighted diversity is low when the models as a whole are far apart, and models that are far apart score differently. These comparisons are exploratory and use evidence weights. They say nothing about the crowding of capital.
+
+\section{Prospective empirical validation}\label{sec:prospective}
+The market example above describes one index, and its comparisons with later outcomes are exploratory. The analyses below have not been carried out. They specify the next stage of research, and Table~\ref{tab:plan} states each hypothesis with the result that would count against it. The data and design should be secured and frozen before hypothesis testing.
+
+\subsection{Predictive-model and regime panel}
+Construct a point-in-time dictionary using expanding or rolling training sets: Gaussian and Student-\(t\) GARCH, jump mixtures \citep{merton}, regime switching \citep{hamilton}, stochastic-volatility forecasts and one nonparametric density estimator. Each model must forecast the same target at the same horizon; regularise densities and document numerical Hellinger integration or Monte Carlo error. Estimate a reference law using an independent or strictly past window, rather than treating an estimated DGP as truth. Use prequential log scores \citep{dawid} to update posterior weights with specified priors and report alternative weighting schemes separately. Compute \(\mathcal D\), \(\mathcal D_\mathrm{pair}\), label entropy, adequacy diagrams and conventional forecasts. For multiple return-series windows, report raw-scale and training-scale-standardised delay topology, lag and dimension sensitivity, and correlation MST edge length. Do not infer actual market adoption from model posterior weights without independent deployment proxies.
+
+\begin{table}[htbp]\centering
+\caption{Pre-specified empirical questions and falsification criteria.}\label{tab:plan}
+\small
+\begin{tabular}{p{.24\linewidth}p{.34\linewidth}p{.31\linewidth}}\toprule
+Hypothesis & Primary estimand or comparison & Falsification or qualification\\\midrule
+H1: redundancy & Incremental held-out predictive score from \(\mathcal D\) and \(\mathcal D_\mathrm{pair}\) beyond entropy, model count and current fit & No gain over label entropy or direct pairwise diversity\\
+H2: systemic crowding & Association of lagged geometric diversity with subsequent downside outcomes after volatility and factor controls & Null or unstable relationship across holdouts\\
+H3: performative drift & Event-study changes in topology and separately measured algorithmic adoption & Pretrends, placebo effects or spillovers compromise identification\\
+H4: fund survival & Incremental held-out survival prediction from lagged excursion and peer-distance metrics & No improvement over conventional survival model; nonproportional hazards\\\bottomrule
+\end{tabular}
+\end{table}
+For H1--H2 use walk-forward time blocks, preserve crisis periods intact, and perform paired moving-block bootstrap comparisons \citep{kunsch} of loss with a conventional baseline, reported beside the test of equal predictive accuracy of \citet{diebold}. Primary downside metrics should be fixed in advance, such as next-window exceedance probability scored by Brier loss \citep{brier} and tail quantile loss. Include volatility, kurtosis, drawdown, direct model disagreement and mean correlation as controls and benchmark comparators. Assess calibration as well as discrimination, and report uncertainty for all incremental predictive estimates. Avoid treating overlapping windows as independent.
+
+\subsection{Fund survival and the hazard model}
+A prospective hedge-fund validation can use authorised TASS or HFR point-in-time archives, contingent on access; specify the sampling years in a preregistered protocol and retain inactive and delisted funds to mitigate survivorship bias \citep{brown}. Distinguish liquidation from voluntary reporting cessation and use competing-risk \citep{finegray} or sensitivity analyses where status is uncertain. Allow delayed entry and right censoring; align all exposures strictly before the risk interval. The proposed specification, a proportional hazards model \citep{cox}, is
+\[
+\begin{aligned} h_i(t)&=h_0(t)\exp\{\beta_1\mathrm{TailAware}_i+\beta_2T_{\mathrm{exc},i}(t-1)\\ &\qquad+\beta_3\mathrm{PeerIso}_i(t-1)+\beta_4\mathrm{Leverage}_i(t-1)+\gamma^\top Z_i(t-1)\}.\end{aligned}
+\]
+Peer isolation should measure a specified predictive-law distance to a prespecified peer distribution, not a vague strategy label. Adjust for age, size, prior returns, volatility and strategy; evaluate proportional hazards by residual diagnostics \citep{grambsch} and permit time-varying effects if indicated. Compare held-out integrated Brier score \citep{graf} and time-dependent discrimination against the baseline. Strategy text alone is an imperfect proxy for an actual predictive model. The analysis is prognostic unless stronger identification conditions are established.
+
+\subsection{Regulatory events and causal limits}
+Consider US decimalisation and Regulation NMS as candidate adoption-related structural events. Verify effective dates, phased changes and pre-event exposure measures independently. \citet{hendershott} use a change in New York Stock Exchange quoting as a source of variation in algorithmic trading, which is a precedent for this kind of design. Let \(A_i\) be pre-event algorithmic-exposure intensity and \(Y_{it}\) a lagged-window topology measure. A descriptive event study with asset and time effects is
+\[
+ Y_{it}=\alpha_i+\tau_t+\sum_{\ell\ne-1}\beta_\ell A_i\mathbf1\{t-T=\ell\}
+ +\gamma^\top Z_{it}+e_{it}.
+\]
+For staggered treatment, use group-time treatment effects rather than automatically interpreting two-way fixed effects as a causal estimand \citep{callaway,goodmanbacon}. Distinct event windows, parallel untreated trends conditional on covariates, no anticipation, exposure validity, and the absence of uncontrolled interference are required for a causal interpretation. Algorithmic participation, liquidity and market-wide volatility may change together. A positive coefficient does not establish model performativity by itself. Cluster inference by asset and consider time dependence or common market shocks. Pretrend tests, placebo dates, alternative controls and leave-one-sector-out analyses are necessary. If credible untreated units are unavailable, report associative estimates rather than causal effects.
+
+\section{Discussion and conclusion}
+This work formulates an independent decision-analytic framework for learning and the relational geometry of predictive laws. The central mathematical object is the posterior-weighted integral of disconnected-component probability. It is explicitly tied to zero-dimensional persistence, stable under perturbations, and invariant to duplicate labels. It is complementary to direct diversity and conventional predictive scoring, and can reveal redundancy that model-index entropy cannot. The construction is the quadratic entropy of \citet{rao} applied to a single-linkage ultrametric, a case whose good behaviour \citet{pavoine} established; the novelty claim should be understood as its specific use in the predictive-model and reflexive-market setting, not the discovery of quadratic diversity or persistent-homology stability itself.
+
+The limits of the theory matter as much as its positive results. Selection lowers diversity once a leader is established and can raise it before then. The mean pairwise distance detects concentration sooner in our simulations. In the market example we find no clear sign that low diversity preceded larger falls in the index. The KL-optimal model and Hellinger-closest model may differ. The motion of a persistence diagram is stable under small changes in the DGP on a fixed dictionary, but the direction of a finite lifetime requires knowledge of its birth and death motion. Similarly the degree-one topology of returns may identify structured temporal dependence, not automatically an increase in rare jumps. A model crowding indicator is a diagnostic rather than an independent certificate of solvency. The robust loss bound demands a defensible covering set of stress laws.
+
+The finite-sample selection bound, the merge identity and the condition for diversity to fall identify one mechanism for posterior-weighted crowding, while the explicit two-model feedback map supplies a local stability boundary. The experiments establish existence, illustrate counterexamples and benchmark implementation. They do not establish empirical forecasting gains, market-wide adoption effects or a causal reduction in fund liquidation. The decisive next step is a point-in-time validation that quantifies incremental predictive value above volatility, correlation, direct model diversity and tail-risk measures. Where legitimate adoption data permit causal design, the topology of model landscapes offers an additional measurable outcome of market transformation. This provides an operational and falsifiable framework for model risk and market dynamics.
+
+\section*{Data and code availability}
+The code, the synthetic data and every figure are at \url{https://github.com/Nube1/epistemic-landscapes}, version tag v1.0.0. The market example uses daily closing values of the S\&P 500 distributed with the open-source package skfolio. No fund data were analysed.
+\section*{Use of AI tools}
+The authors used AI tools to optimise coding and language editing. The authors reviewed all analyses and manuscript content and take responsibility for them.
+\section*{Authorship, funding and competing interests}
+The listed coauthors and affiliations are provisional. Contributions, funding, competing interests and the corresponding author are to be confirmed before submission.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem[Atienza et al.(2020)]{atienza} Atienza, N., Gonz\'alez-D\'iaz, R., Soriano-Trigueros, M. (2020). On the stability of persistent entropy and new summary functions for topological data analysis. \emph{Pattern Recognition}, 107, 107509. \url{https://doi.org/10.1016/j.patcog.2020.107509}.
+\bibitem[Azuma(1967)]{azuma} Azuma, K. (1967). Weighted sums of certain dependent random variables. \emph{Tohoku Mathematical Journal}, 19, 357--367.
+\bibitem[Ben-Tal et al.(2013)]{bental} Ben-Tal, A., den Hertog, D., De Waegenaere, A., Melenberg, B., Rennen, G. (2013). Robust solutions of optimization problems affected by uncertain probabilities. \emph{Management Science}, 59, 341--357.
+\bibitem[Berk(1966)]{berk} Berk, R. H. (1966). Limiting behavior of posterior distributions when the model is incorrect. \emph{Annals of Mathematical Statistics}, 37, 51--58.
+\bibitem[Blume and Easley(1992)]{blume} Blume, L., Easley, D. (1992). Evolution and market behavior. \emph{Journal of Economic Theory}, 58, 9--40. \url{https://doi.org/10.1016/0022-0531(92)90099-4}.
+\bibitem[Blume and Easley(2006)]{blumeb} Blume, L., Easley, D. (2006). If you're so smart, why aren't you rich? Belief selection in complete and incomplete markets. \emph{Econometrica}, 74, 929--966.
+\bibitem[Bollerslev(1986)]{garch} Bollerslev, T. (1986). Generalized autoregressive conditional heteroskedasticity. \emph{Journal of Econometrics}, 31, 307--327.
+\bibitem[Bollerslev(1987)]{garcht} Bollerslev, T. (1987). A conditionally heteroskedastic time series model for speculative prices and rates of return. \emph{Review of Economics and Statistics}, 69, 542--547.
+\bibitem[Brier(1950)]{brier} Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. \emph{Monthly Weather Review}, 78, 1--3.
+\bibitem[Brock and Hommes(1998)]{brock} Brock, W. A., Hommes, C. H. (1998). Heterogeneous beliefs and routes to chaos in a simple asset pricing model. \emph{Journal of Economic Dynamics and Control}, 22, 1235--1274. \url{https://doi.org/10.1016/S0165-1889(98)00011-6}.
+\bibitem[Brown et al.(1992)]{brown} Brown, S. J., Goetzmann, W., Ibbotson, R. G., Ross, S. A. (1992). Survivorship bias in performance studies. \emph{Review of Financial Studies}, 5, 553--580.
+\bibitem[Bubenik(2015)]{bubenik} Bubenik, P. (2015). Statistical topological data analysis using persistence landscapes. \emph{Journal of Machine Learning Research}, 16, 77--102.
+\bibitem[Caccioli et al.(2014)]{caccioli} Caccioli, F., Shrestha, M., Moore, C., Farmer, J. D. (2014). Stability analysis of financial contagion due to overlapping portfolios. \emph{Journal of Banking and Finance}, 46, 233--245.
+\bibitem[Callaway and Sant'Anna(2021)]{callaway} Callaway, B., Sant'Anna, P. H. C. (2021). Difference-in-differences with multiple time periods. \emph{Journal of Econometrics}, 225, 200--230. \url{https://doi.org/10.1016/j.jeconom.2020.12.001}.
+\bibitem[Carlsson and M\'emoli(2010)]{carlssonmemoli} Carlsson, G., M\'emoli, F. (2010). Characterization, stability and convergence of hierarchical clustering methods. \emph{Journal of Machine Learning Research}, 11, 1425--1470.
+\bibitem[Chazal et al.(2009)]{proximity} Chazal, F., Cohen-Steiner, D., Glisse, M., Guibas, L. J., Oudot, S. Y. (2009). Proximity of persistence modules and their diagrams. \emph{Proceedings of the 25th Annual Symposium on Computational Geometry}, 237--246.
+\bibitem[Chazal et al.(2014)]{chazal} Chazal, F., de Silva, V., Oudot, S. (2014). Persistence stability for geometric complexes. \emph{Geometriae Dedicata}, 173, 193--214. \url{https://doi.org/10.1007/s10711-013-9937-z}.
+\bibitem[Cohen-Steiner et al.(2007)]{cohenstability} Cohen-Steiner, D., Edelsbrunner, H., Harer, J. (2007). Stability of persistence diagrams. \emph{Discrete \& Computational Geometry}, 37, 263--271. \url{https://doi.org/10.1007/s00454-006-1276-5}.
+\bibitem[Cohen-Steiner et al.(2006)]{vineyard} Cohen-Steiner, D., Edelsbrunner, H., Morozov, D. (2006). Vines and vineyards by updating persistence in linear time. \emph{Proceedings of the 22nd Annual Symposium on Computational Geometry}.
+\bibitem[Cont(2001)]{contfacts} Cont, R. (2001). Empirical properties of asset returns: Stylized facts and statistical issues. \emph{Quantitative Finance}, 1, 223--236.
+\bibitem[Cont(2006)]{contmodel} Cont, R. (2006). Model uncertainty and its impact on the pricing of derivative instruments. \emph{Mathematical Finance}, 16, 519--547.
+\bibitem[Cox(1972)]{cox} Cox, D. R. (1972). Regression models and life-tables. \emph{Journal of the Royal Statistical Society, Series B}, 34, 187--220.
+\bibitem[Dawid(1984)]{dawid} Dawid, A. P. (1984). Present position and potential developments: Some personal views. Statistical theory: The prequential approach. \emph{Journal of the Royal Statistical Society, Series A}, 147, 278--292.
+\bibitem[Diebold and Mariano(1995)]{diebold} Diebold, F. X., Mariano, R. S. (1995). Comparing predictive accuracy. \emph{Journal of Business \& Economic Statistics}, 13, 253--263. \url{https://doi.org/10.1080/07350015.1995.10524599}.
+\bibitem[Edelsbrunner et al.(2002)]{edelsbrunner} Edelsbrunner, H., Letscher, D., Zomorodian, A. (2002). Topological persistence and simplification. \emph{Discrete \& Computational Geometry}, 28, 511--533.
+\bibitem[Fasy et al.(2014)]{fasy} Fasy, B. T., Lecci, F., Rinaldo, A., Wasserman, L., Balakrishnan, S., Singh, A. (2014). Confidence sets for persistence diagrams. \emph{Annals of Statistics}, 42, 2301--2339.
+\bibitem[Fine and Gray(1999)]{finegray} Fine, J. P., Gray, R. J. (1999). A proportional hazards model for the subdistribution of a competing risk. \emph{Journal of the American Statistical Association}, 94, 496--509.
+\bibitem[Forbes and Rigobon(2002)]{forbes} Forbes, K. J., Rigobon, R. (2002). No contagion, only interdependence: Measuring stock market comovements. \emph{Journal of Finance}, 57, 2223--2261.
+\bibitem[Geweke and Amisano(2011)]{geweke} Geweke, J., Amisano, G. (2011). Optimal prediction pools. \emph{Journal of Econometrics}, 164, 130--141.
+\bibitem[Gibbs and Su(2002)]{gibbs} Gibbs, A. L., Su, F. E. (2002). On choosing and bounding probability metrics. \emph{International Statistical Review}, 70, 419--435.
+\bibitem[Gidea and Katz(2018)]{gidea} Gidea, M., Katz, Y. (2018). Topological data analysis of financial time series: Landscapes of crashes. \emph{Physica A}, 491, 820--834. \url{https://doi.org/10.1016/j.physa.2017.09.028}.
+\bibitem[Glosten et al.(1993)]{gjr} Glosten, L. R., Jagannathan, R., Runkle, D. E. (1993). On the relation between the expected value and the volatility of the nominal excess return on stocks. \emph{Journal of Finance}, 48, 1779--1801.
+\bibitem[Gneiting and Raftery(2007)]{gneiting} Gneiting, T., Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. \emph{Journal of the American Statistical Association}, 102, 359--378. \url{https://doi.org/10.1198/016214506000001437}.
+\bibitem[Goodman-Bacon(2021)]{goodmanbacon} Goodman-Bacon, A. (2021). Difference-in-differences with variation in treatment timing. \emph{Journal of Econometrics}, 225, 254--277.
+\bibitem[Gower and Ross(1969)]{gower} Gower, J. C., Ross, G. J. S. (1969). Minimum spanning trees and single linkage cluster analysis. \emph{Journal of the Royal Statistical Society, Series C}, 18, 54--64.
+\bibitem[Graf et al.(1999)]{graf} Graf, E., Schmoor, C., Sauerbrei, W., Schumacher, M. (1999). Assessment and comparison of prognostic classification schemes for survival data. \emph{Statistics in Medicine}, 18, 2529--2545.
+\bibitem[Grambsch and Therneau(1994)]{grambsch} Grambsch, P. M., Therneau, T. M. (1994). Proportional hazards tests and diagnostics based on weighted residuals. \emph{Biometrika}, 81, 515--526.
+\bibitem[Haldane and May(2011)]{haldane} Haldane, A. G., May, R. M. (2011). Systemic risk in banking ecosystems. \emph{Nature}, 469, 351--355. \url{https://doi.org/10.1038/nature09659}.
+\bibitem[Hamilton(1989)]{hamilton} Hamilton, J. D. (1989). A new approach to the economic analysis of nonstationary time series and the business cycle. \emph{Econometrica}, 57, 357--384.
+\bibitem[Hanley and McNeil(1982)]{hanley} Hanley, J. A., McNeil, B. J. (1982). The meaning and use of the area under a receiver operating characteristic (ROC) curve. \emph{Radiology}, 143, 29--36. \url{https://doi.org/10.1148/radiology.143.1.7063747}.
+\bibitem[Hansen and Sargent(2001)]{hansensargent} Hansen, L. P., Sargent, T. J. (2001). Robust control and model uncertainty. \emph{American Economic Review}, 91, 60--66.
+\bibitem[Hendershott et al.(2011)]{hendershott} Hendershott, T., Jones, C. M., Menkveld, A. J. (2011). Does algorithmic trading improve liquidity? \emph{Journal of Finance}, 66, 1--33.
+\bibitem[Hoeffding(1963)]{hoeffding} Hoeffding, W. (1963). Probability inequalities for sums of bounded random variables. \emph{Journal of the American Statistical Association}, 58, 13--30.
+\bibitem[J.P. Morgan and Reuters(1996)]{riskmetrics} J.P. Morgan, Reuters (1996). \emph{RiskMetrics: Technical Document}, 4th edition. New York.
+\bibitem[Kelly(1956)]{kelly} Kelly, J. L. (1956). A new interpretation of information rate. \emph{Bell System Technical Journal}, 35, 917--926. \url{https://doi.org/10.1002/j.1538-7305.1956.tb03809.x}.
+\bibitem[Khandani and Lo(2011)]{khandani} Khandani, A. E., Lo, A. W. (2011). What happened to the quants in August 2007? Evidence from factors and transactions data. \emph{Journal of Financial Markets}, 14, 1--46.
+\bibitem[Kleinberg and Raghavan(2021)]{kleinberg} Kleinberg, J., Raghavan, M. (2021). Algorithmic monoculture and social welfare. \emph{Proceedings of the National Academy of Sciences}, 118, e2018340118. \url{https://doi.org/10.1073/pnas.2018340118}.
+\bibitem[Krogh and Vedelsby(1995)]{krogh} Krogh, A., Vedelsby, J. (1995). Neural network ensembles, cross validation, and active learning. \emph{Advances in Neural Information Processing Systems}, 7, 231--238.
+\bibitem[Kruskal(1956)]{kruskal} Kruskal, J. B. (1956). On the shortest spanning subtree of a graph and the traveling salesman problem. \emph{Proceedings of the American Mathematical Society}, 7, 48--50.
+\bibitem[Kullback and Leibler(1951)]{kullback} Kullback, S., Leibler, R. A. (1951). On information and sufficiency. \emph{Annals of Mathematical Statistics}, 22, 79--86.
+\bibitem[K\"unsch(1989)]{kunsch} K\"unsch, H. R. (1989). The jackknife and the bootstrap for general stationary observations. \emph{Annals of Statistics}, 17, 1217--1241.
+\bibitem[Leinster and Cobbold(2012)]{leinster} Leinster, T., Cobbold, C. A. (2012). Measuring diversity: The importance of species similarity. \emph{Ecology}, 93, 477--489. \url{https://doi.org/10.1890/10-2402.1}.
+\bibitem[Lucas(1976)]{lucas} Lucas, R. E. (1976). Econometric policy evaluation: A critique. \emph{Carnegie-Rochester Conference Series on Public Policy}, 1, 19--46.
+\bibitem[MacKenzie(2006)]{mackenzie} MacKenzie, D. (2006). \emph{An Engine, Not a Camera: How Financial Models Shape Markets}. MIT Press.
+\bibitem[Mahomane et al.(2026)]{mahomane} Mahomane, R. R., Nuugulu, S. M., Mahlangu, J. (2026). A Bayesian model selection framework for capital allocation and predictive financial analytics. \emph{Decision Analytics Journal}, 20, 100738. \url{https://doi.org/10.1016/j.dajour.2026.100738}.
+\bibitem[Mantegna(1999)]{mantegna} Mantegna, R. N. (1999). Information and hierarchical structure in financial markets. \emph{Computer Physics Communications}, 121--122, 153--156. \url{https://doi.org/10.1016/S0010-4655(99)00302-1}.
+\bibitem[McLean and Pontiff(2016)]{mcleanpontiff} McLean, R. D., Pontiff, J. (2016). Does academic research destroy stock return predictability? \emph{Journal of Finance}, 71, 5--32. \url{https://doi.org/10.1111/jofi.12365}.
+\bibitem[M\'emoli(2011)]{memoli} M\'emoli, F. (2011). Gromov--Wasserstein distances and the metric approach to object matching. \emph{Foundations of Computational Mathematics}, 11, 417--487.
+\bibitem[Merton(1976)]{merton} Merton, R. C. (1976). Option pricing when underlying stock returns are discontinuous. \emph{Journal of Financial Economics}, 3, 125--144.
+\bibitem[Onnela et al.(2003)]{onnela} Onnela, J.-P., Chakraborti, A., Kaski, K., Kert\'esz, J., Kanto, A. (2003). Dynamics of market correlations: Taxonomy and portfolio analysis. \emph{Physical Review E}, 68, 056110. \url{https://doi.org/10.1103/PhysRevE.68.056110}.
+\bibitem[Pavoine et al.(2005)]{pavoine} Pavoine, S., Ollier, S., Pontier, D. (2005). Measuring diversity from dissimilarities with Rao's quadratic entropy: Are any dissimilarities suitable? \emph{Theoretical Population Biology}, 67, 231--239. \url{https://doi.org/10.1016/j.tpb.2005.01.004}.
+\bibitem[Perdomo et al.(2020)]{perdomo} Perdomo, J., Zrnic, T., Mendler-D\"unner, C., Hardt, M. (2020). Performative prediction. \emph{Proceedings of Machine Learning Research}, 119, 7599--7609. \url{https://proceedings.mlr.press/v119/perdomo20a.html}.
+\bibitem[Perea and Harer(2015)]{perea} Perea, J. A., Harer, J. (2015). Sliding windows and persistence: An application of topological methods to signal analysis. \emph{Foundations of Computational Mathematics}, 15, 799--838.
+\bibitem[Raftery et al.(2010)]{dma} Raftery, A. E., K\'arn\'y, M., Ettler, P. (2010). Online prediction under model uncertainty via dynamic model averaging: Application to a cold rolling mill. \emph{Technometrics}, 52, 52--66. \url{https://doi.org/10.1198/TECH.2009.08104}.
+\bibitem[Rao(1982)]{rao} Rao, C. R. (1982). Diversity and dissimilarity coefficients: A unified approach. \emph{Theoretical Population Biology}, 21, 24--43.
+\bibitem[Sandroni(2000)]{sandroni} Sandroni, A. (2000). Do markets favor agents able to make accurate predictions? \emph{Econometrica}, 68, 1303--1341.
+\bibitem[Shannon(1948)]{shannon} Shannon, C. E. (1948). A mathematical theory of communication. \emph{Bell System Technical Journal}, 27, 379--423, 623--656.
+\bibitem[Takens(1981)]{takens} Takens, F. (1981). Detecting strange attractors in turbulence. In \emph{Dynamical Systems and Turbulence, Warwick 1980}, Lecture Notes in Mathematics 898, 366--381. Springer.
+\bibitem[van der Vaart(1998)]{vaart} van der Vaart, A. W. (1998). \emph{Asymptotic Statistics}. Cambridge University Press.
+\bibitem[Zomorodian and Carlsson(2005)]{zomorodian} Zomorodian, A., Carlsson, G. (2005). Computing persistent homology. \emph{Discrete \& Computational Geometry}, 33, 249--274.
+\end{thebibliography}
+\endgroup
+\end{document}

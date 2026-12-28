@@ -1,0 +1,53 @@
+{
+  "seed": 20261228,
+  "random_dictionaries": 100,
+  "largest_discrepancy": {
+    "merge_identity": 5.551115123125783e-17,
+    "component_integral": 4.718447854656915e-16,
+    "concavity_identity": 7.979727989493313e-17,
+    "correspondence_bound_violation": 0.0,
+    "sharp_event_excess": 7.147060721024445e-16
+  },
+  "selection": {
+    "covariance_identity": 1.970645868709653e-15,
+    "rise_above_threshold": 0.0
+  },
+  "further": {
+    "pooling_bound": 0.0,
+    "long_bar_loss": 0.0,
+    "agreeing_models": 3.3306690738754696e-16,
+    "feedback_boundary": 0.0
+  },
+  "jacobian_error": 3.250666402720981e-11,
+  "loop_example": {
+    "birth": 0.2043096436892199,
+    "edges_at_035": 4,
+    "similarity_bar": [
+      [
+        0.28893746902890943,
+        0.39999999999999997
+      ]
+    ]
+  },
+  "ranking": {
+    "kl": [
+      0.11632175658600463,
+      0.14447934747551222
+    ],
+    "hellinger": [
+      0.18185028436528516,
+      0.156362591578612
+    ]
+  },
+  "declining_advantage": {
+    "kl_advantage_initial": 1.2088183409064004,
+    "finite_bars_initial": [],
+    "kl_advantage_final": 0.007110696122978821,
+    "finite_bars_final": [
+      [
+        0.376068419024725,
+        0.45405610387011436
+      ]
+    ]
+  }
+}

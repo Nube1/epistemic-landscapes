@@ -1,0 +1,185 @@
+{
+  "seeds": [
+    20261226,
+    20261227
+  ],
+  "delta": 0.05720120477108741,
+  "radius_endpoints": [
+    {
+      "radius": 0.001,
+      "shannon": 2.484906649788001,
+      "integrated_cluster": 0.0002906602672293908,
+      "mean_hellinger": 0.0007752388678433029,
+      "truncated_entropy": 0.031474547277154145
+    },
+    {
+      "radius": 0.34,
+      "shannon": 2.484906649788001,
+      "integrated_cluster": 0.12174848138322636,
+      "mean_hellinger": 0.28985574005830095,
+      "truncated_entropy": 2.039369257856119
+    }
+  ],
+  "max_bar": 0.014311257304775421,
+  "midpoint_bar": 0.0049522156782003945,
+  "winner_disagreement_epochs": 3,
+  "regimes": {
+    "Gaussian": {
+      "median": [
+        0.09156050790438952,
+        2.396145765699736,
+        -0.2181622393717333
+      ],
+      "iqr": [
+        [
+          0.07077128393688323,
+          2.1946657385433213,
+          -0.5011619502088802
+        ],
+        [
+          0.11988417462922532,
+          2.6657429970255526,
+          0.15996923639191762
+        ]
+      ]
+    },
+    "Rare jumps": {
+      "median": [
+        0.045358114283647714,
+        3.9628735040310596,
+        5.967052620463726
+      ],
+      "iqr": [
+        [
+          0.0316531472778527,
+          3.5767457871627513,
+          4.256198779796043
+        ],
+        [
+          0.0632126278217015,
+          4.317622897362241,
+          7.672054497294284
+        ]
+      ]
+    },
+    "Oscillatory": {
+      "median": [
+        0.21758244843810054,
+        1.6015467541681496,
+        -1.463768206144594
+      ],
+      "iqr": [
+        [
+          0.18149861056388922,
+          1.540202752605156,
+          -1.4998571684117838
+        ],
+        [
+          0.24768912803645035,
+          1.656063046912675,
+          -1.428061396502833
+        ]
+      ]
+    }
+  },
+  "auc_jump_vs_gaussian": [
+    0.1451,
+    0.9295,
+    0.9699
+  ],
+  "auc_osc_vs_gaussian": [
+    0.9688,
+    0.0126,
+    0.0
+  ],
+  "feedback": {
+    "stable": {
+      "kappa": 0.2,
+      "spectral_radius": 0.9513146209982163,
+      "determinant": 0.9049995081249798,
+      "hellinger": 0.7510726367309174,
+      "equilibrium_diversity": 0.3755363183654587,
+      "last_100_diversity_min": 0.37553631836545726,
+      "last_100_diversity_max": 0.3755363183654587,
+      "lambda": 0.2
+    },
+    "unstable": {
+      "kappa": 0.02,
+      "spectral_radius": 1.08949461879118,
+      "determinant": 1.186998524374939,
+      "hellinger": 0.7510726367309174,
+      "equilibrium_diversity": 0.3755363183654587,
+      "last_100_diversity_min": 0.11771548235788624,
+      "last_100_diversity_max": 0.375339965621448,
+      "lambda": 0.6
+    }
+  },
+  "posterior": {
+    "g": 0.020625105132740892,
+    "B": 0.6190392084062236,
+    "replications": 5000,
+    "alpha": 0.05,
+    "rows": [
+      {
+        "n": 25,
+        "posterior_lower": 4.389221971567027e-05,
+        "median_posterior": 0.36795391648218145,
+        "q05_posterior": 0.0927583226857131,
+        "observed_coverage": 1.0,
+        "diversity_upper": 1.0,
+        "median_diversity": 0.04981641450461475,
+        "max_diversity": 0.051187501638590004
+      },
+      {
+        "n": 100,
+        "posterior_lower": 2.1614324310291103e-08,
+        "median_posterior": 0.6804605354617489,
+        "q05_posterior": 0.1368561158383112,
+        "observed_coverage": 1.0,
+        "diversity_upper": 1.0,
+        "median_diversity": 0.028543129098824553,
+        "max_diversity": 0.03919738391950584
+      },
+      {
+        "n": 500,
+        "posterior_lower": 1.2019997825746226e-14,
+        "median_posterior": 0.9996829965169164,
+        "q05_posterior": 0.8749203703488999,
+        "observed_coverage": 1.0,
+        "diversity_upper": 1.0,
+        "median_diversity": 4.9021164275332084e-05,
+        "max_diversity": 0.0385928131891272
+      },
+      {
+        "n": 2000,
+        "posterior_lower": 5.238875978315248e-19,
+        "median_posterior": 1.0,
+        "q05_posterior": 0.9999999999936335,
+        "observed_coverage": 1.0,
+        "diversity_upper": 1.0,
+        "median_diversity": 3.289804807082954e-18,
+        "max_diversity": 7.454086009096271e-06
+      },
+      {
+        "n": 5000,
+        "posterior_lower": 8.065211105733799e-13,
+        "median_posterior": 1.0,
+        "q05_posterior": 1.0,
+        "observed_coverage": 1.0,
+        "diversity_upper": 1.0,
+        "median_diversity": 2.9064758880467323e-45,
+        "max_diversity": 1.5018006702728689e-24
+      },
+      {
+        "n": 10000,
+        "posterior_lower": 0.9999999995853142,
+        "median_posterior": 1.0,
+        "q05_posterior": 1.0,
+        "observed_coverage": 1.0,
+        "diversity_upper": 8.293716824425701e-10,
+        "median_diversity": 3.124818871317857e-90,
+        "max_diversity": 1.0494488858132022e-61
+      }
+    ]
+  }
+}

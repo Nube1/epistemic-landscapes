@@ -1,0 +1,806 @@
+{
+  "seed": 20261229,
+  "market": {
+    "replicates": 400,
+    "block": 20,
+    "periods": {
+      "2005 to 2006": {
+        "days": 503,
+        "diversity": 0.030605258526106134,
+        "interval": [
+          0.022878069037743764,
+          0.037668280802816784
+        ],
+        "pair": 0.0359023135942507,
+        "equal": 0.08877738578474195,
+        "leader": 0.5023655891418457
+      },
+      "October 2007 to August 2008": {
+        "days": 226,
+        "diversity": 0.019261641897026748,
+        "interval": [
+          0.007599424311095691,
+          0.033301342472536674
+        ],
+        "pair": 0.022893936747415813,
+        "equal": 0.08209042864411198,
+        "leader": 0.7583879232406616
+      },
+      "September to December 2008": {
+        "days": 85,
+        "diversity": 0.007251870609041989,
+        "interval": [
+          0.0024414626455274563,
+          0.02514855718795784
+        ],
+        "pair": 0.008249237586928327,
+        "equal": 0.14569970443526034,
+        "leader": 0.9013182520866394
+      },
+      "2012 to 2013": {
+        "days": 502,
+        "diversity": 0.012117318422272533,
+        "interval": [
+          0.007398461260756613,
+          0.02796600228959873
+        ],
+        "pair": 0.013932526510477078,
+        "equal": 0.1028624553411771,
+        "leader": 0.8324779868125916
+      },
+      "2017": {
+        "days": 251,
+        "diversity": 0.027859018011187214,
+        "interval": [
+          0.014069954531178442,
+          0.04479542556131979
+        ],
+        "pair": 0.03342606544088697,
+        "equal": 0.09172113264346017,
+        "leader": 0.7365051507949829
+      },
+      "19 February to 30 April 2020": {
+        "days": 51,
+        "diversity": 0.001755767254660326,
+        "interval": [
+          0.00021068302625892903,
+          0.01835994620921141
+        ],
+        "pair": 0.0018983371807774307,
+        "equal": 0.1718179469943732,
+        "leader": 0.981254518032074
+      },
+      "Whole sample": {
+        "days": 7312,
+        "diversity": 0.023757896764352342,
+        "interval": [
+          0.022632577920782618,
+          0.02885950963699461
+        ],
+        "pair": 0.02758824685291546,
+        "equal": 0.08417536337501826,
+        "leader": 0.6392413377761841
+      }
+    },
+    "contrast": {
+      "2005 to 2006": {
+        "difference": -0.023353387917064143,
+        "interval": [
+          -0.0319826970310869,
+          -0.004720803978701226
+        ]
+      },
+      "2012 to 2013": {
+        "difference": -0.004865447813230544,
+        "interval": [
+          -0.020201766701784155,
+          0.011404018840696454
+        ]
+      },
+      "2017": {
+        "difference": -0.020607147402145226,
+        "interval": [
+          -0.03740328339421678,
+          0.005418698848410623
+        ]
+      }
+    },
+    "points": {
+      "2008-10-15": {
+        "diversity": 0.0006878774671742144,
+        "low": 3.376050529087078e-06,
+        "high": 0.016157343274167704,
+        "equal": 0.18261676515661102
+      },
+      "2017-06-30": {
+        "diversity": 0.041052994777943795,
+        "low": 0.0031949970614565124,
+        "high": 0.053200737063763305,
+        "equal": 0.07231511911078436
+      }
+    },
+    "sensitivity": {
+      "Main setting": {
+        "whole": 0.023757896764352342,
+        "crisis": 0.007251870609041989,
+        "correlation": 1.0
+      },
+      "Without Gaussian, 1 year": {
+        "whole": 0.02326695082478555,
+        "crisis": 0.0071756190344024326,
+        "correlation": 0.9907029860827649
+      },
+      "Without Gaussian, 4 years": {
+        "whole": 0.023636714408245156,
+        "crisis": 0.007251870609001539,
+        "correlation": 0.9981923321762131
+      },
+      "Without Weighted Gaussian": {
+        "whole": 0.022346532257750643,
+        "crisis": 0.005643791822025225,
+        "correlation": 0.9852414894944669
+      },
+      "Without Weighted Student-t": {
+        "whole": 0.021219985763599156,
+        "crisis": 0.006162588759301408,
+        "correlation": 0.9387234305598379
+      },
+      "Without GARCH Gaussian": {
+        "whole": 0.0220053728072944,
+        "crisis": 0.006585858701253727,
+        "correlation": 0.9774154071256228
+      },
+      "Without GARCH Student-t": {
+        "whole": 0.02183380997143698,
+        "crisis": 0.0061630064246384715,
+        "correlation": 0.9379950039898397
+      },
+      "Without Asymmetric GARCH": {
+        "whole": 0.030513846720291084,
+        "crisis": 0.024264764511459598,
+        "correlation": 0.5149559030617882
+      },
+      "Without Past returns": {
+        "whole": 0.02313232968539025,
+        "crisis": 0.007251870608814495,
+        "correlation": 0.987032664952818
+      },
+      "Discount 0.97": {
+        "whole": 0.0424288716871716,
+        "crisis": 0.02179716766545885,
+        "correlation": 0.5610415681580746
+      },
+      "Discount 0.995": {
+        "whole": 0.012186835144462938,
+        "crisis": 0.0008799530369634279,
+        "correlation": 0.7676029815515502
+      },
+      "Bins of 0.125": {
+        "whole": 0.02364779243135064,
+        "crisis": 0.007136879889366848,
+        "correlation": 0.9901169051049603
+      },
+      "Bins of 0.5": {
+        "whole": 0.024049933647627437,
+        "crisis": 0.007365786582237315,
+        "correlation": 0.9340848227490083
+      },
+      "Evidence to the power 0.5": {
+        "whole": 0.03625604478748182,
+        "crisis": 0.020191299042187305,
+        "correlation": 0.8701586568643428
+      },
+      "Evidence to the power 2": {
+        "whole": 0.012701685982805373,
+        "crisis": 0.001040057846887716,
+        "correlation": 0.8945978211836034
+      },
+      "Ranked probability score": {
+        "whole": 0.025597669990187713,
+        "crisis": 0.0064854473838365815,
+        "correlation": 0.8139611213483358,
+        "strength": 5.949150439152427,
+        "calm": 0.032765558020234245
+      }
+    },
+    "equal_weight_peak": {
+      "day": "2020-03-17",
+      "value": 0.24099440175153736,
+      "top_months": [
+        [
+          "2020-03-31",
+          0.2091287839801496
+        ],
+        [
+          "2008-10-31",
+          0.17340721768432843
+        ],
+        [
+          "2011-01-31",
+          0.16413705955624186
+        ],
+        [
+          "2020-04-30",
+          0.16379929387610315
+        ],
+        [
+          "2008-11-30",
+          0.15524093165027505
+        ]
+      ]
+    },
+    "association": {
+      "observations": 348,
+      "evidence_weighted_drawdown": {
+        "rank": [
+          -0.1248598015881038,
+          -0.27341219060470323,
+          0.02278312984998786
+        ],
+        "rank_given_volatility": [
+          -0.017295891766382788,
+          -0.1259588021106785,
+          0.08213959029351373
+        ]
+      },
+      "evidence_weighted_score_correlation": {
+        "rank": [
+          0.3541194770937363,
+          0.16687707432864127,
+          0.48838638826226927
+        ],
+        "rank_given_volatility": [
+          0.3578839726216555,
+          0.1746433722535337,
+          0.4805277231733622
+        ]
+      },
+      "equal_weighted_drawdown": {
+        "rank": [
+          0.00868938296183898,
+          -0.17647668719645346,
+          0.18994040471120793
+        ],
+        "rank_given_volatility": [
+          0.03311809417912378,
+          -0.10130590088920313,
+          0.17090780255389873
+        ]
+      },
+      "equal_weighted_score_correlation": {
+        "rank": [
+          -0.3546698777643538,
+          -0.49546324486517157,
+          -0.1677858278387203
+        ],
+        "rank_given_volatility": [
+          -0.35641767305977223,
+          -0.4926001230317114,
+          -0.1598227998659795
+        ]
+      }
+    }
+  },
+  "comparison": [
+    {
+      "dictionary": "Separate groups",
+      "observations": 10,
+      "measure": "Component diversity",
+      "auc": 0.608108,
+      "power": 0.1
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 10,
+      "measure": "Mean pairwise distance",
+      "auc": 0.790104,
+      "power": 0.253
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 10,
+      "measure": "Label entropy",
+      "auc": 0.499998,
+      "power": 0.05
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 10,
+      "measure": "Truncated bar entropy",
+      "auc": 0.491295,
+      "power": 0.049
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 10,
+      "measure": "Total bar length",
+      "auc": 0.49478,
+      "power": 0.053
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 20,
+      "measure": "Component diversity",
+      "auc": 0.736453,
+      "power": 0.278
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 20,
+      "measure": "Mean pairwise distance",
+      "auc": 0.911281,
+      "power": 0.511
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 20,
+      "measure": "Label entropy",
+      "auc": 0.500013,
+      "power": 0.05
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 20,
+      "measure": "Truncated bar entropy",
+      "auc": 0.517336,
+      "power": 0.067
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 20,
+      "measure": "Total bar length",
+      "auc": 0.515675,
+      "power": 0.056
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 50,
+      "measure": "Component diversity",
+      "auc": 0.946923,
+      "power": 0.762
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 50,
+      "measure": "Mean pairwise distance",
+      "auc": 0.989723,
+      "power": 0.94
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 50,
+      "measure": "Label entropy",
+      "auc": 0.500001,
+      "power": 0.05
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 50,
+      "measure": "Truncated bar entropy",
+      "auc": 0.508919,
+      "power": 0.058
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 50,
+      "measure": "Total bar length",
+      "auc": 0.514256,
+      "power": 0.067
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 100,
+      "measure": "Component diversity",
+      "auc": 0.99622,
+      "power": 0.993
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 100,
+      "measure": "Mean pairwise distance",
+      "auc": 0.999684,
+      "power": 1.0
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 100,
+      "measure": "Label entropy",
+      "auc": 0.5000015,
+      "power": 0.05
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 100,
+      "measure": "Truncated bar entropy",
+      "auc": 0.515592,
+      "power": 0.069
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 100,
+      "measure": "Total bar length",
+      "auc": 0.510584,
+      "power": 0.059
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 200,
+      "measure": "Component diversity",
+      "auc": 0.999989,
+      "power": 1.0
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 200,
+      "measure": "Mean pairwise distance",
+      "auc": 0.999999,
+      "power": 1.0
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 200,
+      "measure": "Label entropy",
+      "auc": 0.499991,
+      "power": 0.05
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 200,
+      "measure": "Truncated bar entropy",
+      "auc": 0.488783,
+      "power": 0.059
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 200,
+      "measure": "Total bar length",
+      "auc": 0.4865,
+      "power": 0.045
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 500,
+      "measure": "Component diversity",
+      "auc": 1.0,
+      "power": 1.0
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 500,
+      "measure": "Mean pairwise distance",
+      "auc": 1.0,
+      "power": 1.0
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 500,
+      "measure": "Label entropy",
+      "auc": 0.4999995,
+      "power": 0.05
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 500,
+      "measure": "Truncated bar entropy",
+      "auc": 0.512743,
+      "power": 0.064
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 500,
+      "measure": "Total bar length",
+      "auc": 0.506018,
+      "power": 0.053
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 1000,
+      "measure": "Component diversity",
+      "auc": 1.0,
+      "power": 1.0
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 1000,
+      "measure": "Mean pairwise distance",
+      "auc": 1.0,
+      "power": 1.0
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 1000,
+      "measure": "Label entropy",
+      "auc": 0.500005,
+      "power": 0.05
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 1000,
+      "measure": "Truncated bar entropy",
+      "auc": 0.483966,
+      "power": 0.036
+    },
+    {
+      "dictionary": "Separate groups",
+      "observations": 1000,
+      "measure": "Total bar length",
+      "auc": 0.473494,
+      "power": 0.037
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 10,
+      "measure": "Component diversity",
+      "auc": 0.686831,
+      "power": 0.224
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 10,
+      "measure": "Mean pairwise distance",
+      "auc": 0.84605,
+      "power": 0.427
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 10,
+      "measure": "Label entropy",
+      "auc": 0.499997,
+      "power": 0.05
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 10,
+      "measure": "Truncated bar entropy",
+      "auc": 0.507755,
+      "power": 0.045
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 10,
+      "measure": "Total bar length",
+      "auc": 0.494864,
+      "power": 0.042
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 20,
+      "measure": "Component diversity",
+      "auc": 0.762846,
+      "power": 0.308
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 20,
+      "measure": "Mean pairwise distance",
+      "auc": 0.95643,
+      "power": 0.787
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 20,
+      "measure": "Label entropy",
+      "auc": 0.499994,
+      "power": 0.05
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 20,
+      "measure": "Truncated bar entropy",
+      "auc": 0.501863,
+      "power": 0.042
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 20,
+      "measure": "Total bar length",
+      "auc": 0.49564,
+      "power": 0.031
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 50,
+      "measure": "Component diversity",
+      "auc": 0.869719,
+      "power": 0.53
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 50,
+      "measure": "Mean pairwise distance",
+      "auc": 0.998482,
+      "power": 0.997
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 50,
+      "measure": "Label entropy",
+      "auc": 0.5000145,
+      "power": 0.05
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 50,
+      "measure": "Truncated bar entropy",
+      "auc": 0.515999,
+      "power": 0.053
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 50,
+      "measure": "Total bar length",
+      "auc": 0.521412,
+      "power": 0.062
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 100,
+      "measure": "Component diversity",
+      "auc": 0.891053,
+      "power": 0.583
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 100,
+      "measure": "Mean pairwise distance",
+      "auc": 0.999865,
+      "power": 1.0
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 100,
+      "measure": "Label entropy",
+      "auc": 0.5000005,
+      "power": 0.05
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 100,
+      "measure": "Truncated bar entropy",
+      "auc": 0.486895,
+      "power": 0.041
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 100,
+      "measure": "Total bar length",
+      "auc": 0.486883,
+      "power": 0.043
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 200,
+      "measure": "Component diversity",
+      "auc": 0.923601,
+      "power": 0.677
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 200,
+      "measure": "Mean pairwise distance",
+      "auc": 1.0,
+      "power": 1.0
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 200,
+      "measure": "Label entropy",
+      "auc": 0.5000055,
+      "power": 0.05
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 200,
+      "measure": "Truncated bar entropy",
+      "auc": 0.519523,
+      "power": 0.065
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 200,
+      "measure": "Total bar length",
+      "auc": 0.51867,
+      "power": 0.062
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 500,
+      "measure": "Component diversity",
+      "auc": 0.946075,
+      "power": 0.77
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 500,
+      "measure": "Mean pairwise distance",
+      "auc": 1.0,
+      "power": 1.0
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 500,
+      "measure": "Label entropy",
+      "auc": 0.4999775,
+      "power": 0.05
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 500,
+      "measure": "Truncated bar entropy",
+      "auc": 0.509191,
+      "power": 0.051
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 500,
+      "measure": "Total bar length",
+      "auc": 0.505096,
+      "power": 0.049
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 1000,
+      "measure": "Component diversity",
+      "auc": 0.968515,
+      "power": 0.855
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 1000,
+      "measure": "Mean pairwise distance",
+      "auc": 1.0,
+      "power": 1.0
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 1000,
+      "measure": "Label entropy",
+      "auc": 0.50002,
+      "power": 0.05
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 1000,
+      "measure": "Truncated bar entropy",
+      "auc": 0.478773,
+      "power": 0.042
+    },
+    {
+      "dictionary": "Chain of models",
+      "observations": 1000,
+      "measure": "Total bar length",
+      "auc": 0.47827,
+      "power": 0.039
+    }
+  ],
+  "selection": {
+    "start": {
+      "observations": 0,
+      "true_model": 0.1,
+      "other": 0.1,
+      "incumbent": 0.8,
+      "diversity": 0.05775106583832926
+    },
+    "peak": {
+      "observations": 14,
+      "true_model": 0.44353893184626325,
+      "other": 0.08703244575880598,
+      "incumbent": 0.4694286223949309,
+      "diversity": 0.0940113163930778
+    },
+    "end": {
+      "observations": 60,
+      "true_model": 0.9976993798555741,
+      "other": 0.0009288078593376734,
+      "incumbent": 0.00137181228508815,
+      "diversity": 0.0007655074695054625
+    }
+  },
+  "jump_scale": {
+    "gaussian": 0.09503206578215367,
+    "gaussian_shrunk": 0.04390375300593452,
+    "jumps_equal_variance": 0.042538942158077145,
+    "jumps_unscaled": 0.09207785833077131,
+    "predicted_ratio": 0.46198883129171486
+  }
+}

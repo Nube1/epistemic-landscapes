@@ -1,0 +1,19 @@
+PYTHON ?= python3
+
+.PHONY: install test cpp results paper overleaf clean
+install:
+	$(PYTHON) -m pip install ".[test]"
+cpp:
+	cmake -S . -B build/cpp && cmake --build build/cpp && ctest --test-dir build/cpp --output-on-failure
+test: cpp
+	$(PYTHON) -P -m pytest
+results:
+	$(PYTHON) -P -m epilandscapes all
+	$(PYTHON) scripts/proof_checks.py
+paper:
+	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error -silent main.tex supplement.tex
+# One zip with the paper, the supplement and the figures, ready to upload to Overleaf.
+overleaf:
+	mkdir -p dist && cd paper && zip -q ../dist/epistemic-landscapes-overleaf.zip main.tex supplement.tex figures/*.pdf
+clean:
+	rm -rf build dist && cd paper && latexmk -C -silent main.tex supplement.tex

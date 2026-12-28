@@ -1,0 +1,71 @@
+dictionary,observations,measure,auc,power
+Separate groups,10,Component diversity,0.608108,0.1
+Separate groups,10,Mean pairwise distance,0.790104,0.253
+Separate groups,10,Label entropy,0.499998,0.05
+Separate groups,10,Truncated bar entropy,0.491295,0.049
+Separate groups,10,Total bar length,0.49478,0.053
+Separate groups,20,Component diversity,0.736453,0.278
+Separate groups,20,Mean pairwise distance,0.911281,0.511
+Separate groups,20,Label entropy,0.500013,0.05
+Separate groups,20,Truncated bar entropy,0.517336,0.067
+Separate groups,20,Total bar length,0.515675,0.056
+Separate groups,50,Component diversity,0.946923,0.762
+Separate groups,50,Mean pairwise distance,0.989723,0.94
+Separate groups,50,Label entropy,0.500001,0.05
+Separate groups,50,Truncated bar entropy,0.508919,0.058
+Separate groups,50,Total bar length,0.514256,0.067
+Separate groups,100,Component diversity,0.99622,0.993
+Separate groups,100,Mean pairwise distance,0.999684,1.0
+Separate groups,100,Label entropy,0.5000015,0.05
+Separate groups,100,Truncated bar entropy,0.515592,0.069
+Separate groups,100,Total bar length,0.510584,0.059
+Separate groups,200,Component diversity,0.999989,1.0
+Separate groups,200,Mean pairwise distance,0.999999,1.0
+Separate groups,200,Label entropy,0.499991,0.05
+Separate groups,200,Truncated bar entropy,0.488783,0.059
+Separate groups,200,Total bar length,0.4865,0.045
+Separate groups,500,Component diversity,1.0,1.0
+Separate groups,500,Mean pairwise distance,1.0,1.0
+Separate groups,500,Label entropy,0.4999995,0.05
+Separate groups,500,Truncated bar entropy,0.512743,0.064
+Separate groups,500,Total bar length,0.506018,0.053
+Separate groups,1000,Component diversity,1.0,1.0
+Separate groups,1000,Mean pairwise distance,1.0,1.0
+Separate groups,1000,Label entropy,0.500005,0.05
+Separate groups,1000,Truncated bar entropy,0.483966,0.036
+Separate groups,1000,Total bar length,0.473494,0.037
+Chain of models,10,Component diversity,0.686831,0.224
+Chain of models,10,Mean pairwise distance,0.84605,0.427
+Chain of models,10,Label entropy,0.499997,0.05
+Chain of models,10,Truncated bar entropy,0.507755,0.045
+Chain of models,10,Total bar length,0.494864,0.042
+Chain of models,20,Component diversity,0.762846,0.308
+Chain of models,20,Mean pairwise distance,0.95643,0.787
+Chain of models,20,Label entropy,0.499994,0.05
+Chain of models,20,Truncated bar entropy,0.501863,0.042
+Chain of models,20,Total bar length,0.49564,0.031
+Chain of models,50,Component diversity,0.869719,0.53
+Chain of models,50,Mean pairwise distance,0.998482,0.997
+Chain of models,50,Label entropy,0.5000145,0.05
+Chain of models,50,Truncated bar entropy,0.515999,0.053
+Chain of models,50,Total bar length,0.521412,0.062
+Chain of models,100,Component diversity,0.891053,0.583
+Chain of models,100,Mean pairwise distance,0.999865,1.0
+Chain of models,100,Label entropy,0.5000005,0.05
+Chain of models,100,Truncated bar entropy,0.486895,0.041
+Chain of models,100,Total bar length,0.486883,0.043
+Chain of models,200,Component diversity,0.923601,0.677
+Chain of models,200,Mean pairwise distance,1.0,1.0
+Chain of models,200,Label entropy,0.5000055,0.05
+Chain of models,200,Truncated bar entropy,0.519523,0.065
+Chain of models,200,Total bar length,0.51867,0.062
+Chain of models,500,Component diversity,0.946075,0.77
+Chain of models,500,Mean pairwise distance,1.0,1.0
+Chain of models,500,Label entropy,0.4999775,0.05
+Chain of models,500,Truncated bar entropy,0.509191,0.051
+Chain of models,500,Total bar length,0.505096,0.049
+Chain of models,1000,Component diversity,0.968515,0.855
+Chain of models,1000,Mean pairwise distance,1.0,1.0
+Chain of models,1000,Label entropy,0.50002,0.05
+Chain of models,1000,Truncated bar entropy,0.478773,0.042
+Chain of models,1000,Total bar length,0.47827,0.039

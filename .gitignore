@@ -1,0 +1,16 @@
+build/
+dist/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+*.so
+# LaTeX by-products; the PDFs come from `make paper`
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.pdf

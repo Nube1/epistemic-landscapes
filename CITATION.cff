@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the paper and this repository at its version tag."
+title: "Persistent Homology of Epistemic Landscapes: paper and code"
+type: software
+authors:
+  - family-names: Mahomane
+    given-names: "Ronald R."
+version: 1.0.0
+date-released: 2026-12-29
+repository-code: "https://github.com/Nube1/epistemic-landscapes"

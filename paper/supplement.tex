@@ -1,0 +1,1045 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,graphicx,microtype,hyperref,natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\thesection}{S\arabic{section}}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{3.0em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{3.0em}{3.9em}}
+\makeatother
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Counterexample}
+\newcommand{\Hdist}{d_{\mathrm H}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\PD}{\operatorname{Dgm}}
+\newcommand{\VR}{\operatorname{VR}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Pstar}{P^\ast}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\title{Mathematical Supplement\\[4pt]\large Persistent Homology of Epistemic Landscapes:\\ Model Monoculture and Performative Drift in Financial Markets}
+\author{Ronald R. Mahomane \and Samuel M. Nuugulu \and Johnny Mahlangu}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This supplement develops the probability, statistical geometry, persistence theory, decision theory and dynamical-system arguments underlying the standalone manuscript. All notation, hypotheses and mathematical dependencies are stated here. We give complete derivations of finite-sample Bayesian concentration; Hellinger stability of adequacy filtrations; elder-rule minimax death times; weighted single-linkage diversity, merge decomposition, stability under dictionary replacement and strict concavity; finite-sample Hellinger estimation; a two-law feedback stability boundary; sharp stress-event envelopes; and the observable-topology formulas. We explicitly separate established results from their applications, provide counterexamples to unconditional claims and explain the implementation checks. No empirical market or fund data are used.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{Scope, notation and assumptions}
+\label{sec:notation}
+The primary objects are predictive probability laws on a common measurable outcome space \((\mathsf X,\mathcal X)\). For each finite dictionary there exists a common dominating measure; for example the sum of its finitely many probability measures and the reference law. When random predictive laws are used, they are probability kernels measurable with respect to the information available at the time of forecasting. All Hellinger statements are pathwise for realised laws; averaging over random laws requires no additional independence unless specifically stated. The KL identity uses finite directed divergences or separately integrable log ratios as indicated.
+Table~\ref{tab:notation} collects the notation.
+
+\begin{table}[htbp]\centering
+\caption{Notation used in the supplement and manuscript.}\label{tab:notation}
+\begin{tabular}{p{.25\linewidth}p{.66\linewidth}}\toprule
+Symbol & Meaning\\\midrule
+\(\Pstar_t,M_{i,t}\) & Conditional reference law and predictive law of model \(i\) at time \(t\).\\
+\(\pi_{i,t},w_{i,t}\) & Sequential posterior weight and deployment or wealth weight; distinct except under specified ideal allocation.\\
+\(\Hdist,\KL,\TV\) & Hellinger distance, directed Kullback--Leibler divergence, total variation distance.\\
+\(K_{\delta,a}(t)\) & Flag complex at pairwise similarity threshold \(\delta\) and adequacy threshold \(a\).\\
+\(\PD_q,d_B\) & Ordinary persistence diagram (including essential bars) and bottleneck distance.\\
+\(u_{ij},B_t(i,j)\) & Minimax edge distance in full similarity graph and minimax vertex adequacy barrier in a fixed graph.\\
+\(\mathcal C_r,m_C\) & Similarity components at scale \(r\) and their aggregate posterior masses.\\
+\(\mathcal D,\mathcal D_{\rm pair}\) & Integrated posterior-weighted component diversity and weighted mean pairwise Hellinger distance.\\
+\(\lambda,\kappa\) & Feedback mixing rate and expected-score forgetting rate in the two-law example.\\
+\(\alpha,\varepsilon\) & Error probability or specified event threshold and Hellinger uncertainty radius, defined locally.\\
+\(H_q,\Lambda_q\) & Simplicial homology in degree \(q\) and finite-bar persistence landscape.\\\bottomrule
+\end{tabular}
+\end{table}
+
+We use ordinary homology over \(\mathbb F_2\); persistent intervals that survive after the terminal finite complex are essential, with death \(+\infty\). Degree-zero intervals of zero length are diagonal points and may be ignored. Model indices with identical laws are permitted; their Hellinger distance is zero and the model space is then a pseudometric space. Passing to the quotient by equality of laws gives a metric space. We keep labels for Bayesian updating but formulate weighted diversity so arbitrary label duplication has no effect. Except for explicitly infinite-time arguments, the statements are finite sample and finite dictionary.
+
+The supplement invokes the established algebraic stability theorem for finite persistence modules as a mathematical theorem, rather than re-proving the full isometry theorem of persistence. All conditions needed to apply it are checked below; other arguments are presented directly.
+
+\section{Sequential learning and capital-weight selection}
+\label{sec:bayes}
+\subsection{Conditional log scores and posterior identities}
+Let \((\Omega,\mathcal F,(\mathcal F_t)_{t\geq0},\Prob)\) be a filtered probability space. Let \(X_{t+1}\) have \(\mathcal F_t\)-conditional law \(\Pstar_t\), and \(p_{k,t}\) be the density of an \(\mathcal F_t\)-measurable predictive probability law \(M_{k,t}\) with respect to a common dominating measure \(\mu_t\) (which may be chosen predictably). Assume each model density is positive \(\Pstar_t\)-almost surely when log scores are used, the initial weights \(\pi_{k,0}>0\), and \(K\) is finite.
+
+Define the weights by the sequential multiplicative update
+\begin{equation}
+ \pi_{k,t+1}=\frac{\pi_{k,t}p_{k,t}(X_{t+1})}
+ {\sum_{\ell=1}^K\pi_{\ell,t}p_{\ell,t}(X_{t+1})}.
+ \label{eq:Sbayes}
+\end{equation}
+Under the positivity assumption, the denominator is positive almost surely and the updated vector lies in the interior of the probability simplex. Iterating the ratio for two labels \(j,k\) gives
+\begin{equation}
+ \log\frac{\pi_{j,n}}{\pi_{k,n}}
+ =
+ \log\frac{\pi_{j,0}}{\pi_{k,0}}
+ +\sum_{t=0}^{n-1}
+ \log\frac{p_{j,t}(X_{t+1})}{p_{k,t}(X_{t+1})}.
+ \label{eq:odds}
+\end{equation}
+The normalisation cancels exactly at each step. If the densities are fixed Bayesian likelihoods, these are Bayesian posterior model probabilities; for time-dependent predictable model forecasts \eqref{eq:Sbayes} is a prequential multiplicative weighting rule and is Bayesian under the corresponding conditional model likelihood.
+
+Let \(p_t^\ast\) denote a density of \(\Pstar_t\); define
+\[
+ D_{k,t}=\KL(\Pstar_t\Vert M_{k,t})
+ =\int p_t^\ast\log(p_t^\ast/p_{k,t})\,d\mu_t .
+\]
+If both directed divergences are finite then subtracting them, with terms on the support of \(p_t^\ast\), yields
+\begin{equation}
+ D_{k,t}-D_{j,t}=\int\log(p_{j,t}/p_{k,t})\,d\Pstar_t
+ =\E\!\left[\left.
+ \log\frac{p_{j,t}(X_{t+1})}{p_{k,t}(X_{t+1})}
+ \right|\mathcal F_t\right].
+ \label{eq:score}
+\end{equation}
+When both KL divergences are infinite this difference cannot be defined by subtracting infinities; an integrable relative log score may still be used directly, but the KL-gap interpretation then requires care.
+
+\subsection{An ideal complete-claims wealth-share interpretation}
+Suppose the next payoff has finitely many states \(x\in\mathsf X\). A state claim pays one unit only in state \(x\) and is traded at a common strictly positive price \(c_t(x)\). An agent with wealth \(W_{k,t}>0\) spends exactly the fraction \(p_{k,t}(x)\) of wealth on this claim. Since the fractions sum to one, the agent exhausts wealth, buying \(W_{k,t}p_{k,t}(x)/c_t(x)\) units. The future wealth in state \(x\) is this same quantity, with no other payoffs. Let \(w_{k,t}=W_{k,t}/\sum_j W_{j,t}\). Then
+\[
+ w_{k,t+1}
+ =\frac{W_{k,t}p_{k,t}(x)/c_t(x)}
+ {\sum_j W_{j,t}p_{j,t}(x)/c_t(x)}
+ =\frac{w_{k,t}p_{k,t}(x)}{\sum_j w_{j,t}p_{j,t}(x)} .
+\]
+Thus if \(w_0=\pi_0\) and the same likelihoods are used, induction gives \(w_t=\pi_t\) at every date, almost surely under positive payoffs. The claim is an accounting identity for a specified allocation rule and common prices. It is not an equilibrium-existence theorem, nor does it establish equality of real portfolio returns and log scores. For example, if all agents allocate the same portfolio independently of their predictive probabilities, relative wealth shares remain constant under common returns, while the statistical posterior may change. This explicit counterexample separates forecasting and wealth allocation.
+
+\subsection{Conditional exponential inequality}
+The exponential bound for bounded variables is due to \citet{hoeffding} and its use for martingale differences to \citet{azuma}. We state and prove the conditional form that the theorem needs.
+
+\begin{lemma}[Conditional Hoeffding bound]\label{lem:hoeffding}
+Let \(Z\) be a real random variable with deterministic \(a\leq Z\leq b\) a.s., and let \(\mathcal G\) be a sub-\(\sigma\)-field. For every real \(v\),
+\begin{equation}
+ \E[e^{v(Z-\E[Z\mid\mathcal G])}\mid\mathcal G]
+ \leq\exp\!\left(\frac{v^2(b-a)^2}{8}\right)\quad\text{a.s.}
+ \label{eq:conditionalhoeffding}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For an ordinary probability law on \([a,b]\), let \(L(v)=\log \E e^{vZ}\). Boundedness justifies twice differentiating its moment-generating function under the integral sign. In the exponentially tilted law with weights proportional to \(e^{vZ}\), one obtains \(L'(v)=\E_v Z\) and \(L''(v)=\operatorname{Var}_v(Z)\). For every law supported on this interval, writing \(m=\E Z\),
+\[
+ 0\leq\E[(Z-a)(b-Z)]=(a+b)m-ab-\E Z^2,
+\]
+hence
+\[
+ \operatorname{Var}(Z)\leq(m-a)(b-m)\leq (b-a)^2/4.
+\]
+In particular this bound applies to all tilted laws. With \(L(0)=0\) and \(L'(0)=m\), Taylor's formula with integral remainder yields \(L(v)-vm\leq v^2(b-a)^2/8\), for either sign of \(v\). Exponentiating proves the bound for an ordinary law. The same calculation applies conditional on \(\mathcal G\) to the conditional distribution of the real variable \(Z\); such conditional distributions can be obtained from conditional probabilities at rational thresholds. Equivalently, the conditional moment-generating function and its derivatives are bounded and satisfy the same variance inequality almost surely. This proves \eqref{eq:conditionalhoeffding}.
+\end{proof}
+
+\begin{theorem}[Finite-sample posterior concentration]\label{thm:concentration}
+Let \(K\geq2\), with updates \eqref{eq:Sbayes}. Assume one fixed label \(k^\star\) and constants \(B>0,g>0\) satisfy
+\[
+ Z_{k,t+1}=\log(p_{k^\star,t}(X_{t+1})/p_{k,t}(X_{t+1}))
+ \in[-B,B],\qquad
+ \E[Z_{k,t+1}\mid\mathcal F_t]\geq g
+\]
+almost surely for all \(k\ne k^\star\) and \(0\leq t<n\).
+For \(0<\alpha<1\), put \(L_n=ng-B\sqrt{2n\log((K-1)/\alpha)}\).
+Then with probability at least \(1-\alpha\) every competitor obeys
+\[
+ \log\frac{\pi_{k^\star,n}}{\pi_{k,n}}
+ \geq\log\frac{\pi_{k^\star,0}}{\pi_{k,0}}+L_n
+\]
+and
+\begin{equation}
+ \pi_{k^\star,n}\geq
+ \left(1+\frac{1-\pi_{k^\star,0}}{\pi_{k^\star,0}}e^{-L_n}\right)^{-1}.
+ \label{eq:posteriorbound}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix a competitor \(k\) and write \(Y_{t+1}=Z_{k,t+1}-\E[Z_{k,t+1}\mid\mathcal F_t]\). These are martingale differences. Apply Lemma~\ref{lem:hoeffding} with \(a=-B,b=B\) to obtain
+\[
+ \E[e^{-vY_{t+1}}\mid\mathcal F_t]\leq e^{v^2B^2/2},\qquad v>0.
+\]
+Iterating conditional expectations using that \(\sum_{j=1}^tY_j\) is \(\mathcal F_t\)-measurable gives
+\[
+ \E e^{-v\sum_{t=0}^{n-1}Y_{t+1}}\leq e^{nv^2B^2/2}.
+\]
+By exponential Markov inequality,
+\[
+ \Prob\left(\sum_{t=0}^{n-1}Y_{t+1}\leq-z\right)
+ \leq e^{-vz+nv^2B^2/2}.
+\]
+Minimising the exponent over \(v>0\) at \(v=z/(nB^2)\), for \(z>0\), gives \(e^{-z^2/(2nB^2)}\). Since the sum of the conditional means is at least \(ng\) almost surely,
+\[
+ \Prob\left(\sum_{t=0}^{n-1}Z_{k,t+1}<ng-z\right)
+ \leq e^{-z^2/(2nB^2)}.
+\]
+Set \(z=B\sqrt{2n\log((K-1)/\alpha)}\). The failure probability for this competitor is at most \(\alpha/(K-1)\); the union bound makes the simultaneous event have probability at least \(1-\alpha\). Use \eqref{eq:odds}. On that event each competing posterior odds ratio satisfies
+\[
+ \frac{\pi_{k,n}}{\pi_{k^\star,n}}\leq
+ \frac{\pi_{k,0}}{\pi_{k^\star,0}}e^{-L_n}.
+\]
+Summing over all \(k\ne k^\star\) and using \(1=\pi_{k^\star,n}+\sum_{k\ne k^\star}\pi_{k,n}\), rearrange to obtain \eqref{eq:posteriorbound}.
+\end{proof}
+
+\begin{corollary}[Almost-sure selection with a persistent conditional gap]\label{cor:as}
+If the assumptions of Theorem~\ref{thm:concentration} hold for every \(n\) with the same positive \(g\) and finite \(B\), then \(\pi_{k^\star,n}\to1\) almost surely. Eventually, almost surely,
+\[
+ 1-\pi_{k^\star,n}\leq
+ \frac{1-\pi_{k^\star,0}}{\pi_{k^\star,0}}\,e^{-ng/2}.
+\]
+\end{corollary}
+\begin{proof}
+In the preceding proof choose \(z=ng/2\). The probability that any competing log-odds increment is less than \(ng/2\) is bounded by \((K-1)e^{-ng^2/(8B^2)}\). Summing these probabilities over \(n\geq1\) gives a finite number. The first Borel--Cantelli lemma implies that almost surely only finitely many failures occur. The bound then follows from the summed odds, using \(1-\pi_{k^\star,n}\leq(1-\pi_{k^\star,n})/\pi_{k^\star,n}\).
+\end{proof}
+This result does not require iid observations. It does require a uniformly preferred fixed label; if feedback reverses model rankings then the hypothesis fails. For iid observations and fixed predictive laws, if their log ratios are integrable, the strong law of large numbers applied to \eqref{eq:odds} instead yields \(n^{-1}\log(\pi_{j,n}/\pi_{k,n})\to D_k-D_j\) almost surely, without bounded log ratios. For fixed iid models that are all incorrect, \citet{berk} shows that the posterior concentrates on the minimisers of the KL divergence. None of these results establishes instantaneous tracking of a changing optimum.
+
+\section{Hellinger geometry and information inequalities}
+\label{sec:h}
+\subsection{Definition, metric properties and information geometry}
+For probability laws \(P,Q\), choose any dominating measure \(\mu\) and densities \(p,q\). Define the affinity \(\mathcal A(P,Q)=\int\sqrt{pq}\,d\mu\), and
+\begin{equation}
+ \Hdist^2(P,Q)=\tfrac12\int(\sqrt p-\sqrt q)^2d\mu=1-\mathcal A(P,Q).
+ \label{eq:hellinger}
+\end{equation}
+By the Cauchy--Schwarz inequality, \(0\leq\mathcal A(P,Q)\leq1\). The value is independent of the choice of dominating measure: if \(\nu\) is another such measure, use \(\tau=\mu+\nu\). The densities relative to \(\tau\) can be written \(p_\tau=p_\mu\,d\mu/d\tau\), \(q_\tau=q_\mu\,d\mu/d\tau\) on the support of \(\mu\); this gives the same affinity by change of measure. The calculation with \(\nu\) gives equality of the two definitions. A dominating finite measure can always be obtained from the finitely many laws considered at one time. Working under a common dominating measure for any triple, the norm formula gives symmetry, positivity, equality only for identical laws and the triangle inequality in \(L^2\). The same argument shows the reverse triangle inequality
+\begin{equation}
+ |\Hdist(P,M)-\Hdist(Q,M)|\leq\Hdist(P,Q).
+ \label{eq:reverse}
+\end{equation}
+
+For a parametric family \(\theta\mapsto P_\theta\) dominated locally by \(\mu\), suppose differentiability in quadratic mean at \(\theta\): for a score vector \(\dot\ell_\theta\) with finite second moment,
+\[
+ \left\|\sqrt{p_{\theta+h}}-\sqrt{p_\theta}
+       -\tfrac12 h^\top\dot\ell_\theta\sqrt{p_\theta}\right\|_{L^2(\mu)}
+ =o(\|h\|).
+\]
+The squared norm of the linear term is \(\frac14 h^\top I(\theta)h\) with \(I(\theta)=\E_\theta[\dot\ell_\theta\dot\ell_\theta^\top]\). Expanding the squared norm, the cross term is \(o(\|h\|^2)\) by Cauchy--Schwarz and the remainder squared is \(o(\|h\|^2)\). Multiplication by \(1/2\) proves
+\[
+ \Hdist^2(P_\theta,P_{\theta+h})=\tfrac18 h^\top I(\theta)h+o(\|h\|^2).
+\]
+This is the standard local expansion \citep{vaart}. It is local and imposes no global rankings between metrics.
+
+\subsection{KL, total variation and mixture bounds}
+The two lemmas below are standard, and \citet{gibbs} survey inequalities of this kind. We prove them so that the constants match our normalisation of the Hellinger distance.
+
+\begin{lemma}[Hellinger--KL inequality]\label{lem:KL}
+For any probability laws,
+\[
+ \Hdist(P,Q)\leq\sqrt{1-e^{-\KL(P\Vert Q)/2}}
+ \leq\sqrt{\KL(P\Vert Q)/2},
+\]
+where the latter right-hand side is \(+\infty\) for infinite KL, and \(e^{-\infty}=0\).
+\end{lemma}
+\begin{proof}
+If KL is finite, \(P\ll Q\), and \(\log(p/q)\) is \(P\)-integrable. In particular the negative part is finite: on \(q>p>0\), \(p\log(q/p)\leq q\) using \(\log x\leq x\). On the support of \(P\),
+\[
+ \mathcal A(P,Q)=\E_P\exp[-\tfrac12\log(p/q)] .
+\]
+Jensen's inequality for the convex exponential gives
+\(\mathcal A(P,Q)\geq \exp[-\KL(P\Vert Q)/2]\). Equation \eqref{eq:hellinger} and \(1-e^{-x}\leq x\) for \(x\geq0\) imply the result. For infinite KL the bound reduces to \(\Hdist\leq1\), already established.
+\end{proof}
+
+\begin{lemma}[Variation and mixture inequalities]\label{lem:variation}
+For probability laws \(P,Q,R\) and \(0\leq\lambda\leq1\),
+\begin{align}
+ \Hdist^2(P,Q)&\leq\TV(P,Q)
+ \leq \Hdist(P,Q)\sqrt{2-\Hdist^2(P,Q)},\label{eq:tvH}\\
+ \Hdist^2((1-\lambda)P+\lambda Q,R)&\leq
+ (1-\lambda)\Hdist^2(P,R)+\lambda\Hdist^2(Q,R).\label{eq:mixbound}
+\end{align}
+\end{lemma}
+\begin{proof}
+Pointwise for \(p,q\geq0\), \((\sqrt p-\sqrt q)^2\leq|p-q|\), proving the first inequality after integrating and dividing by two. For the upper bound write
+\[
+ 2\TV(P,Q)=\int |\sqrt p-\sqrt q|(\sqrt p+\sqrt q)\,d\mu.
+\]
+Cauchy--Schwarz gives the product of the two \(L^2\) norms, whose squares are \(2\Hdist^2(P,Q)\) and \(4-2\Hdist^2(P,Q)\). Divide by two and simplify. For the mixture, choose a dominating measure for all three laws. Concavity of the square root gives
+\[
+ \sqrt{(1-\lambda)p+\lambda q}\sqrt r
+ \geq(1-\lambda)\sqrt{pr}+\lambda\sqrt{qr}.
+\]
+Integrate, subtract from one and use \eqref{eq:hellinger}. Symmetry gives convexity in either argument.
+\end{proof}
+
+\begin{example}[KL and Hellinger rankings differ]\label{ex:rank}
+For \(P=(0.9,0.1)\), \(Q=(0.7,0.3)\), \(R=(0.99,0.01)\), direct substitution gives
+\[
+ \begin{array}{c|cc}
+ &Q&R\\\hline
+ \KL(P\Vert\cdot) &0.1163217566&0.1444793475\\
+ \Hdist(P,\cdot)&0.1818502844&0.1563625916
+ \end{array}
+\]
+All laws have full support. The strict inequalities have opposite ordering. Thus even in a finite regular probability family, KL-based Bayesian selection and the global minimum of Hellinger adequacy need not coincide.
+\end{example}
+The exact expressions are, for each \(q\in\{0.7,0.99\}\),
+\(0.9\log(0.9/q)+0.1\log(0.1/(1-q))\) and
+\(\sqrt{1-\sqrt{0.9q}-\sqrt{0.1(1-q)}}\).
+
+\subsection{Why the unrestricted mixture simplex is contractible}
+Let \(\bar M_\pi=\sum_i\pi_iM_i\) on the simplex \(\Delta_{K-1}\). For fixed \(P\), \(\pi\mapsto \Hdist^2(P,\bar M_\pi)\) is convex by \eqref{eq:mixbound}, since mixtures compose linearly. For any \(a\geq0\), the sublevel
+\[
+ S_a=\{\pi\in\Delta_{K-1}:\Hdist(P,\bar M_\pi)\leq a\}
+\]
+is a convex subset of the simplex (equivalently use threshold \(a^2\) for the square). If nonempty, choose \(\pi_0\in S_a\); the map \((\pi,t)\mapsto(1-t)\pi+t\pi_0\) is a continuous contraction inside \(S_a\). Thus all higher homology vanishes, and there is one connected component whenever nonempty. This does not rule out topology of restricted nonconvex subsets, nor of a finite discrete approximation with its own similarity edges. It rules out an automatic transfer of findings from the model complex to the full unconstrained mixture simplex.
+
+\section{Persistent model landscapes and stability}
+\label{sec:pers}
+\subsection{Finite flag complexes and persistent homology}
+Let \(X=\{M_1,\ldots,M_K\}\) label a finite dictionary and \(d_{ij}=\Hdist(M_i,M_j)\). For \(\delta\geq0\), the Rips complex is the abstract simplicial complex
+\[
+ K_\delta=\{\sigma\subseteq X:\forall M_i,M_j\in\sigma,\ d_{ij}\leq\delta\}.
+\]
+It contains individual vertices at every scale; nonempty faces of a simplex satisfy the same edge bound. For a reference law \(P\), let \(f(M_i)=\Hdist(P,M_i)\), \(f(\sigma)=\max_{i\in\sigma}f(M_i)\) for nonempty \(\sigma\), and define
+\[
+ K_{\delta,a}(P)=\{\sigma\in K_\delta:f(\sigma)\leq a\}.
+\]
+Because any face has filter value no larger than that of its coface, this is a subcomplex for every \(a\). Increasing \(a\) gives inclusions. The degree-\(q\) chain group is the vector space spanned by \(q\)-simplices over \(\mathbb F_2\), with boundary the sum of codimension-one faces; each codimension-two face is counted twice in the double boundary, so \(\partial^2=0\). Homology is \(\ker\partial_q/\operatorname{im}\partial_{q+1}\). Inclusions induce linear maps between homology groups.
+
+Only finitely many simplex values occur, so the filtration is constructible and all homology groups have finite rank. Its persistence module decomposes into finitely many intervals (finite or essential); the standard diagram records the interval endpoints. The filtration is empty below zero and constant above one. The bottleneck distance \(d_B\) compares diagrams after adjoining diagonal points with unlimited multiplicity; its cost for finite endpoints is their maximum absolute coordinate displacement and the cost of matching to the diagonal is half lifetime. Infinite deaths must match infinite deaths; their cost is the difference of finite births. No claim here equates an essential class to a finite interval.
+
+\subsection{Uniform-filter and interleaving argument}
+We use the following established finite-module algebraic stability theorem: if two pointwise finite-dimensional, constructible one-parameter persistence modules over a field admit an \(\varepsilon\)-interleaving, then their diagrams have bottleneck distance at most \(\varepsilon\), with the extended convention for essential intervals. The diagram form for functions is due to \citet{cohenstability}, and the form for interleaved modules to \citet{proximity}; \citet{bauer} give a direct proof and \citet{chazal} treat geometric complexes. The applicable maps in the present setting are explicit inclusions, as follows.
+
+\begin{lemma}[Stability on a common finite complex]\label{lem:interleave}
+Let \(K\) be a fixed finite simplicial complex and let \(f,g\) be functions on simplices that are nondecreasing under face inclusion. If \(\sup_{\sigma\in K}|f(\sigma)-g(\sigma)|\leq\varepsilon\), their diagrams satisfy
+\[
+ d_B(\PD_q(f),\PD_q(g))\leq\varepsilon
+\]
+in every degree.
+\end{lemma}
+\begin{proof}
+For each real \(a\) define \(K^f_a=\{\sigma:f(\sigma)\leq a\}\) and analogously \(K^g_a\). The uniform inequality implies
+\[
+ K^f_a\subseteq K^g_{a+\varepsilon},
+ \qquad K^g_a\subseteq K^f_{a+\varepsilon}.
+\]
+These maps commute with inclusions as the parameter increases. Their compositions are the canonical inclusions \(K^f_a\hookrightarrow K^f_{a+2\varepsilon}\) and \(K^g_a\hookrightarrow K^g_{a+2\varepsilon}\). After applying homology they are precisely an \(\varepsilon\)-interleaving. The finite-module stability theorem applies because the complex is finite and both functions are real-valued with finite sets of critical values. This proves the inequality, including essential intervals.
+\end{proof}
+
+\begin{theorem}[Epistemic landscape stability]\label{thm:land}
+On a fixed finite dictionary and fixed \(\delta\),
+\[
+ d_B\big(\PD_q(f_P;K_\delta),\PD_q(f_Q;K_\delta)\big)
+ \leq \Hdist(P,Q)\leq\sqrt{1-e^{-\KL(P\Vert Q)/2}}
+ \leq\sqrt{\KL(P\Vert Q)/2}.
+\]
+\end{theorem}
+\begin{proof}
+Equation \eqref{eq:reverse} bounds the difference at each vertex. For every nonempty simplex \(\sigma\),
+\[
+ \left|\max_{i\in\sigma}f_P(M_i)-\max_{i\in\sigma}f_Q(M_i)\right|
+ \leq\max_{i\in\sigma}|f_P(M_i)-f_Q(M_i)|
+ \leq\Hdist(P,Q).
+\]
+The first inequality holds because each entry of one vector is within the uniform bound of its corresponding entry in the other. Therefore Lemma~\ref{lem:interleave} applies. Lemma~\ref{lem:KL} supplies the KL bounds.
+\end{proof}
+
+\begin{corollary}[Distributional feedback]\label{cor:drift}
+Let \(P_{t+1}=(1-\lambda_t)P_t+\lambda_t F(w_t)\), \(0\leq\lambda_t\leq1\), on the fixed dictionary. Then
+\[
+ d_B(\PD_q(t+1),\PD_q(t))
+ \leq\sqrt{\lambda_t}\,\Hdist(F(w_t),P_t)\leq\sqrt{\lambda_t}.
+\]
+If \(t\mapsto P_t\) has \(\Hdist(P_t,P_s)\leq L|t-s|\) for all \(s,t\), the same Lipschitz bound holds for the diagram path.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:mixbound} with \(R=P_t\), so the term of weight \(1-\lambda_t\) vanishes. Take square roots and use Theorem~\ref{thm:land}. The Lipschitz statement follows by applying the theorem at every pair of indices.
+\end{proof}
+This result bounds diagram motion. It does not assign a unique labelled persistence interval across ties, imply continuous derivative of every labelled bar, or identify the causal distribution map \(F\). A vineyard can track diagrams over a specified one-parameter path \citep{vineyard}; its implementation still requires conventions for changing order and ties.
+
+\subsection{Joint similarity and adequacy perturbations}
+\begin{proposition}[Matched dictionaries and scale margins]\label{prop:joint}
+Suppose models \(M_i\) and \(\widetilde M_i\) are matched by the same finite label set, with \(\max_i\Hdist(M_i,\widetilde M_i)\leq\eta\) and \(\Hdist(P,\widetilde P)\leq\varepsilon\). Then
+\begin{equation}
+ K_{\delta,a}(P,M)\subseteq
+ K_{\delta+2\eta,a+\varepsilon+\eta}(\widetilde P,\widetilde M)
+ \label{eq:joint}
+\end{equation}
+as complexes on the common labels, and the reverse inclusion with the roles interchanged holds under the same shift. If \(|d_{ij}-\delta|>2\eta\) for every distinct pair \(i,j\), the two fixed-\(\delta\) complexes coincide and
+\[
+ d_B(\PD_q(f_P;K_\delta),\PD_q(f_{\widetilde P};\widetilde K_\delta))
+ \leq\varepsilon+\eta .
+\]
+\end{proposition}
+\begin{proof}
+The triangle inequality in both directions gives
+\[
+ |d_{ij}-\widetilde d_{ij}|
+ \leq\Hdist(M_i,\widetilde M_i)+\Hdist(M_j,\widetilde M_j)\leq2\eta.
+\]
+Likewise
+\(\left|\Hdist(P,M_i)-\Hdist(\widetilde P,\widetilde M_i)\right|
+ \leq\varepsilon+\eta\).
+If \(\sigma\) is present in the left-hand complex, every edge remains below the shifted similarity threshold, and every vertex remains below the shifted adequacy threshold. This proves \eqref{eq:joint}. The reverse follows by symmetry. At fixed \(\delta\), an edge of length less than \(\delta-2\eta\) remains strictly below \(\delta\), and one greater than \(\delta+2\eta\) remains strictly above. Hence edge sets coincide and, since the complexes are flag complexes, so do all simplices. Apply Lemma~\ref{lem:interleave} to the vertex-filter bound (extended by maxima).
+\end{proof}
+The two inclusions constitute a shift of the two-parameter system. We do not claim a unique ordinary barcode for the two-parameter module or use the one-parameter isometry theorem on it, since persistence modules with several parameters have no complete discrete invariant of that kind \citep{multid}. Thresholds shifted above one simply correspond to a fully admitted similarity or adequacy parameter.
+
+\begin{example}[Failure of fixed-scale stability without a margin]\label{ex:margin}
+Let \(P_0=\mathrm{Bern}(1/2)\), \(Q(p)=\mathrm{Bern}(p)\), \(p>1/2\). The Hellinger distance from \(P_0\) is continuous and strictly increasing on \((1/2,1)\), since its squared affinity is determined by \(\sqrt p+\sqrt{1-p}\), strictly decreasing on that interval. Fix \(p_0\) in the interval and \(\delta=\Hdist(P_0,Q(p_0))\). For arbitrarily small \(h>0\) with both parameters in the interval, use dictionaries \(\{P_0,Q(p_0-h)\}\) and \(\{P_0,Q(p_0+h)\}\), with reference law \(P_0\). The first graph contains its unique possible edge, the second does not. The first degree-zero adequacy diagram contains one essential bar and the second two essential bars. Their extended bottleneck distance is infinite even though the matched model perturbation tends to zero by continuity. This demonstrates why the scale-margin hypothesis or a joint shift cannot be omitted.
+\end{example}
+
+\section{Minimax barriers, finite lifetimes and limits of contraction}
+\label{sec:minimax}
+Fix a finite graph \(G_\delta\) with a vertex filter \(f\). Its subgraph at threshold \(a\) consists of all vertices of value at most \(a\), together with edges whose endpoints satisfy this condition. Its connected components are also those of the corresponding flag subcomplex: higher simplices cannot change connectivity. For connected \(i,j\), define
+\[
+ B(i,j)=\min_{\gamma:i\leadsto j}\max_{v\in\gamma}f(v).
+\]
+Only simple paths need be considered, because erasing a loop cannot increase the maximum. Therefore the minimum is attained in the finite graph. We set \(B(i,j)=+\infty\) if no path exists.
+
+\begin{proposition}[Minimax barrier and death time]\label{prop:minimax}
+At threshold \(a\), vertices \(i,j\) lie in the same component if and only if \(B(i,j)\leq a\). Suppose the vertex filter values are distinct. A local minimum \(i\) that is not the lowest vertex of its whole connected component has a positive-length finite interval with
+\[
+ b(i)=f(i),\qquad
+ d(i)=\min_{j:f(j)<f(i)}B(i,j),\qquad
+ \ell(i)=d(i)-b(i).
+\]
+If \(i\) is the minimum of its full component the bar is essential; a vertex with a lower neighbour has no positive-length bar.
+\end{proposition}
+\begin{proof}
+The first claim is precisely the existence of a path in the induced subgraph at threshold \(a\). At threshold \(f(i)\), a strict local minimum is an isolated new vertex and creates an \(H_0\) class. A vertex with a lower neighbour attaches to an existing component at birth and creates no positive lifetime. Subsequent mergers identify two components: on \(H_0\) the map sends their distinct basis classes to the same basis class. A persistence interval representation can choose the older of the two components (the one of smaller birth value) to continue, and the younger one to terminate. This is the elder rule \citep{edelsbrunner}; repeated merging maintains the oldest birth in each current component. Accordingly the class born at \(i\) terminates precisely when its component first meets a vertex of smaller filter value. The first claim, followed by minimisation over all lower vertices, gives the stated death time. If no lower vertex is accessible, the bar survives into the terminal complex and is essential. If values tie, the rank and multiset of interval lengths remain determined by the filtration, but the label of an elder class can depend on tie order; any fixed face-before-coface tie order suffices computationally.
+\end{proof}
+
+\begin{proposition}[Meaning and persistence of a long bar]\label{prop:longbar}
+In the setting of Proposition~\ref{prop:minimax} let \(f(j)=\Hdist(P,M_j)\) and let \(i\) carry a finite bar with death \(d(i)\) and length \(\ell>0\). Every path in \(G_\delta\) from \(i\) to a vertex of smaller value contains a model \(M\) with \(\Hdist(P,M)\geq d(i)\) and \(\KL(P\Vert M)\geq-2\log(1-d(i)^2)\). If \(\Hdist(P,P')\leq\epsilon<\ell/2\), the diagram for \(P'\) on the same complex has a finite bar of length at least \(\ell-2\epsilon\).
+\end{proposition}
+\begin{proof}
+Each such path has maximum at least \(\min_{j:f(j)<f(i)}B(i,j)=d(i)\), and the maximum is attained at a vertex. Lemma~\ref{lem:KL} gives \(\Hdist^2(P,M)\leq1-e^{-\KL(P\Vert M)/2}\); solve for the divergence, with the value \(+\infty\) when \(d(i)=1\). For the last claim, Theorem~\ref{thm:land} bounds the bottleneck distance by \(\epsilon\), and for finite diagrams an optimal matching exists. Matching the bar to the diagonal costs \(\ell/2>\epsilon\), and matching it to an essential bar has infinite cost. It is therefore matched to a finite bar whose birth and death differ from its own by at most \(\epsilon\).
+\end{proof}
+
+\begin{lemma}[Barrier stability with fixed paths]\label{lem:barrier}
+If \(f,g\) are two vertex filters on the same graph with \(\|f-g\|_\infty\leq\eta\), then for connected \(i,j\) their finite barriers differ by at most \(\eta\).
+\end{lemma}
+\begin{proof}
+For each path, the two maxima differ by at most \(\eta\); choosing a minimising path for \(f\) yields \(B_g(i,j)\leq B_f(i,j)+\eta\). Reversing the filters gives the lower inequality.
+\end{proof}
+
+\begin{proposition}[Directional lifetime criterion]\label{prop:lifetime}
+On a time interval where the same vertex label \(i\) gives a finite interval and the set of accessible lower vertices is unchanged, if all vertex-filter paths are absolutely continuous, then the birth and death functions are absolutely continuous. The lifetime satisfies \(\dot\ell(t)=\dot d(t)-\dot b(t)\) almost everywhere. In particular it is nonincreasing when \(\dot d(t)\leq\dot b(t)\) almost everywhere.
+\end{proposition}
+\begin{proof}
+On a fixed finite graph, each minimax path maximum is the maximum of finitely many absolutely continuous functions; the maximum of two such functions is \((u+v+|u-v|)/2\), also absolutely continuous, and induction proves the finite version. The finite minimum is the negative of a finite maximum of negatives. The set of simple paths and possible lower vertices is finite and, by the hypotheses, remains unchanged. Thus the death function, a finite minimum of such maxima, is absolutely continuous. Birth is one vertex function. Their difference is absolutely continuous and has the displayed derivative almost everywhere. The fundamental theorem of calculus for absolutely continuous functions gives the monotonicity claim.
+\end{proof}
+The main manuscript states the directional criterion directly under absolute continuity of birth and death; this proposition supplies a primitive sufficient condition and clarifies where changes in elder identity must be handled separately.
+
+\begin{example}[A declining KL advantage can accompany a growing finite bar]\label{ex:decay}
+Use three full-support categorical laws
+\[
+ M_1=(.64,.35,.01),\quad M_2=(.49,.255,.255),\quad
+ M_3=(.64,.01,.35).
+\]
+Their Hellinger distances are
+\[
+ \Hdist(M_1,M_2)=\Hdist(M_2,M_3)\simeq0.301256,\qquad
+ \Hdist(M_1,M_3)\simeq0.491608.
+\]
+With \(\delta=0.4\), the graph is the path with edges \(\{1,2\}\) and \(\{2,3\}\).
+Initially set \(P=M_1\); the vertex filters are approximately
+\((0,0.301256,0.491608)\). Every newly admitted vertex connects to an existing component; the sole positive-length bar is essential. The KL advantage of \(M_1\) over \(M_3\), \(D_3-D_1\), is approximately 1.208818.
+Next set \(P'=(.98,.011,.009)\). The Hellinger filter is approximately
+\[
+ (0.3694661,\ 0.4540561,\ 0.3760684),
+\]
+so the \(M_3\) minimum yields a finite positive bar born at 0.3760684 and dies at the barrier 0.4540561, of lifetime approximately 0.0779877. Meanwhile the two endpoint KL divergences are 0.37855405 and 0.38566474, so the advantage of \(M_1\) over \(M_3\) falls to 0.00711070. A continuous interpolation \(P_s=(1-s)P+sP'\) preserves positive support and the fixed graph. As the relative KL advantage diminishes between the endpoints, the maximal finite lifetime increases from zero to a strictly positive value. Therefore a generic monotone contraction implication is false. All numerical values follow directly from finite sums with the rational input probabilities above.
+\end{example}
+A zero finite bar at the initial law may be regarded as a diagonal point. The example disproves a global implication about finite-lifetime totals or maxima; it does not contradict the local conditional sign criterion for a tracked individual class.
+
+\section{Posterior-weighted topological diversity}
+\label{sec:diversity}
+\subsection{Component separation and its ultrametric representation}
+Let \(d\) be a finite pseudometric on labels \(X\) with \(0\leq d\leq1\). The primary application is the Hellinger distance. For \(r\in[0,1]\), put an edge between labels if their distance is at most \(r\). Let \(\mathcal C_r\) be the partition into components. For a simplex weight vector \(\pi\) write \(m_C(\pi)=\sum_{i\in C}\pi_i\) and define
+\[
+ C_r(\pi)=1-\sum_{C\in\mathcal C_r}m_C(\pi)^2,\qquad
+ \mathcal D(\pi)=\int_0^1 C_r(\pi)\,dr .
+\]
+The function is a bounded step function of \(r\) since the graph changes only at finitely many distances. It is the conditional probability of separation between two independent categorical draws from \(\pi\) (not necessarily two independently trained models).
+
+Define
+\begin{equation}
+ u(i,j)=\min_{\gamma:i\leadsto j}\max_{(v,w)\in\gamma}d(v,w),
+ \quad u(i,i)=0.
+ \label{eq:ultra}
+\end{equation}
+Paths use the complete weighted graph; erasing loops gives a finite attained minimum. The full graph is connected at \(r=1\).
+
+\begin{theorem}[Ultrametric identity and duplicate invariance]\label{thm:ultra}
+The distance \(u\) is a pseudoultrametric, and
+\begin{equation}
+ \mathcal D(\pi)=\sum_{i,j}\pi_i\pi_j u(i,j)
+ \leq\sum_{i,j}\pi_i\pi_j d(i,j)=\mathcal D_{\rm pair}(\pi).
+ \label{eq:ultraidentity}
+\end{equation}
+If a law is replaced by any number of identical copies with weights summing to the original weight, \(\mathcal D\) and \(\mathcal D_{\mathrm{pair}}\) are unchanged.
+\end{theorem}
+\begin{proof}
+Nonnegativity, symmetry and zero diagonal follow directly. Concatenate a minimising path from \(i\) to \(k\) with one from \(k\) to \(j\); the maximum edge weight of the concatenation is \(\max\{u(i,k),u(k,j)\}\). Minimisation yields the strong triangle inequality
+\(u(i,j)\leq\max\{u(i,k),u(k,j)\}\).
+The direct edge shows \(u(i,j)\leq d(i,j)\).
+A pair connects at scale \(r\) exactly when some path has all edges at most \(r\), equivalently \(u(i,j)\leq r\). Since two independent draws have mass \(\pi_i\pi_j\),
+\[
+ C_r(\pi)=\sum_{i,j}\pi_i\pi_j\one\{u(i,j)>r\}.
+\]
+Integrate this finite sum; \(\int_0^1\one\{u>r\}dr=u\) for \(0\leq u\leq1\). This yields the identity; the inequality follows termwise.
+For duplication, collapse every new copy back to its original label. A path in the expanded set collapses to a path (possibly with repeated vertices) in the original set with no increased maximum edge length. Conversely an original path lifts to the expanded set by choosing any representative of each original vertex; all its edge lengths are unchanged. The distance between any two copies of one model is exactly zero. Thus all minimax distances between groups equal their originals; the same is true for direct distances. Group terms in the weighted sums to see that only the total copy mass appears. Both functionals are unchanged.
+\end{proof}
+This identifies the functional with the quadratic entropy of \citet{rao} on a single-linkage ultrametric. The representation is consistent with classical hierarchical clustering \citep{carlssonmemoli} and geometry-aware diversity \citep{leinster}; the particular predictive-law interpretation and accompanying results are the subject of this work.
+
+\subsection{Minimum-spanning-tree computation and pair charges}
+Consider Kruskal's algorithm \citep{kruskal} on the full graph including all zero edges. Its link to single-linkage clustering is due to \citet{gower}. It scans edges in nondecreasing order, merging components when an edge connects different components. Any tie order is allowed. As long as not all edges have been processed, the maintained graph forest has the same connectivity as all scanned edges: a skipped edge already has its endpoints connected, and adding it would not alter the partition. Consequently at each complete weight level the forest exactly represents \(\mathcal C_r\). The resulting \(K-1\) selected edges form a minimum spanning tree: for completeness, when an accepted edge joins two forest components, any spanning tree containing the earlier accepted edges can be modified to include it by adding the edge and deleting a crossing edge from the induced cycle; that crossing edge has weight at least the accepted edge because all strictly earlier edges have already joined their components or were redundant. The exchange preserves the earlier edges and does not increase weight. Induction starting with any optimal spanning tree proves optimality.
+
+\begin{theorem}[Exact weighted merge decomposition]\label{thm:mergediv}
+For each accepted edge of length \(e\), let \(A,B\) be the forest components just before the merger. Then
+\begin{equation}
+ \mathcal D(\pi)=2\sum_{\text{mergers }(A,B,e)} e\,m_A m_B.
+ \label{eq:merge}
+\end{equation}
+Every tie order gives the same sum. Writing \(d_{\max}=\max_{i,j}d(i,j)\), for any label \(k\),
+\begin{equation}
+ 0\leq\mathcal D(\pi)\leq d_{\max}(1-\textstyle\sum_i\pi_i^2)
+ \leq2d_{\max}(1-\pi_k).
+ \label{eq:divbound}
+\end{equation}
+If distance zero means identical predictive laws, \(\mathcal D=0\) if and only if the positive-weight labels all belong to one zero-distance equivalence class.
+\end{theorem}
+\begin{proof}
+The merger newly connects exactly the unordered pairs \(\{i,j\}\) with one vertex in \(A\) and the other in \(B\); all such pairs have first-connection threshold \(e\). Indeed they were disconnected before processing the edge, and any earlier strictly smaller level was fully processed. At a tied level, pairs that are newly connected at a particular merge have distance \(u(i,j)=e\), regardless of the internal tie order. The ordered pair mass newly connected is
+\(\sum_{i\in A,j\in B}2\pi_i\pi_j=2m_Am_B\). Every pair of distinct vertices is charged once because the final graph is connected. Multiplying by its threshold and summing recovers \eqref{eq:ultraidentity}. Diagonal pairs contribute zero; zero-length mergers contribute zero irrespective of ratios. This proves \eqref{eq:merge} and tie invariance. The first inequality in \eqref{eq:divbound} follows from \(u\geq0\). The next follows by bounding each off-diagonal term by \(d_{\max}\pi_i\pi_j\); the last follows since \(1-\sum_i\pi_i^2\leq1-\pi_k^2=(1-\pi_k)(1+\pi_k)\leq2(1-\pi_k)\).
+If all positive-weight labels belong to a single zero-distance class, all corresponding \(u(i,j)=0\) and diversity vanishes. Conversely, if two positive-weight labels have distinct laws, their distance is positive. In a finite pseudometric, the smallest strictly positive distance is positive (if any exist). A path of zero edges cannot connect distinct zero-distance classes by the original triangle inequality. Every path between these labels must cross a positive edge, so \(u(i,j)>0\) and its weighted term is strictly positive. This proves the biconditional.
+\end{proof}
+
+The algorithm needs only the current component masses, not the full matrix \(u\). If all pairwise distances are precomputed, a direct edge-sorting implementation uses \(O(K^2\log K)\) time and \(O(K^2)\) storage for the complete graph (with union--find near-linear in edges, or simply \(O(\log K)\) per forest operation by union by size). A minimax Floyd--Warshall implementation costs \(O(K^3)\) time and \(O(K^2)\) memory. To derive its update, let \(u_{ij}^{(k)}\) denote the best path maximum allowing only intermediate labels from the first \(k\). A minimising simple path either avoids \(k\), or splits at \(k\). Thus
+\[
+ u_{ij}^{(k)}=\min\{u_{ij}^{(k-1)},\max(u_{ik}^{(k-1)},u_{kj}^{(k-1)})\},
+\]
+with initial direct distances. Both implementations are provided or checked in the numerical package.
+
+\begin{corollary}[Posterior selection implies weighted compression]\label{cor:selectiondiv}
+Under Theorem~\ref{thm:concentration} with posterior lower bound \(b_n\), with probability at least \(1-\alpha\) the weighted diversity of the time-\(n\) dictionary satisfies
+\[
+ \mathcal D(\pi_n)\leq
+ \min\{1,2d_{\max,n}(1-b_n)\}.
+\]
+Under Corollary~\ref{cor:as}, \(\mathcal D(\pi_n)\to0\) almost surely.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:divbound} with \(k=k^\star\) on the same simultaneous probability event. Since \(d_{\max,n}\leq1\), the almost-sure assertion follows by the preceding corollary. The conclusion is about posterior-weighted diversity, not a shrinking similarity complex or proof of portfolio crowding.
+\end{proof}
+
+\subsection{When selection lowers diversity}
+Corollary~\ref{cor:selectiondiv} is an upper bound. The next theorem gives the direction of change for a fixed dictionary.
+\begin{theorem}[Selection and diversity]\label{thm:direction}
+Let \(\pi\) have positive entries and let \(z\in\mathbb R^K\). Put \(\pi(s)_i=\pi_ie^{sz_i}/\sum_j\pi_je^{sz_j}\) and \(v_i(s)=\sum_j\pi(s)_ju(i,j)\) for \(0\leq s\leq1\).
+\begin{enumerate}
+\item \(\mathcal D(\pi(1))-\mathcal D(\pi)=2\int_0^1\operatorname{Cov}_{\pi(s)}(z,v(s))\,ds\).
+\item Let label \(1\) satisfy \(z_1>z_j\) for every \(j\ne1\). Put \(u_-=\min_{j\ne1}u(1,j)>0\), \(u_+=\max_{j\ne1}u(1,j)\) and \(\rho=u_+/u_-\). If \(\pi_1\geq p_\rho:=(\sqrt{1+4\rho^2}-1)/(2\rho)\), then \(\mathcal D(\pi(s))\) is strictly decreasing on \([0,1]\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Differentiating the quotient gives \(\dot\pi_i=\pi_i(z_i-\bar z)\) with \(\bar z=\sum_i\pi_iz_i\), all evaluated at \(s\). Since \(u\) is symmetric, \(\frac{d}{ds}\sum_{ij}\pi_i\pi_ju(i,j)=2\sum_i\dot\pi_iv_i=2\sum_i\pi_i(z_i-\bar z)v_i\), which is twice the covariance. It is continuous in \(s\), and integration proves the first part.
+
+For the second part write \(m_i=z_1-z_i\), so \(m_1=0\) and \(m_j>0\) otherwise. The mean of \(v\) under \(\pi(s)\) is \(\mathcal D(\pi(s))\), hence
+\[
+ \operatorname{Cov}_{\pi(s)}(z,v)=-\operatorname{Cov}_{\pi(s)}(m,v)=-\sum_{j\ne1}\pi(s)_jm_j\bigl(v_j-\mathcal D(\pi(s))\bigr).
+\]
+For \(j\ne1\), keeping only the term of label \(1\) gives \(v_j\geq\pi(s)_1u(1,j)\geq\pi(s)_1u_-\). By the strong triangle inequality \(u(j,k)\leq\max\{u(1,j),u(1,k)\}\leq u_+\) for all \(j,k\), so
+\[
+ \mathcal D(\pi(s))\leq u_+\Bigl(1-\sum_i\pi(s)_i^2\Bigr)<u_+\bigl(1-\pi(s)_1^2\bigr),
+\]
+the last step being strict because the competitors have positive weight. Therefore \(v_j-\mathcal D(\pi(s))>u_-\{\pi(s)_1-\rho(1-\pi(s)_1^2)\}\). The bracket is nonnegative exactly when \(\rho x^2+x-\rho\geq0\) at \(x=\pi(s)_1\), that is when \(\pi(s)_1\geq p_\rho\). Finally \(\dot\pi_1=\pi_1(z_1-\bar z)>0\), so if the condition holds at \(s=0\) it holds on the whole path. Every term of the sum is then positive and the covariance is negative.
+\end{proof}
+The value \(p_\rho\) increases from \((\sqrt5-1)/2\simeq.618\) at \(\rho=1\) to one as \(\rho\to\infty\). It is sufficient. With two models \(\mathcal D=2\pi_1(1-\pi_1)u(1,2)\), and the exact threshold is one half. If some model has the same law as the leader, the two are first merged, which changes nothing by Theorem~\ref{thm:ultra}. For several dates and a fixed dictionary, \(z\) is the sum of the log scores. The theorem concerns gains by the leader over every competitor. A single surprising observation can reverse one of these gains, and diversity may then rise at any weight.
+
+\begin{example}[Diversity can rise while the leader gains]\label{ex:rise}
+Take \(M_1=(.5,.3,.2)\), \(M_2=(.3,.5,.2)\), \(M_3=(.8,.02,.18)\) and weights \((.4,.5,.1)\). The connection scales are \(u(1,2)\simeq.1594\) and \(u(1,3)=u(2,3)\simeq.3168\). After one observation of the first outcome the weights are approximately \((.465,.349,.186)\). The weight of \(M_1\) has increased, and diversity has increased from .1208 to .1477, because weight moved from the near model \(M_2\) to the distant model \(M_3\).
+
+The same can happen in expectation. For \(P=(.9,.1)\), \(Q=(.7,.3)\), \(R=(.99,.01)\) with data from \(P\), weights \((.1,.1,.8)\) and \(z\) equal to minus \(n\) times the KL divergences, diversity rises from .0578 at \(n=0\) to .0940 at \(n=14\) and falls to .0008 at \(n=60\).
+\end{example}
+
+\subsection{Stability under weights and matched model laws}
+\begin{theorem}[Joint stability]\label{thm:weightstab}
+Let two Hellinger dictionaries on the same label set obey \(\max_i\Hdist(M_i,\widetilde M_i)\leq\eta\). For probability weight vectors \(\pi,\widetilde\pi\),
+\[
+ |\mathcal D_M(\pi)-\mathcal D_{\widetilde M}(\widetilde\pi)|
+ \leq\min\{1,2\eta+2\TV(\pi,\widetilde\pi)\}.
+\]
+\end{theorem}
+\begin{proof}
+For every pair of labels, \(|d(i,j)-\widetilde d(i,j)|\leq2\eta\), as in Proposition~\ref{prop:joint}. For every path the maximum length changes by at most \(2\eta\). Minimise over all paths on the common label set to obtain \(\sup_{i,j}|u(i,j)-\widetilde u(i,j)|\leq2\eta\). Fixing \(\pi\), equation \eqref{eq:ultraidentity} yields the change bound \(2\eta\). For fixed \(\widetilde u\in[0,1]\), write the difference of weight-product measures
+\[
+ \pi\otimes\pi-\widetilde\pi\otimes\widetilde\pi
+ =(\pi-\widetilde\pi)\otimes\pi+
+ \widetilde\pi\otimes(\pi-\widetilde\pi).
+\]
+Taking one half of the entrywise \(\ell_1\) norm on both sides gives
+\(\TV(\pi\otimes\pi,\widetilde\pi\otimes\widetilde\pi)\leq2\TV(\pi,\widetilde\pi)\), since the other factor has total mass one. For any probability measures \(\mu,\nu\) on a finite set and \(0\leq z\leq1\), the signed expectation difference is at most \(\TV(\mu,\nu)\): summing positive signed masses bounds the positive difference, and reversing gives the lower bound. Apply this to \(\widetilde u\). Combine the metric and weight errors by the triangle inequality; also \(0\leq\mathcal D\leq1\).
+\end{proof}
+
+\subsection{Stability under a correspondence and transport of weights}
+The following notions are those used to compare weighted metric spaces \citep{memoli}. A correspondence \(R\subset X\times Y\) is a relation surjective onto both finite sets. Its distortion is \(\operatorname{dis}(R)=\max_{(x,y),(x',y')\in R}|d_X(x,x')-d_Y(y,y')|\). A coupling \(\Gamma\) of \(\pi,\nu\) is a probability measure on \(X\times Y\) with first marginal \(\pi\), second marginal \(\nu\).
+
+\begin{lemma}[Minimax distortion]\label{lem:corr}
+If \(\operatorname{dis}(R)\leq\xi\), then for any two pairs \((x,y),(x',y')\in R\),
+\[
+ |u_X(x,x')-u_Y(y,y')|\leq\xi.
+\]
+\end{lemma}
+\begin{proof}
+First suppose \(x\ne x'\). Take an attaining path \(x=x_0,\ldots,x_m=x'\) in \(X\). Set \(y_0=y,y_m=y'\); for each intermediate vertex choose any related \(y_j\) using surjectivity. Every step satisfies
+\(d_Y(y_j,y_{j+1})\leq d_X(x_j,x_{j+1})+\xi\).
+The lifted sequence is a walk; if a vertex is repeated, remove loops without increasing its maximum edge length. Therefore \(u_Y(y,y')\leq u_X(x,x')+\xi\). If \(x=x'\), the two endpoint pairs alone imply \(d_Y(y,y')\leq d_X(x,x)+\xi=\xi\), which proves the same inequality even with a zero-length path in \(X\). Reverse the construction (using the second projection's surjectivity and the given endpoints) to obtain \(u_X(x,x')\leq u_Y(y,y')+\xi\). This handles repeated endpoint labels and ties as well.
+\end{proof}
+
+\begin{theorem}[Diversity under changing dictionaries]\label{thm:transport}
+Suppose the finite dictionaries have distances in \([0,1]\) and \(R\) has distortion at most \(\xi\). If a coupling \(\Gamma\) obeys \(\Gamma(R)\geq1-\zeta\), \(0\leq\zeta\leq1\), then writing \(\bar \xi=\min(1,\xi)\),
+\[
+ |\mathcal D_X(\pi)-\mathcal D_Y(\nu)|
+ \leq \bar\xi(1-\zeta)^2+1-(1-\zeta)^2
+ \leq \min\{1,\xi+2\zeta-\zeta^2\}.
+\]
+\end{theorem}
+\begin{proof}
+Let \((X_1,Y_1),(X_2,Y_2)\) be independent draws from \(\Gamma\). Their first coordinates are independently distributed according to \(\pi\), and their second coordinates according to \(\nu\). Hence by \eqref{eq:ultraidentity},
+\[
+ |\mathcal D_X(\pi)-\mathcal D_Y(\nu)|
+ \leq \E|u_X(X_1,X_2)-u_Y(Y_1,Y_2)|.
+\]
+The event that both pairs are in \(R\) has probability \(p=\Gamma(R)^2\geq(1-\zeta)^2\). On this event Lemma~\ref{lem:corr} bounds the absolute difference by \(\bar\xi\); on its complement both ultrametrics are in \([0,1]\) so the difference is at most one. The expected absolute difference is at most \(p\bar\xi+(1-p)=1-p(1-\bar\xi)\), which is nonincreasing in \(p\) and therefore at most the first displayed bound. The second follows by expanding \(1-(1-\zeta)^2\) and using the trivial bound of one.
+\end{proof}
+As a useful special case, if all model laws live in a common Hellinger space and each related pair is within distance \(\eta\), then \(\operatorname{dis}(R)\leq2\eta\) by the metric triangle inequality. This theorem is stronger than requiring identical cardinalities: it explicitly handles close replicas and changing dictionaries provided the relation and mass coupling are defensible. It does not establish robustness to arbitrary dictionary expansion.
+
+\begin{example}[Zero-weight bridge and chaining]\label{ex:bridge}
+Let two models be the endpoints of a continuous path of distinct laws in the Hellinger geometry, for example \(M_s=\mathrm{Bern}(p_0+s(p_1-p_0))\) with \(0<p_0<p_1<1\). Give endpoints weights \(1/2,1/2\). Without intermediate laws, \(\mathcal D=\Hdist(M_0,M_1)/2>0\). Add \(n-1\) intermediate laws at \(s=j/n\) with weight zero. By uniform continuity on the compact path, the maximum adjacent Hellinger distance \(a_n\to0\); a path through the new labels gives \(u(M_0,M_1)\leq a_n\). Hence the new \(\mathcal D\leq a_n/2\to0\), but the direct \(\mathcal D_{\rm pair}=\Hdist(M_0,M_1)/2\) does not change. The weighted endpoints have not changed. A dictionary-wide chain changes topology even if its internal models have no posterior mass. The correspondence-stability theorem does not apply with a vanishing distortion and negligible coupling error unless new bridge laws admit suitable close matches in the old dictionary.
+\end{example}
+
+\subsection{Concavity, conditional negative definiteness and optimisation}
+\begin{theorem}[Exact concavity identity]\label{thm:concave}
+For \(\pi,\nu\) on a fixed dictionary and \(0<\theta<1\),
+\begin{align}
+ &\mathcal D(\theta\pi+(1-\theta)\nu)-\theta\mathcal D(\pi)
+ -(1-\theta)\mathcal D(\nu)\notag\\
+ &\qquad=\theta(1-\theta)\int_0^1
+ \sum_{C\in\mathcal C_r}\bigl(m_C(\pi)-m_C(\nu)\bigr)^2\,dr .
+ \label{eq:concavity}
+\end{align}
+Thus \(\mathcal D\) is concave and strictly concave on the simplex indexed by genuinely distinct laws. Equality on the labelled simplex holds exactly when \(\pi,\nu\) have equal total masses in each zero-distance class.
+\end{theorem}
+\begin{proof}
+For a fixed \(C\), linearity of \(m_C\) and the elementary identity
+\[
+ \theta x^2+(1-\theta)y^2-(\theta x+(1-\theta)y)^2
+ =\theta(1-\theta)(x-y)^2
+\]
+give \eqref{eq:concavity} after summing and integrating. The integral is nonnegative. If the total masses in a zero-distance class differ, there exists an interval \(r\in[0,r_0)\) below the least strictly positive distance of distinct classes (\(r_0>0\)) on which the partition consists exactly of those classes. The integrand is strictly positive throughout this interval, so the integral is positive. If all such masses agree, every coarser component is a union of zero-distance classes and the integrand is identically zero. In the degenerate dictionary with only one distinct law, every weight vector aggregates to the same mass one, so diversity is identically zero; strict concavity is vacuous on the one-point quotient.
+\end{proof}
+
+\citet{pavoine} show that the quadratic entropy of an ultrametric is maximised with every category present. The identity above concerns the same index and gives the size of the concavity gap at any two weight vectors.
+
+\begin{corollary}[Conditionally negative definite ultrametric]\label{cor:cnd}
+Let \(U=(u(i,j))_{i,j}\). For any real \(z\) with \(\sum_i z_i=0\),
+\[
+ z^\top U z=-\int_0^1\sum_{C\in\mathcal C_r}
+       \left(\sum_{i\in C}z_i\right)^2\,dr\leq0.
+\]
+Equality holds exactly when the sum of \(z_i\) in every zero-distance class is zero. In particular the Hessian \(2U\) of the quadratic form in the ambient weight coordinates is negative semidefinite on the tangent space of the simplex and negative definite there after quotienting by distinct laws (unless the tangent space is zero-dimensional).
+\end{corollary}
+\begin{proof}
+Use \(u(i,j)=\int_0^1\one\{i,j\text{ in different components at }r\}dr\) and exchange the finite sums and integral. At each scale the sum over separated pairs equals
+\((\sum_i z_i)^2-\sum_C(\sum_{i\in C}z_i)^2\).
+The first term vanishes. Equality criteria follow by the least positive distance argument in Theorem~\ref{thm:concave}; the ambient quadratic differentiation is immediate.
+\end{proof}
+
+\begin{proposition}[A forecast-quality-constrained diversity allocation]\label{prop:optim}
+Assume the dictionary has distinct laws, finite scores \(D_i\in\mathbb R\), and \(\tau\geq0\). The problem
+\[
+ \max_{\pi\geq0,\ \sum_i\pi_i=1}\pi^\top U\pi,\quad
+ \sum_i\pi_i D_i\leq D_{\min}+\tau
+\]
+has a unique solution. In the two-model case \(D_1<D_2\) with \(g=D_2-D_1\), the second-model weight is \(\min(1/2,\tau/g)\).
+\end{proposition}
+\begin{proof}
+The feasible set is the intersection of the compact simplex with a closed halfspace, nonempty because a point mass on a minimiser of \(D_i\) satisfies the constraint. It is convex. The quadratic form is continuous; the extreme-value theorem gives a maximiser. If two distinct maximisers existed, their midpoint would be feasible and have strictly larger value by Theorem~\ref{thm:concave}, a contradiction. For two distinct laws \(d=d_H(M_1,M_2)>0\), put \(\pi=(1-w,w)\). The score constraint gives \(0\leq w\leq\min(1,\tau/g)\), while the objective \(2dw(1-w)\) increases on \([0,1/2]\) and decreases on \([1/2,1]\). This proves the displayed optimiser.
+\end{proof}
+This does not optimise portfolio returns or guarantee tail risk. It characterises an explicitly defined decision problem over predictive weights. The role of empirical score error and stress-law coverage must be handled separately.
+
+\subsection{Entropy comparators and finite dictionary limits}
+Label entropy is \(H(\pi)=-\sum_i\pi_i\log\pi_i\), with \(0\log0=0\). If \(K\) labels define exactly the same law and have uniform weights, \(H=\log K\) while \(\mathcal D=0\). By expanding only labels we can increase \(H\) without changing any predictive law or its aggregate weight. Conversely, a posterior concentrated on one perfectly calibrated model has zero diversity without necessarily indicating forecasting failure.
+
+For fixed finite \(K\), let \(e_1,\ldots,e_{K-1}\) be the merger lengths in the full similarity filtration. They are the finite \(H_0\) death times with zero-length bars included by convention. The remaining class is essential; for the truncated entropy comparator set \(e_K=1\), \(q_j=e_j/\sum_{\ell=1}^K e_\ell\), and
+\(\operatorname{PE}^{(1)}_0=-\sum_j q_j\log q_j\).
+If the dictionary diameter tends to zero, all \(e_j\to0\) for \(j<K\), \(q_K\to1\), and every term converges to zero by continuity of \(x\log x\) extended at zero. Hence this comparator also detects a collapsed geometry for fixed cardinality, but it ignores posterior masses and the fixed essential truncation makes it scale-sensitive. The standard persistent entropy literature treats conditions for stability and scale invariance \citep{atienza}. We do not assert a uniform cardinality-free convergence result for this comparator.
+
+\section{Finite-sample estimation of the reference law}
+\label{sec:estimation}
+An oracle DGP is not normally observed. The persistence and diversity bounds above operate on probability laws, so an estimated law requires an uncertainty envelope. We derive a simple finite-alphabet bound, deliberately not a dependent-data result.
+
+\begin{theorem}[Categorical Hellinger estimation]\label{thm:estimation}
+Let \(P=(p_1,\ldots,p_m)\) on a finite alphabet, and let \(\widehat P_n\) be empirical frequencies from \(n\geq1\) iid draws. Write \(s=|\{i:p_i>0\}|\). Then
+\begin{equation}
+ \E\,\Hdist^2(\widehat P_n,P)\leq\frac{s-1}{2n}.
+ \label{eq:meanH}
+\end{equation}
+For any \(0<\alpha<1\),
+\[
+ \Prob\left(\Hdist(\widehat P_n,P)
+ \leq\min\{1,\sqrt{(m-1)/(2n\alpha)}\}\right)\geq1-\alpha.
+\]
+\end{theorem}
+\begin{proof}
+If \(p_i=0\), its empirical count is zero almost surely. For \(p_i>0\), rationalise the difference:
+\[
+ (\sqrt{\widehat p_i}-\sqrt{p_i})^2
+ =\frac{(\widehat p_i-p_i)^2}{(\sqrt{\widehat p_i}+\sqrt{p_i})^2}
+ \leq\frac{(\widehat p_i-p_i)^2}{p_i}.
+\]
+The empirical frequency has mean \(p_i\) and variance \(p_i(1-p_i)/n\); the latter follows by writing it as the average of iid Bernoulli indicators. Sum the inequalities over the \(s\) positive coordinates; with the factor \(1/2\) from the metric,
+\[
+ \E\Hdist^2(\widehat P_n,P)
+ \leq\frac12\sum_{i:p_i>0}\frac{1-p_i}{n}
+ =\frac{s-1}{2n}.
+\]
+If \(s=1\), the estimate is exactly the law almost surely. Otherwise Markov's inequality applied to the nonnegative squared distance yields failure probability at most \(\alpha\) for the radius \(\sqrt{(s-1)/(2n\alpha)}\). Replacing \(s\) by \(m\) increases this radius and clipping at one is valid because all Hellinger distances are at most one.
+\end{proof}
+
+\begin{corollary}[Simultaneous diagram and diversity error envelopes]\label{cor:envelope}
+Suppose estimators \(\widehat P,\widehat M_1,\ldots,\widehat M_K\) satisfy individual high-probability Hellinger error bounds
+\(\Hdist(\widehat P,P)\leq e_0\) with failure probability \(\alpha_0\) and \(\Hdist(\widehat M_i,M_i)\leq e_i\) with failure probability \(\alpha_i\). Suppose also \(\TV(\widehat\pi,\pi)\leq b\) with failure probability \(\alpha_\pi\). Put \(\eta=\max_i e_i\). Then with probability at least \(1-\alpha_0-\sum_i\alpha_i-\alpha_\pi\) (a vacuous lower bound if negative):
+\begin{enumerate}
+ \item the two complexes obey the joint shifts \((2\eta,e_0+\eta)\) of Proposition~\ref{prop:joint};
+ \item if the true dictionary's fixed-scale margin exceeds \(2\eta\), the diagram bottleneck error is at most \(e_0+\eta\);
+ \item the diversity error is at most \(\min(1,2\eta+2b)\).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The union bound controls the joint event that all stated errors hold; it does not require independence between estimators. On that event apply Proposition~\ref{prop:joint} to the model and reference-law errors and Theorem~\ref{thm:weightstab} to the law and weight errors.
+\end{proof}
+An observable sufficient margin check uses the estimated distances: if \(|\widehat d_{ij}-\delta|>2\eta\) for all distinct pairs, reverse the roles of the estimated and true laws and apply the same argument. The finite categorical bound is conservative and relies on iid observations; for real time series, serial dependence, time-varying laws, model fit on the same sample and estimation bias require explicit design and a defensible alternative uncertainty calculation. A persistence change below this combined error cannot be distinguished from estimation perturbation by these deterministic bounds alone.
+
+\section{Endogenous deployment dynamics}
+\label{sec:feedback}
+\subsection{Derivation and invariant state space}
+For a binary outcome \(X\in\{0,1\}\) let \(M_+=\mathrm{Bern}(1-a)\), \(M_-=\mathrm{Bern}(a)\), \(a\in(0,1/2)\). With \(c=\log((1-a)/a)>0\), the realised likelihood ratio is \(+c\) for \(X=1\), \(-c\) for \(X=0\). Under true success probability \(p\),
+\[
+ \E_p \log(p_+(X)/p_-(X))=c(2p-1).
+\]
+Define \(h_t\in\mathbb R\) as log deployment odds and \(w_t=\sigma(h_t)=(1+e^{-h_t})^{-1}\); recall \(2\sigma(h)-1=\tanh(h/2)\). To separate learning and feedback, let \(\kappa,\lambda\in(0,1]\), \(\beta=1/2-a>0\), and specify the deterministic map on \(S=\mathbb R\times[0,1]\):
+\begin{align}
+ h_{t+1}&=(1-\kappa)h_t+c(2p_t-1),\label{eq:hdyn}\\
+ p_{t+1}&=(1-\lambda)p_t+\lambda(\tfrac12-\beta\tanh(h_t/2)).
+ \label{eq:pdyn}
+\end{align}
+The first equation estimates a discounted expected score, not the realised Bayesian log-odds recursion. The second pulls the reference law toward the opposite deployment's Bernoulli probability, because the target probability
+\(1/2-\beta\tanh(h/2)= (1-a)(1-w)+a w\).
+This negative feedback is one specified stylised mechanism, not an identified empirical relation.
+
+If \(p_t\in[0,1]\), the target lies in \([a,1-a]\), and \eqref{eq:pdyn} is a convex combination in \([0,1]\). By induction \(p_t\) remains in that interval. Also
+\[
+ |h_{t+1}|\leq(1-\kappa)|h_t|+c .
+\]
+Induct to obtain \(|h_t|\leq(1-\kappa)^t|h_0|+c\sum_{j=0}^{t-1}(1-\kappa)^j\leq |h_0|+c/\kappa\), so the map is globally bounded along trajectories from finite initial conditions. This does not imply convergence.
+
+\begin{theorem}[Unique equilibrium and exact local stability criterion]\label{thm:dynamics}
+For \eqref{eq:hdyn}--\eqref{eq:pdyn}, the unique fixed point in \(S\) is \((0,1/2)\). Put
+\[
+ J=\begin{pmatrix}
+  1-\kappa&2c\\
+  -\lambda\beta/2&1-\lambda
+ \end{pmatrix},\qquad
+ \Delta=(1-\kappa)(1-\lambda)+c\lambda\beta.
+\]
+If \(\Delta<1\) the fixed point is locally asymptotically stable. If \(\Delta>1\) it is unstable. At \(\Delta=1\) the linearisation is nonhyperbolic and the theorem does not determine nonlinear stability.
+\end{theorem}
+\begin{proof}
+At equilibrium, \(\kappa h=c(2p-1)\) and \(p-1/2=-\beta\tanh(h/2)\). Substitution gives
+\(\kappa h=-2c\beta\tanh(h/2)\). For \(h>0\) the left is positive and right negative; for \(h<0\) the signs are reversed. Thus \(h=0,p=1/2\), which satisfies the map.
+
+Write \(z=(h,p-1/2)\) so the equilibrium is zero. The map \(T(z)\) is continuously differentiable on a neighbourhood of zero. Differentiating \eqref{eq:hdyn}--\eqref{eq:pdyn}, using \(\frac{d}{dh}\tanh(h/2)|_{h=0}=1/2\), gives the displayed Jacobian. Its characteristic polynomial is
+\[
+ p_J(x)=x^2-T_0x+\Delta,\qquad T_0=2-\kappa-\lambda\in[0,2).
+\]
+The determinant is strictly positive because \(c\lambda\beta>0\). Also
+\[
+ p_J(1)=1-T_0+\Delta
+ =\kappa\lambda+c\lambda\beta>0,\qquad
+ p_J(-1)=1+T_0+\Delta>0 .
+\]
+
+If the roots are complex conjugates, their squared modulus is \(\Delta\). If the roots are real, their product is positive and their sum is nonnegative, so both are positive (the real zero-sum case would contradict a positive product). When \(\Delta<1\), they cannot straddle 1 because \(p_J(1)>0\); they cannot both exceed 1 because their sum is less than 2. Neither root equals 1. These are the Schur conditions for a planar map \citep{elaydi}. Therefore in either case both eigenvalues have modulus less than one. Conversely if \(\Delta>1\), then \(T_0^2<4<4\Delta\), so the roots are nonreal conjugates and both have modulus \(\sqrt\Delta>1\). If \(\Delta=1\), the same discriminant argument gives nonreal roots of unit modulus.
+
+For clarity we justify the nonlinear local consequences. When \(\rho(J)<1\), the series
+\(Q=\sum_{n=0}^{\infty}(J^n)^\top J^n\) converges in matrix norm: putting \(J\) into Jordan form bounds its powers by \(C r^n\) for some \(\rho(J)<r<1\), since any polynomial factor from a Jordan block is dominated by this larger geometric rate. The sum is symmetric positive definite (the \(n=0\) term is \(I\)), and \(J^\top QJ=Q-I\). Thus
+\[
+ \|Jz\|_Q^2=\|z\|_Q^2-\|z\|_2^2
+ \leq(1-\lambda_{\max}(Q)^{-1})\|z\|_Q^2.
+\]
+Here \(\|z\|_Q=(z^\top Qz)^{1/2}\). Since \(T(z)=Jz+o(\|z\|)\) and all norms are equivalent in finite dimension, for sufficiently small \(z\), \(\|T(z)\|_Q\leq r_1\|z\|_Q\) for a constant \(r_1<1\). A small \(Q\)-ball is invariant and the iterates converge geometrically to zero. This proves local asymptotic stability.
+
+When both eigenvalues are a nonreal pair of modulus \(r=\sqrt\Delta>1\), there is a real invertible basis change in which \(J\) acts as a dilation of modulus \(r\) times a rotation (use real and imaginary parts of a complex eigenvector). In the corresponding Euclidean norm, \(\|Jz\|_\star=r\|z\|_\star\). Differentiability then gives \(\|T(z)\|_\star\geq r_2\|z\|_\star\) for some \(r_2>1\) whenever \(z\) is sufficiently small. Every nonzero initial condition in that ball must eventually leave it, otherwise its norm would grow unbounded while remaining bounded by the ball radius. Since arbitrarily small initial conditions leave a fixed neighbourhood, the equilibrium is unstable. At \(\Delta=1\), neither contraction nor expansion argument applies; nonlinear analysis would be needed.
+\end{proof}
+
+The stability boundary can be written \(c\beta=1-\kappa+\kappa/\lambda\); no division by zero occurs since \(\lambda>0\). Damping or slower feedback can stabilise some parameter settings, but this is a local statement for the specified map. It does not prove a periodic orbit, bifurcation type, chaos or global stability.
+
+\begin{proposition}[Local stability for a general response]\label{prop:general}
+Replace \eqref{eq:pdyn} by \(p_{t+1}=(1-\lambda)p_t+\lambda\varphi(h_t)\), where \(\varphi\) takes values in \([0,1]\) and is continuously differentiable near zero, with \(\varphi(0)=1/2\) and \(\varphi'(0)=-s\). Then \((0,1/2)\) is a fixed point. It is locally asymptotically stable if
+\[
+ -\frac{\kappa}{2c}<s<\frac{\kappa+\lambda-\kappa\lambda}{2c\lambda}
+\]
+and unstable if \(s\) is strictly outside this interval.
+\end{proposition}
+\begin{proof}
+The Jacobian at the fixed point has trace \(T_0=2-\kappa-\lambda\) and determinant \(\Delta_s=(1-\kappa)(1-\lambda)+2c\lambda s\). Its characteristic polynomial satisfies \(p_J(1)=\lambda(\kappa+2cs)\) and \(p_J(-1)=(2-\kappa)(2-\lambda)+2c\lambda s\). Both eigenvalues lie inside the unit circle if and only if \(p_J(1)>0\), \(p_J(-1)>0\) and \(\Delta_s<1\) \citep{elaydi}. The first and third conditions are the two stated inequalities. The first implies the second, since \(2c\lambda s>-\kappa\lambda\) gives \(p_J(-1)>(2-\kappa)(2-\lambda)-\kappa\lambda=2(2-\kappa-\lambda)\geq0\). Stability follows as in Theorem~\ref{thm:dynamics}. If \(s<-\kappa/(2c)\) then \(p_J(1)<0\) and there is a real eigenvalue above one; if \(s\) exceeds the upper limit then the product of the eigenvalues exceeds one. In both cases an eigenvalue lies outside the unit circle, and the fixed point of a continuously differentiable map is then unstable \citep{elaydi}.
+\end{proof}
+The response in \eqref{eq:pdyn} has \(s=\beta/2\), which recovers Theorem~\ref{thm:dynamics}. The proposition does not claim that the fixed point is unique for a general \(\varphi\). If acting on the popular forecast removes a share \(\iota\) of the move, \(\varphi(h)=1/2-\iota(\sigma(h)-1/2)\) and \(s=\iota/4\).
+
+\subsection{Exact two-law diversity and simulated regimes}
+For two Bernoulli laws with the stated probabilities,
+\[
+ d_\ast=\Hdist(M_+,M_-)=\sqrt{1-2\sqrt{a(1-a)}}.
+\]
+The minimax distance equals their direct distance, so with weights \(w,1-w\)
+\begin{align*}
+ \mathcal D(w)&=2d_\ast w(1-w)\\
+ &=\frac{2d_\ast e^{-h}}{(1+e^{-h})^2}
+ =\frac{d_\ast}{2\cosh^2(h/2)}.
+\end{align*}
+Since \(\cosh(x)\geq1\) with equality only at zero, diversity reaches its unique maximum over \(w\in[0,1]\) at \(w=1/2\), of value \(d_\ast/2\). Near equilibrium its Taylor expansion is
+\[
+ \mathcal D(h)=\frac{d_\ast}{2}
+ \left(1-\frac{h^2}{4}+O(h^4)\right).
+\]
+This follows from \(\cosh(h/2)=1+h^2/8+O(h^4)\) and expansion of its inverse square. If the equilibrium is locally stable, nearby trajectories converge to maximum diversity, but individual increments need not be monotone. When it is unstable, the theorem establishes local departure and boundedness, not any particular long-run time series.
+
+For \(a=.05\), \(c=\log19\), \(\beta=.45\), \(d_\ast\simeq0.7510726\). With \((\kappa,\lambda)=(.2,.2)\), \(\Delta\simeq.9049995\) and the spectral radius is approximately .9513146. With \((\kappa,\lambda)=(.02,.6)\), \(\Delta\simeq1.1869985\), spectral radius approximately 1.0894946. The manuscript's deterministic plots use these values and explicitly identify the two settings. The calculations are reproduced in the package using both the matrix eigenvalues and the closed-form determinant.
+
+\section{Robust event probabilities and survival limits}
+\label{sec:risk}
+\subsection{Total-variation envelope for a covered stress set}
+For a measurable loss event \(A\in\mathcal X\), assume a set of stress laws \(\mathcal S\) and a defensible coverage radius \(\varepsilon\) such that \(P\) belongs to the union \(\bigcup_{S\in\mathcal S}\{Q:\Hdist(Q,S)\leq\varepsilon\}\). If \(P\) belongs to one such ball around \(S_0\), then
+\[
+ P(A)\leq S_0(A)+\TV(P,S_0)
+ \leq \sup_{S\in\mathcal S}S(A)+\sqrt2\,\varepsilon
+\]
+by Lemma~\ref{lem:variation}. Therefore if the supremum is no greater than \(\alpha-\sqrt2\varepsilon\), \(P(A)\leq\alpha\). This proves the manuscript's one-period robust loss proposition for \(A=\{LX\leq-b\}\), \(L\geq0,b\in(0,1]\); if \(L=0\), \(A=\varnothing\). When the slack is negative the sufficient condition may be infeasible; this is a limitation of that bound, not a claim of impossibility of risk control. The sharper envelope below uses the exact binary structure.
+
+\subsection{Sharp event-specific probability bound}
+\begin{lemma}[Binary coarse-graining]
+For a measurable event \(A\), set \(q=P(A),s=S(A)\). Then
+\[
+ d_H^2(P,S)\geq
+ 1-\sqrt{qs}-\sqrt{(1-q)(1-s)}
+ =d_H^2(\mathrm{Bern}(q),\mathrm{Bern}(s)).
+\]
+\end{lemma}
+\begin{proof}
+Split the affinity integral over \(A,A^c\). Cauchy--Schwarz on \(A\) bounds the first part by \((\int_A p\,d\mu)^{1/2}(\int_A s_{\rm dens}\,d\mu)^{1/2}=\sqrt{qs}\); the complement is handled identically. Subtract from one. The symbol \(s_{\rm dens}\) denotes the density of \(S\), distinguished from its event mass \(s\).
+\end{proof}
+
+\begin{theorem}[Exact upper envelope in a Hellinger ball]\label{thm:sharp}
+If \(d_H(P,S)\leq\varepsilon\in[0,1]\) and \(S(A)=s\), then with \(\theta_s=\arcsin\sqrt s\) and \(\phi_\varepsilon=\arccos(1-\varepsilon^2)\),
+\begin{equation}
+ P(A)\leq U(s,\varepsilon)
+ :=\sin^2\big(\min\{\pi/2,\theta_s+\phi_\varepsilon\}\big).
+ \label{eq:sharp}
+\end{equation}
+For \(0<s<1\), this upper bound is attained among laws on the same measurable space. For \(s=1\) it is attained by \(P=S\); for \(s=0\) it is attainable whenever an allowed probability law supported on \(A\) exists (if no such law exists, the universal bound is still valid but need not be sharp).
+\end{theorem}
+\begin{proof}
+Write \(q=\sin^2\theta_q\), \(\theta_q\in[0,\pi/2]\). Then the binary affinity is
+\[
+ \sqrt{qs}+\sqrt{(1-q)(1-s)}
+ =\sin\theta_q\sin\theta_s+\cos\theta_q\cos\theta_s
+ =\cos(\theta_q-\theta_s).
+\]
+Coarse-graining gives \(1-\cos(\theta_q-\theta_s)\leq\varepsilon^2\). Since \(|\theta_q-\theta_s|\in[0,\pi/2]\) and cosine is decreasing there, this implies \(|\theta_q-\theta_s|\leq\phi_\varepsilon\). The maximum possible \(\theta_q\) is \(\min(\pi/2,\theta_s+\phi_\varepsilon)\); squared sine is increasing on that interval. This proves the bound.
+
+For \(0<s<1\), define for any \(q\in[0,1]\)
+\[
+ P_q(B)=q\,S(B\mid A)+(1-q)\,S(B\mid A^c)
+\]
+for every measurable \(B\). Here \(P_q(A)=q\) and the Radon--Nikodym density relative to \(S\) equals \(q/s\) on \(A\) and \((1-q)/(1-s)\) on \(A^c\). The affinity \(\int\sqrt{dP_q/dS}\,dS\) is exactly \(\sqrt{qs}+\sqrt{(1-q)(1-s)}\); hence the coarse-graining bound is an equality. At \(q=U(s,\varepsilon)\) the angle difference is at most \(\phi_\varepsilon\), so \(d_H(P_q,S)\leq\varepsilon\), demonstrating attainability even if the upper angle is clipped.
+For \(s=1\), \(U=1\) already. For \(s=0\), choose an allowed law \(Q_A\) supported on \(A\) and set \(P_q=(1-q)S+qQ_A\). The laws \(S,Q_A\) are mutually singular, so the affinity of \(P_q,S\) is \(\sqrt{1-q}\) and equality at \(q=2\varepsilon^2-\varepsilon^4=U(0,\varepsilon)\) follows. If the class of allowed laws cannot place mass on \(A\), attainment is not claimed.
+\end{proof}
+
+For \(0\leq s\leq\alpha<1\), condition \(U(s,\varepsilon)\leq\alpha\) is equivalent to
+\begin{equation}
+ \varepsilon^2\leq
+ 1-\cos(\arcsin\sqrt{\alpha}-\arcsin\sqrt{s}).
+ \label{eq:invert}
+\end{equation}
+Indeed \(\alpha<1\) forces the allowed angle strictly below \(\pi/2\), so clipping cannot make a value above the threshold feasible. Invert the two increasing angular maps as in the proof. If \(s>\alpha\), even at \(\varepsilon=0\) the event bound cannot certify the desired level. If \(\alpha=1\), the upper envelope is always at most one. Since \(U(s,\varepsilon)\) is nondecreasing in \(s\) and continuous, for a covered stress set its maximum (or supremum) is \(U(\sup_{S\in\mathcal S}S(A),\varepsilon)\). Equation \eqref{eq:invert} can be used as a conditional target on the allowable coverage error; it does not estimate the error radius.
+
+\subsection{Why diversity is not a loss guarantee}
+\begin{example}[Diverse laws, one common tail exposure]\label{ex:taildiv}
+On three outcomes let \(A=\{1\}\) denote a loss event and take two laws \(M_1=(0.4,0.6,0)\) and \(M_2=(0.4,0,0.6)\) with equal posterior weights. Their Hellinger affinity is 0.4 and distance \(\sqrt{0.6}\), so \(\mathcal D=\sqrt{0.6}/2>0\). Yet both laws assign \(P(A)=0.4\). If the true law equals either model, a loss threshold \(\alpha=0.05\) is violated despite positive geometric diversity. Conversely if all models are identical and assign zero mass to \(A\), and the true law equals that law, the event is impossible although diversity is zero. Thus diversity is neither sufficient nor necessary for the specific chance constraint.
+\end{example}
+
+\begin{proposition}[Diversity does not tighten the envelope]\label{prop:nogo}
+Let \(0<s<1\), \(0\leq\varepsilon\leq1\) and \(0\leq d<\sqrt{1-s}\). There are a finite dictionary and equal weights with \(\mathcal D=d\) and \(M_i(A)=s\) for every \(i\), such that \(\sup\{P(A):\Hdist(P,M_i)\leq\varepsilon\text{ for some }i\}=U(s,\varepsilon)\).
+\end{proposition}
+\begin{proof}
+Choose \(K\geq2\) with \((1-1/K)\sqrt{1-s}\geq d\). Take outcomes \(0,1,\ldots,K\) and \(A=\{0\}\). For \(0\leq\theta\leq1\) let \(M_i\) give mass \(s\) to outcome \(0\) and distribute \(1-s\) over the others as \((1-\theta)\) times the uniform law plus \(\theta\) times the point mass at \(i\). By symmetry all pairwise distances equal a common value \(e(\theta)\), which is continuous with \(e(0)=0\) and \(e(1)=\sqrt{1-s}\), since at \(\theta=1\) the affinity is \(s\). All minimax distances equal \(e(\theta)\) as well, so \(\mathcal D=(1-1/K)e(\theta)\), and some \(\theta\) gives \(\mathcal D=d\). Theorem~\ref{thm:sharp} applied to each \(M_i\) gives the upper bound \(U(s,\varepsilon)\), and its attainment for \(0<s<1\) gives equality.
+\end{proof}
+Hence no function of \(\mathcal D\) and \(\varepsilon\) can improve on \(U(s,\varepsilon)\) for every dictionary. A joint condition of the form ``enough diversity and enough coverage'' gives nothing beyond the coverage.
+
+\begin{proposition}[Diversity and pooled errors]\label{prop:pool}
+For an event \(A\) and a law \(P\) let \(e_i=M_i(A)-P(A)\). Then
+\[
+ 0\leq\sum_i\pi_ie_i^2-\Bigl(\sum_i\pi_ie_i\Bigr)^2
+ =\tfrac12\sum_{i,j}\pi_i\pi_j(M_i(A)-M_j(A))^2
+ \leq\sum_{i,j}\pi_i\pi_j\Hdist^2(M_i,M_j)\leq\mathcal D_{\rm pair}(\pi).
+\]
+\end{proposition}
+\begin{proof}
+The left side is the variance of \(e_i\) for a random label with law \(\pi\), and a variance is half the mean squared difference of two independent copies, in which \(P(A)\) cancels. This is the decomposition of \citet{krogh}. By \eqref{eq:tvH}, \(|M_i(A)-M_j(A)|\leq\TV(M_i,M_j)\leq\sqrt2\,\Hdist(M_i,M_j)\). The last inequality uses \(\Hdist\leq1\).
+\end{proof}
+The bound cannot be stated with \(\mathcal D\) in place of \(\mathcal D_{\rm pair}\), because Counterexample~\ref{ex:bridge} makes \(\mathcal D\) arbitrarily small while the weighted models, and the errors they make, do not change.
+
+\begin{proposition}[Finite-horizon conditional loss control]\label{prop:horizon}
+For a sequence of measurable events \(A_{t+1}\in\mathcal F_{t+1}\) with \(\Prob(A_{t+1}\mid\mathcal F_t)\leq\alpha_t\) almost surely for deterministic \(\alpha_t\geq0\), 
+\[
+ \Prob\!\left(\bigcup_{t=0}^{T-1}A_{t+1}\right)\leq
+ \min\{1,\sum_{t=0}^{T-1}\alpha_t\}.
+\]
+If the conditional bounds hold only before the first event, the same conclusion follows for the first-event probability.
+\end{proposition}
+\begin{proof}
+The tower property gives \(\Prob(A_{t+1})\leq\alpha_t\); the ordinary union bound proves the first claim. For the second, put \(S_t=\cap_{j=1}^t A_j^c\in\mathcal F_t\). The disjoint events \(S_t\cap A_{t+1}\) partition the event of at least one loss through \(T\). Each has probability \(\E[\one_{S_t}\Prob(A_{t+1}\mid\mathcal F_t)]\leq\alpha_t\Prob(S_t)\leq\alpha_t\); sum. 
+\end{proof}
+For iid recurring events of probability \(p>0\), survival probability through \(T\) is \((1-p)^T\to0\); existence of a nonzero per-period survival probability is not an infinite-horizon solvency guarantee. If \(1+LX\leq0\) can occur, \(\log(1+LX)\) is not defined on all outcomes; a second-order continuous-return approximation cannot establish exact log-wealth or ruin results in that setting. These are reasons to use a specified event and a coverage assumption rather than a general claim of survival from nonzero posterior entropy.
+
+\section{Observable topology: return clouds, excursions and correlations}
+\label{sec:observable}
+\subsection{Why points on a line have no loops}
+This section concerns the Rips complex of real numbers, such as a window of returns taken one at a time or models placed on a line by their scores. It is not about filtrations with one parameter, which can have loops, as Counterexample~\ref{ex:ring} shows.
+
+Let real observations be ordered \(x_1\leq\cdots\leq x_n\), with Euclidean distance and edge scale \(r\geq0\). For each leftmost remaining vertex \(x_i\), its neighbours to the right, if any, all lie in the interval \([x_i,x_i+r]\). They are pairwise within \(r\), forming a clique. The star of \(x_i\) in the flag complex is therefore a simplex on \(x_i\) and those neighbours. If there are no neighbours, it is an isolated connected component. Otherwise its intersection with the complex on remaining vertices is the nonempty face consisting of the neighbours; deleting the vertex removes a simplex attached along a full face. The simplex retracts onto that face by sliding the deleted vertex to any chosen vertex of the face, fixing the face throughout. Extending this deformation by the identity on the remaining complex is continuous because it agrees on the intersection. Iterating this deletion shows that the entire complex is homotopy equivalent to a discrete set of components. In particular \(H_q=0\) for every \(q\geq1\), at every scale. All degree-one persistence intervals are therefore absent (up to zero-length diagonal artefacts). The argument permits duplicate coordinates. A multivariate or delay-space cloud can avoid the degeneracy but does not automatically represent a deterministic attractor.
+
+\begin{example}[Loops of models]\label{ex:ring}
+Take two independent binary outcomes and the four models in which each outcome has success probability .3 or .7. Two models that differ in one coordinate have affinity \(2\sqrt{.21}\simeq.9165\) and distance .2889, and two that differ in both have affinity .84 and distance .4. The similarity filtration therefore has one degree-one bar, \([.2889,.4)\). At \(\delta=.35\) the graph is a ring of four models with no diagonal and no triangle. If the reference law is uniform, all four models have adequacy value .2043, so the adequacy filtration has a degree-one class born at that level, and it is essential. The model landscape can thus contain loops, and the result above does not apply to it because the models do not lie on a line.
+\end{example}
+
+\subsection{Exact persistence landscape norm}
+Given finitely many finite persistence intervals \((b_i,d_i)\), let
+\(g_i(z)=\max(0,\min(z-b_i,d_i-z))\) be their tents, with lengths \(\ell_i=d_i-b_i\). The landscape \(\Lambda_k(z)\) is the \(k\)-th largest tent value at \(z\), zero for out-of-range \(k\). At every \(z\) the collection of values is merely reordered, so
+\[
+ \sum_k\Lambda_k(z)^2=\sum_i g_i(z)^2.
+\]
+The tent rises from 0 to \(\ell_i/2\) over the left half, then falls symmetrically:
+\[
+ \int_{\mathbb R}g_i(z)^2\,dz
+ =2\int_0^{\ell_i/2}v^2dv
+ =2\frac{(\ell_i/2)^3}{3}=\ell_i^3/12.
+\]
+The finite sum can be interchanged with integration. Therefore the exact squared norm is
+\(\|\Lambda\|_2^2=\sum_i\ell_i^3/12\).
+Essential bars are excluded; otherwise infinite tails would invalidate this finite norm. This calculation uses the standard persistence-landscape construction \citep{bubenik}. It avoids choosing a numerical landscape grid and provides a direct verification for the code.
+
+A simple analytic loop example is the Rips filtration on the four corners of the unit square. For \(r<1\) there are no edges; for \(1\leq r<\sqrt2\) the complex is the four-cycle with no diagonals or triangles; for \(r\geq\sqrt2\) it is the full simplex. Thus the single positive-degree-one bar is \([1,\sqrt2)\) and the exact landscape norm is \(\sqrt{(\sqrt2-1)^3/12}\). The implementation asserts this value to numerical tolerance. In contrast an isolated observation on a scalar line creates a degree-zero gap but cannot create a degree-one bar. More generally the rare-jump and oscillatory simulations demonstrate that extreme magnitudes and lag-space loop structure can move in distinct directions. No universal monotonic relation between jump intensity and the landscape norm follows from persistence theory.
+
+\subsection{Excursion persistence is a one-dimensional domain filtration}
+For a finite time path \(x_1,\ldots,x_T\), use a graph with edges only between chronological neighbours; filter its vertices by their values, not by their distances. The minimax argument in Proposition~\ref{prop:minimax} applies: local minima yield candidate component births, and finite death levels are minima over paths to an older lower point. Keeping finite lifetimes and computing \(\sum_i(d_i-b_i)^2\) is valid for the stated statistic. Sorting vertex or edge values then joining admitted neighbours via union--find costs \(O(T\log T)\) time, since there are \(T\) vertices and \(T-1\) edges; use union by size and track the earliest birth separately from the parent chosen for complexity.
+
+A strict decreasing path \(x_t=-t\) has maximal drawdown \(T-1\) relative to its initial value but the only positive-persistence class is essential: each subsequently admitted (higher) vertex attaches to the component growing from the terminal global minimum. Thus the finite-bar excursion statistic is zero despite the large drawdown. This counterexample explains why the finite statistic must be reported alongside maximum drawdown and an explicitly specified essential minimum measure; truncating the essential interval at an arbitrary value would change the quantity.
+
+\subsection{Correlation geometry and zero-dimensional Rips death times}
+For common-window observations of two nonconstant series, let the vectors \(z_i\) be demeaned and normalised to Euclidean length one. Their Pearson sample correlation is \(\widehat\rho_{ij}=\langle z_i,z_j\rangle\). The Euclidean distance is
+\[
+ \|z_i-z_j\|_2^2=2-2\langle z_i,z_j\rangle=2(1-\widehat\rho_{ij}).
+\]
+Thus \(d_{ij}=\sqrt{2(1-\widehat\rho_{ij})}\) is a pseudometric on asset labels (equal normalised vectors can correspond to different assets). For population correlations of finite-variance nonconstant variables, the same proof holds for centred unit-norm variables in the Hilbert space \(L^2\). Using pairwise deletion for missing data may destroy a common Hilbert representation; the metric construction requires a shared window and consistent normalisation. A generic dependence coefficient is not automatically a metric.
+
+In the pure similarity Rips filtration all vertices are born at zero. Components are joined only by accepted Kruskal edges. Exactly \(N-1\) mergers connect a dictionary of \(N\) vertices at the maximal complete scale; their filtration values are the MST edge lengths. Zero-length mergers represent simultaneous births and deaths on the diagonal. Consequently the multiset of finite degree-zero death times, with zeros included for consistency, is exactly the multiset of MST lengths.
+
+\begin{proposition}[Equicorrelation and compression]\label{prop:corcompression}
+For \(N\geq2\) and a valid population equicorrelation \(\rho\), all off-diagonal distances equal \(\sqrt{2(1-\rho)}\); the mean finite degree-zero lifetime (including zero deaths) is that value. More generally, if every \(\rho_{ij}\geq1-\epsilon\) with \(\epsilon\geq0\), the mean lifetime is at most \(\sqrt{2\epsilon}\).
+\end{proposition}
+\begin{proof}
+Each spanning tree has \(N-1\) edges. In the first case they have identical lengths, so every spanning tree is minimum and its mean length equals the common length; the zero case is included. In the second every distance is bounded by \(\sqrt{2\epsilon}\), so every MST edge obeys the bound and so does their mean. The correlation matrix must be a valid correlation matrix; equicorrelation itself is possible only in its positive-semidefinite range. For the manuscript's one-factor construction with \(\rho\in[0,1]\), validity follows directly from \(X_i=\sqrt\rho F+\sqrt{1-\rho}\epsilon_i\) with independent centred unit-variance variables: covariance \(\rho\), marginal variance one.
+\end{proof}
+This is a geometric identity, related to financial hierarchy methods \citep{mantegna,onnela}, not evidence that common model adoption caused correlation. If a composite diagnostic divides a loop norm by mean MST length plus a positive regulariser, the diagnostic can increase just because the denominator decreases. Its components and baseline comparisons should be reported separately.
+
+\section{Numerical verification and reproducibility}
+\label{sec:checks}
+The experiments are in the module \texttt{epilandscapes.experiments}, with seeds 20261226 and 20261227, and the kernels are in \texttt{cpp/src}. The tests compare the kernels with independent Python versions and check the merge identity, the stability bound and the reported numbers. All numerical inputs are synthetic and fully specified. No data-source access or external market-data subscription is necessary.
+
+\subsection{Exact finite computations}
+\begin{enumerate}
+ \item \textbf{Distances.} For a finite categorical law \(p=(p_i)\) compute the square-root vector and pairwise Euclidean norm divided by \(\sqrt2\); this is \eqref{eq:hellinger} exactly in real arithmetic.
+ \item \textbf{Minimax and merge identity.} Compare the dynamic-programming update in Section~\ref{sec:diversity} with component merging via the independent weighted Kruskal formula \eqref{eq:merge}. The 100 random categorical dictionaries use arbitrary weight vectors; maximum observed absolute discrepancy is \(1.11\times10^{-16}\).
+ \item \textbf{Lower-star degree zero.} Assign each edge the maximum of its endpoint filter values. Process edges monotonically, joining components and retaining the oldest birth. For a three-vertex path with filter values \((0,.5,.1)\), the finite degree-zero interval is \([.1,.5)\), with the first vertex essential. This is Proposition~\ref{prop:minimax} evaluated exactly.
+ \item \textbf{Degree one of Rips.} Include all vertices, edges and triangles, ordered by diameter with faces preceding cofaces at ties. Work over \(\mathbb F_2\). Edge addition either joins connected components (kills \(H_0\)) or creates a one-cycle; a triangle boundary can kill an existing cycle. In a boundary-column reduction, repeatedly xor earlier reduced columns having the same highest nonzero row until the current boundary is zero or has a new pivot. A nonzero reduced triangle with pivot edge pairs that edge's degree-one birth with the triangle's filtration value. The procedure is standard finite persistent boundary reduction \citep{edelsbrunner,zomorodian}; the code checks every killing pivot is a previously recorded cycle edge. Since the full Rips complex ultimately contains the full two-skeleton of a simplex, its \(H_1\) is zero and all cycle births must be paired. Adding dimensions above two does not affect \(H_1\), so the two-skeleton is sufficient. Zero-length pairs are discarded and the exact norm \(\sum\ell_i^3/12\) is used. Unit-square and scalar-line assertions test the expected bar and the degenerate case.
+ \item \textbf{Numerical stability.} For 100 randomly perturbed categorical dictionaries the code checks the bound of Theorem~\ref{thm:weightstab}. It also checks the sharp Bernoulli event envelope of Theorem~\ref{thm:sharp} on random pairs; no violations occur at the tolerance \(10^{-12}\). An independent regression suite checks 100 further random examples: the component integral, merge formula, exact concavity identity, dictionary-correspondence bound, attained binary event envelope and numerical Jacobians. All discrepancies are below \(10^{-12}\) except the separately tolerance-checked finite-difference Jacobians (\(10^{-8}\)); no bound violations beyond these tolerances occurred. It also verifies the KL-ranking and declining-advantage counterexamples, and it tests Theorem~\ref{thm:direction} and Propositions~\ref{prop:longbar}, \ref{prop:general}, \ref{prop:nogo} and \ref{prop:pool} on 2,000 random cases each. The output is recorded in \texttt{results/proof\_checks.json}. These checks are not a statistical proof and cannot establish a theorem on their own.
+\end{enumerate}
+
+\subsection{Experiment definitions and limiting interpretation}
+The model dictionary experiment fixes the posterior vector and expands a ring of 12 categorical laws in the probability simplex. Its observed diversity change cannot be attributed to posterior movement. The imposed-drift experiment keeps 13 models fixed and varies the reference law along a straight interpolation; it illustrates finite-bar movement, not identified endogenous dynamics. In the return-cloud experiment the variance-matched rare-jump process is \((Z+6B)/\sqrt{2.8}\): \(Z\sim N(0,1)\) and \(B\in\{-1,0,1\}\) has variance .05 and is independent of \(Z\), so the variance is exactly one. The noisy sinusoid has marginal variance one under a uniform independent phase. The three regimes have different dependence and tail structure. With 100 independent windows per regime, observed norms are descriptive; no historical classifier has been trained. The correlation experiment uses a population benchmark derived in Proposition~\ref{prop:corcompression}.
+
+In the expected-score feedback experiment, the two parameter settings verify the local Jacobian classification by direct calculation and show different finite trajectories. No global periodic-orbit theorem is inferred from a plot. In the posterior selection experiment, the five candidate Bernoulli probabilities are .35, .45, .55, .65 and .75, with true probability .65 and uniform priors. Direct computation gives a minimum positive KL gap of \(0.0206251051\), and the uniform absolute bound on relative log likelihood ratios \(B=0.6190392084\). The finite-sample lower bound is conservative; it is a worst-case guarantee for all competitors and all histories under the hypotheses. Exact posterior normalisation is computed by log-sum-exp to prevent exponential underflow; tiny reported diversities at large sample size are limited by floating-point arithmetic, and are not data-derived estimates of market-level risk.
+
+\section{Crosswalk of manuscript results and their mathematical support}
+The following table identifies every theoretical claim in the main paper with its full mathematical support in this supplement. Counterexamples are part of the theoretical contribution: they define where the results do not apply.
+\begin{longtable}{p{.35\linewidth}p{.52\linewidth}}
+\toprule
+Main-manuscript result & Mathematical support in the supplement\\\midrule
+\endfirsthead
+\toprule Main-manuscript result & Mathematical support in the supplement\\\midrule
+\endhead
+Sequential log-score and wealth-share equations & Section~\ref{sec:bayes}, equations \eqref{eq:Sbayes}--\eqref{eq:score}; explicit complete-claims allocation.\\
+Finite-sample selection & Lemma~\ref{lem:hoeffding}, Theorem~\ref{thm:concentration}, Corollary~\ref{cor:as}.\\
+Hellinger local geometry; KL ranking & Section~\ref{sec:h}, Lemmas~\ref{lem:KL}--\ref{lem:variation}, Counterexample~\ref{ex:rank}.\\
+Epistemic--topological stability and feedback drift & Lemma~\ref{lem:interleave}, Theorem~\ref{thm:land}, Corollary~\ref{cor:drift}.\\
+Joint adequacy and similarity stability & Proposition~\ref{prop:joint}; Counterexample~\ref{ex:margin} shows necessity of margin or joint shift.\\
+Minimax death and conditional basin contraction & Proposition~\ref{prop:minimax}, Lemma~\ref{lem:barrier}, Proposition~\ref{prop:lifetime}; Counterexample~\ref{ex:decay}.\\
+Meaning of a long bar & Proposition~\ref{prop:longbar}.\\
+Ultrametric representation, duplicate invariance & Theorem~\ref{thm:ultra}.\\
+Weighted merge identity and selection-related compression & Theorem~\ref{thm:mergediv}, Corollary~\ref{cor:selectiondiv}.\\
+Direction of change under selection & Theorem~\ref{thm:direction}, Counterexample~\ref{ex:rise}.\\
+Joint stability of weighted diversity & Theorem~\ref{thm:weightstab}.\\
+Dictionary replacement & Lemma~\ref{lem:corr}, Theorem~\ref{thm:transport}, Counterexample~\ref{ex:bridge}.\\
+Concavity and predictive allocation & Theorem~\ref{thm:concave}, Corollary~\ref{cor:cnd}, Proposition~\ref{prop:optim}.\\
+Categorical estimation and stability envelope & Theorem~\ref{thm:estimation}, Corollary~\ref{cor:envelope}.\\
+Local feedback stability & Section~\ref{sec:feedback}, Theorem~\ref{thm:dynamics}, exact two-law diversity derivation; Proposition~\ref{prop:general} for other responses.\\
+One-period robust loss bound and sharp envelope & Section~\ref{sec:risk}, Theorem~\ref{thm:sharp}, equation \eqref{eq:invert}, Counterexample~\ref{ex:taildiv}, Proposition~\ref{prop:horizon}.\\
+What diversity does and does not limit & Propositions~\ref{prop:nogo} and \ref{prop:pool}.\\
+Absence of loops on a line, loops of models, and exact landscapes & Section~\ref{sec:observable}, first argument, Counterexample~\ref{ex:ring} and tent integral.\\
+Excursion and correlation compression & Section~\ref{sec:observable}, Proposition~\ref{prop:corcompression}.\\
+Computational checks & Section~\ref{sec:checks}; accompanying code, figures and raw CSVs.\\\bottomrule
+\end{longtable}
+
+\paragraph{Limitations.} All statements are conditional on the specified assumptions. The Hellinger geometry compares probability laws on a common target and horizon. Fixed-scale diagrams can be discontinuous under model changes across an edge threshold; a joint shift is more robust. The weighted diversity functional necessarily inherits single-linkage chaining. Smooth local feedback stability is not a global dynamical classification. An uncertainty bound on a finite synthetic alphabet is not a statistical guarantee for dependent financial data. The risk bound is a one-period event envelope under stress-law coverage, not a guarantee of economic solvency. Empirical applications and identification remain prospective.
+
+\begin{thebibliography}{99}
+\bibitem[Atienza et al.(2020)]{atienza} Atienza, N., Gonz\'alez-D\'iaz, R., Soriano-Trigueros, M. (2020). On the stability of persistent entropy and new summary functions for topological data analysis. \emph{Pattern Recognition}, 107, 107509. \url{https://doi.org/10.1016/j.patcog.2020.107509}.
+\bibitem[Azuma(1967)]{azuma} Azuma, K. (1967). Weighted sums of certain dependent random variables. \emph{Tohoku Mathematical Journal}, 19, 357--367.
+\bibitem[Bauer and Lesnick(2015)]{bauer} Bauer, U., Lesnick, M. (2015). Induced matchings and the algebraic stability of persistence barcodes. \emph{Journal of Computational Geometry}, 6, 162--191.
+\bibitem[Berk(1966)]{berk} Berk, R. H. (1966). Limiting behavior of posterior distributions when the model is incorrect. \emph{Annals of Mathematical Statistics}, 37, 51--58.
+\bibitem[Bubenik(2015)]{bubenik} Bubenik, P. (2015). Statistical topological data analysis using persistence landscapes. \emph{Journal of Machine Learning Research}, 16, 77--102.
+\bibitem[Carlsson and M\'emoli(2010)]{carlssonmemoli} Carlsson, G., M\'emoli, F. (2010). Characterization, stability and convergence of hierarchical clustering methods. \emph{Journal of Machine Learning Research}, 11, 1425--1470.
+\bibitem[Carlsson and Zomorodian(2009)]{multid} Carlsson, G., Zomorodian, A. (2009). The theory of multidimensional persistence. \emph{Discrete \& Computational Geometry}, 42, 71--93.
+\bibitem[Chazal et al.(2009)]{proximity} Chazal, F., Cohen-Steiner, D., Glisse, M., Guibas, L. J., Oudot, S. Y. (2009). Proximity of persistence modules and their diagrams. \emph{Proceedings of the 25th Annual Symposium on Computational Geometry}, 237--246.
+\bibitem[Chazal et al.(2014)]{chazal} Chazal, F., de Silva, V., Oudot, S. (2014). Persistence stability for geometric complexes. \emph{Geometriae Dedicata}, 173, 193--214. \url{https://doi.org/10.1007/s10711-013-9937-z}.
+\bibitem[Cohen-Steiner et al.(2007)]{cohenstability} Cohen-Steiner, D., Edelsbrunner, H., Harer, J. (2007). Stability of persistence diagrams. \emph{Discrete \& Computational Geometry}, 37, 263--271. \url{https://doi.org/10.1007/s00454-006-1276-5}.
+\bibitem[Cohen-Steiner et al.(2006)]{vineyard} Cohen-Steiner, D., Edelsbrunner, H., Morozov, D. (2006). Vines and vineyards by updating persistence in linear time. \emph{Proceedings of the 22nd Annual Symposium on Computational Geometry}.
+\bibitem[Edelsbrunner et al.(2002)]{edelsbrunner} Edelsbrunner, H., Letscher, D., Zomorodian, A. (2002). Topological persistence and simplification. \emph{Discrete \& Computational Geometry}, 28, 511--533.
+\bibitem[Elaydi(2005)]{elaydi} Elaydi, S. (2005). \emph{An Introduction to Difference Equations}, 3rd edition. Springer.
+\bibitem[Gibbs and Su(2002)]{gibbs} Gibbs, A. L., Su, F. E. (2002). On choosing and bounding probability metrics. \emph{International Statistical Review}, 70, 419--435.
+\bibitem[Gower and Ross(1969)]{gower} Gower, J. C., Ross, G. J. S. (1969). Minimum spanning trees and single linkage cluster analysis. \emph{Journal of the Royal Statistical Society, Series C}, 18, 54--64.
+\bibitem[Hoeffding(1963)]{hoeffding} Hoeffding, W. (1963). Probability inequalities for sums of bounded random variables. \emph{Journal of the American Statistical Association}, 58, 13--30.
+\bibitem[Krogh and Vedelsby(1995)]{krogh} Krogh, A., Vedelsby, J. (1995). Neural network ensembles, cross validation, and active learning. \emph{Advances in Neural Information Processing Systems}, 7, 231--238.
+\bibitem[Kruskal(1956)]{kruskal} Kruskal, J. B. (1956). On the shortest spanning subtree of a graph and the traveling salesman problem. \emph{Proceedings of the American Mathematical Society}, 7, 48--50.
+\bibitem[Leinster and Cobbold(2012)]{leinster} Leinster, T., Cobbold, C. A. (2012). Measuring diversity: The importance of species similarity. \emph{Ecology}, 93, 477--489. \url{https://doi.org/10.1890/10-2402.1}.
+\bibitem[Mantegna(1999)]{mantegna} Mantegna, R. N. (1999). Information and hierarchical structure in financial markets. \emph{Computer Physics Communications}, 121--122, 153--156. \url{https://doi.org/10.1016/S0010-4655(99)00302-1}.
+\bibitem[M\'emoli(2011)]{memoli} M\'emoli, F. (2011). Gromov--Wasserstein distances and the metric approach to object matching. \emph{Foundations of Computational Mathematics}, 11, 417--487.
+\bibitem[Onnela et al.(2003)]{onnela} Onnela, J.-P., Chakraborti, A., Kaski, K., Kert\'esz, J., Kanto, A. (2003). Dynamics of market correlations: Taxonomy and portfolio analysis. \emph{Physical Review E}, 68, 056110. \url{https://doi.org/10.1103/PhysRevE.68.056110}.
+\bibitem[Pavoine et al.(2005)]{pavoine} Pavoine, S., Ollier, S., Pontier, D. (2005). Measuring diversity from dissimilarities with Rao's quadratic entropy: Are any dissimilarities suitable? \emph{Theoretical Population Biology}, 67, 231--239. \url{https://doi.org/10.1016/j.tpb.2005.01.004}.
+\bibitem[Rao(1982)]{rao} Rao, C. R. (1982). Diversity and dissimilarity coefficients: A unified approach. \emph{Theoretical Population Biology}, 21, 24--43.
+\bibitem[van der Vaart(1998)]{vaart} van der Vaart, A. W. (1998). \emph{Asymptotic Statistics}. Cambridge University Press.
+\bibitem[Zomorodian and Carlsson(2005)]{zomorodian} Zomorodian, A., Carlsson, G. (2005). Computing persistent homology. \emph{Discrete \& Computational Geometry}, 33, 249--274.
+\end{thebibliography}
+\end{document}

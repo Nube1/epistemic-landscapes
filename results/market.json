@@ -1,0 +1,44 @@
+{
+  "sample": [
+    "1993-12-15",
+    "2022-12-28"
+  ],
+  "days": 7312,
+  "dates": {
+    "2017-06-30": {
+      "diameter": 0.22520375164747036,
+      "equal_weight": 0.07231511911078436,
+      "diversity": 0.041052995505363316
+    },
+    "2008-10-15": {
+      "diameter": 0.5688958509443045,
+      "equal_weight": 0.18261676515661102,
+      "diversity": 0.0006878774559195636
+    }
+  },
+  "correlation_entropy_diversity": 0.8441331839020961,
+  "equal_weight_crisis": 0.07889446240793649,
+  "equal_weight_other": 0.08502950337890916,
+  "diversity_crisis": 0.018073681025713016,
+  "diversity_other": 0.02467726943088387,
+  "mean_weight": {
+    "Gaussian, 1 year": 0.016119859848821323,
+    "Gaussian, 4 years": 0.0036573013259700153,
+    "Weighted Gaussian": 0.0644738914545904,
+    "Weighted Student-t": 0.08342228157480373,
+    "GARCH Gaussian": 0.08710221435783094,
+    "GARCH Student-t": 0.15718149827758496,
+    "Asymmetric GARCH": 0.5789270163390513,
+    "Past returns": 0.00911593682134755
+  },
+  "mean_log_score": {
+    "Gaussian, 1 year": -2.83957676154025,
+    "Gaussian, 4 years": -2.9117725116780204,
+    "Weighted Gaussian": -2.7516601863726975,
+    "Weighted Student-t": -2.74052210278764,
+    "GARCH Gaussian": -2.743000763061194,
+    "GARCH Student-t": -2.729386216741945,
+    "Asymmetric GARCH": -2.7147130615899857,
+    "Past returns": -2.8894560379793996
+  }
+}
