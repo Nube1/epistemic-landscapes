@@ -228,12 +228,14 @@ theorem dictionary_replacement {dX uX : ι → ι → ℝ} {dY uY : κ → κ �
     refine Finset.sum_congr rfl fun x _ => ?_
     rw [Finset.sum_comm]
     simp only [Finset.sum_comm (s := (Finset.univ : Finset κ)) (t := (Finset.univ : Finset ι))]
+    exact Finset.sum_congr rfl fun y _ => Finset.sum_comm
   have eY : diversity uY q = ∑ a, ∑ b, Γ a * Γ b * uY a.2 b.2 := by
     unfold diversity
     simp only [Fintype.sum_prod_type_right, ← hq, Finset.sum_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun x _ => ?_
     rw [Finset.sum_comm]
     simp only [Finset.sum_comm (s := (Finset.univ : Finset ι)) (t := (Finset.univ : Finset κ))]
+    exact Finset.sum_congr rfl fun y _ => Finset.sum_comm
   set m := ∑ a, if R a then Γ a else 0
   have bound : ∀ a b, |Γ a * Γ b * uX a.1 b.1 - Γ a * Γ b * uY a.2 b.2|
       ≤ Γ a * Γ b * ξ + (Γ a * Γ b - (if R a then Γ a else 0) * (if R b then Γ b else 0)) := by

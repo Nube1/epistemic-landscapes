@@ -21,7 +21,7 @@ theorem equal_edges_mean {G : SimpleGraph V} [DecidableRel G.Adj] (hG : G.IsTree
   have h2 : (2:ℝ) ≤ Fintype.card V := by exact_mod_cast hV
   rw [Finset.sum_congr rfl hw, Finset.sum_const, nsmul_eq_mul, ← h]
   have : (G.edgeFinset.card : ℝ) ≠ 0 := by intro h0; rw [h0] at h; linarith
-  field_simp
+  rw [add_sub_cancel_right, mul_div_cancel_left₀ _ this]
 
 /-- If all edges are at most `c`, so is the mean edge. -/
 theorem small_edges_mean {G : SimpleGraph V} [DecidableRel G.Adj] (hG : G.IsTree) (hV : 2 ≤ Fintype.card V)
