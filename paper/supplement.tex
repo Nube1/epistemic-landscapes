@@ -427,12 +427,28 @@ For each path, the two maxima differ by at most \(\eta\); choosing a minimising 
 \end{proof}
 
 \begin{proposition}[Directional lifetime criterion]\label{prop:lifetime}
-On a time interval where the same vertex label \(i\) gives a finite interval and the set of accessible lower vertices is unchanged, if all vertex-filter paths are absolutely continuous, then the birth and death functions are absolutely continuous. The lifetime satisfies \(\dot\ell(t)=\dot d(t)-\dot b(t)\) almost everywhere. In particular it is nonincreasing when \(\dot d(t)\leq\dot b(t)\) almost everywhere.
+On a time interval where the same vertex label \(i\) gives a finite interval and the set of accessible lower vertices is unchanged, if all vertex-filter paths are absolutely continuous, then the birth and death functions are absolutely continuous. The lifetime satisfies \(\dot\ell(t)=\dot d(t)-\dot b(t)\) almost everywhere. It is nonincreasing if and only if \(\dot d(t)\leq\dot b(t)\) almost everywhere.
 \end{proposition}
 \begin{proof}
-On a fixed finite graph, each minimax path maximum is the maximum of finitely many absolutely continuous functions; the maximum of two such functions is \((u+v+|u-v|)/2\), also absolutely continuous, and induction proves the finite version. The finite minimum is the negative of a finite maximum of negatives. The set of simple paths and possible lower vertices is finite and, by the hypotheses, remains unchanged. Thus the death function, a finite minimum of such maxima, is absolutely continuous. Birth is one vertex function. Their difference is absolutely continuous and has the displayed derivative almost everywhere. The fundamental theorem of calculus for absolutely continuous functions gives the monotonicity claim.
+On a fixed finite graph, each minimax path maximum is the maximum of finitely many absolutely continuous functions; the maximum of two such functions is \((u+v+|u-v|)/2\), also absolutely continuous, and induction proves the finite version. The finite minimum is the negative of a finite maximum of negatives. The set of simple paths and possible lower vertices is finite and, by the hypotheses, remains unchanged. Thus the death function, a finite minimum of such maxima, is absolutely continuous. Birth is one vertex function. Their difference is absolutely continuous and has the displayed derivative almost everywhere. The fundamental theorem of calculus for absolutely continuous functions gives monotonicity from the inequality. Conversely, a nonincreasing function has a nonpositive derivative wherever the derivative exists.
 \end{proof}
 The main manuscript states the directional criterion directly under absolute continuity of birth and death; this proposition supplies a primitive sufficient condition and clarifies where changes in elder identity must be handled separately.
+
+\begin{proposition}[Rate of a bar]\label{prop:rate}
+Let the outcome space be finite, let \(p_t(x)>0\) be differentiable at \(t\) with velocity \(v(x)\), and write \(f_t(m)=\bigl(1-\sum_x\sqrt{p_t(x)m(x)}\bigr)^{1/2}\) for the Hellinger distance from a law \(m\). If \(f_t(m)>0\), then
+\[
+ \dot f_t(m)=-\frac{1}{4f_t(m)}\sum_xv(x)\sqrt{m(x)/p_t(x)} .
+\]
+If a bar is born at \(m_i\) and ends at the level of \(m_b\) near \(t\), its length has the derivative \(\dot f_t(m_b)-\dot f_t(m_i)\).
+\end{proposition}
+\begin{proof}
+Since \(p_t(x)>0\), the derivative of \(\sqrt{p_t(x)m(x)}\) is \(\tfrac12v(x)\sqrt{m(x)/p_t(x)}\) for each outcome. Hence \(f_t(m)^2\) has the derivative \(-\tfrac12\sum_xv(x)\sqrt{m(x)/p_t(x)}\). The square root is differentiable at \(f_t(m)^2>0\), and the chain rule divides by \(2f_t(m)\). The length equals \(f_t(m_b)-f_t(m_i)\) near \(t\).
+\end{proof}
+The formula fails at \(f_t(m)=0\), where the distance has a corner, and at times when the bar changes one of its two vertices. Figure~\ref{fig:rate} tests it. Panel~(a) uses the three models of Counterexample~\ref{ex:decay} while the data law moves along a smooth curve. The bar grows in the first half and shrinks in the second, and at the middle the two outer models change places. Panel~(b) compares the formula with the slope of the measured length. Panel~(c) repeats this for 3,000 bars in random dictionaries, with lengths from a program that does not use the formula. The largest difference is below \(10^{-8}\), and the sign is right in every case.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/theorem07_contraction.pdf}
+\caption{The rate of a bar. (a) Birth and death level of one bar as the data law moves. (b) Rate of change of its length from the formula and from the bar itself. (c) The same comparison for 3,000 random bars.}\label{fig:rate}
+\end{figure}
 
 \begin{example}[A declining KL advantage can accompany a growing finite bar]\label{ex:decay}
 Use three full-support categorical laws
@@ -1093,7 +1109,7 @@ Finite-sample selection & Lemma~\ref{lem:hoeffding}, Theorem~\ref{thm:concentrat
 Hellinger local geometry; KL ranking & Section~\ref{sec:h}, Lemmas~\ref{lem:KL}--\ref{lem:variation}, Counterexample~\ref{ex:rank}.\\
 Epistemic--topological stability and feedback drift & Lemma~\ref{lem:interleave}, Theorem~\ref{thm:land}, Corollary~\ref{cor:drift}.\\
 Joint adequacy and similarity stability & Proposition~\ref{prop:joint}; Counterexample~\ref{ex:margin} shows necessity of margin or joint shift.\\
-Minimax death and conditional basin contraction & Proposition~\ref{prop:minimax}, Lemma~\ref{lem:barrier}, Proposition~\ref{prop:lifetime}; Counterexample~\ref{ex:decay}.\\
+Minimax death and conditional basin contraction & Proposition~\ref{prop:minimax}, Lemma~\ref{lem:barrier}, Propositions~\ref{prop:lifetime} and \ref{prop:rate}; Counterexample~\ref{ex:decay}.\\
 Meaning of a long bar & Proposition~\ref{prop:longbar}.\\
 Ultrametric representation, duplicate invariance & Theorem~\ref{thm:ultra}.\\
 Weighted merge identity and selection-related compression & Theorem~\ref{thm:mergediv}, Corollary~\ref{cor:selectiondiv}.\\

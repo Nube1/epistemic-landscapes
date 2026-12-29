@@ -67,7 +67,7 @@ a model `m` moves at the rate
 $$\dot d = -\frac{1}{4d}\sum_x v_x\sqrt{m_x/p_x},$$
 
 so the rate of the bar is this expression for `b` minus the same expression for `i`. The bar shrinks exactly when its end rises no faster than its
-birth. The paper states one direction; the converse holds too. Both, and the formula, are proved in `lean/Landscapes/Drift.lean`.
+birth. Both directions and the formula are proved in `lean/Landscapes/Drift.lean`.
 
 (a) The three models of Section 3 of the paper while the data law moves. The bar first grows and then shrinks, although its birth level falls and
 rises in both halves. At the middle the two outer models change places. (b) The formula agrees with the slope measured from the bar. (c) The same

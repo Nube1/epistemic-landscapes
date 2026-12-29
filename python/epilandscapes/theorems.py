@@ -546,7 +546,7 @@ def contraction(rng, out, runs=3000, h=1e-5):
     ax[2].plot([-lim, lim], [-lim, lim], **LINES[0], lw=0.8, label="Equal")
     ax[2].set(title="(c) Formula against measurement", xlabel="Death rate minus birth rate", ylabel="Measured rate", xlim=(-lim, lim), ylim=(-lim, lim))
     ax[2].legend()
-    out.picture(fig, "theorem07_contraction")
+    out.picture(fig, "theorem07_contraction", paper=True)
     clear = np.abs(pred) > 1e-6
     return dict(cases=len(pred), changed_end_point=skipped, largest_error=float(np.abs(pred - seen).max()),
                 shrinking=int((pred < 0).sum()), wrong_sign=int((np.sign(pred) != np.sign(seen))[clear].sum()))

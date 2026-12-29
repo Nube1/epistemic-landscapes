@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "epilandscapes"
-version = "1.1.1"
+version = "1.1.2"
 description = "Code for the paper Persistent Homology of Epistemic Landscapes: C++ kernels with a Python interface"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.9", "pandas>=2.0", "arch>=6.3", "skfolio==1.18.6"]
