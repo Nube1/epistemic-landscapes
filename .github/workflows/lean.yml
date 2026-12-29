@@ -26,9 +26,11 @@ jobs:
       - name: No unfinished proof and no added axiom
         run: |
           lake env lean Axioms.lean > axioms.txt
-          grep -c "depends on axioms" axioms.txt
-          ! grep -E "sorryAx|ofReduceBool|trustCompiler" axioms.txt
-          ! grep -rnE "\\b(sorry|admit|axiom)\\b" Landscapes
+          cat axioms.txt
+          test "$(grep -c '#print axioms' Axioms.lean)" = "$(grep -cE 'depends on axioms|does not depend on any axioms' axioms.txt)"
+          tr -d '\n' < axioms.txt | grep -oE '\[[^]]*\]' | tr -d '[] ' | tr ',' '\n' | sort -u > used.txt
+          printf 'Classical.choice\nQuot.sound\npropext\n' | LC_ALL=C sort > allowed.txt
+          test -z "$(grep -vxFf allowed.txt used.txt)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -24,6 +24,7 @@ The paper is a draft and has not been submitted. The author list is provisional.
 | Section 4.2, Section 6.8 and the scaling of jumps in Section 6.4 | `python/epilandscapes/studies.py` | `results/selection.csv`, `comparison.csv`, `studies.json` |
 | Section 7: the market example | `python/epilandscapes/market.py`, `market_models.py`, `studies.py` | `results/market.json`, `market_diversity.csv`, `market_band.csv` |
 | Proofs | `paper/supplement.tex` | |
+| Proofs checked by computer | `lean/` | `lean/README.md` lists them |
 | Numerical checks of the proofs | `scripts/proof_checks.py` | `results/proof_checks.json` |
 
 The kernels are in C++ (`cpp/`). `python/epilandscapes/reference.py` holds plain Python versions that the tests
