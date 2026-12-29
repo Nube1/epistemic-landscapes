@@ -187,7 +187,6 @@ theorem selection_lowers_diversity [DecidableEq ι] {u : ι → ι → ℝ} {p z
   have := cov_neg_of_leader hdiag hsymm hult ha hlo hhi (tilt_pos hp z s) (tilt_sum hp z s) hz hne hthr'
   linarith
 
-omit [Fintype ι] [Nonempty ι] in
 /-- Theorem 11, first part: the change in diversity is twice the integral of the covariance along the path. -/
 theorem selection_identity {u : ι → ι → ℝ} {p : ι → ℝ} (z : ι → ℝ) (hsymm : ∀ i j, u i j = u j i) (hp : ∀ i, 0 < p i)
     (h1 : ∑ i, p i = 1) :
@@ -205,6 +204,7 @@ theorem selection_identity {u : ι → ι → ℝ} {p : ι → ℝ} (z : ι → 
   rw [intervalIntegral.integral_const_mul] at h
   rw [h, tilt_zero h1]
 
+omit [Fintype ι] [Nonempty ι] in
 /-- The threshold as printed in the paper, with `κ = b / a`. -/
 theorem threshold_form {a b x : ℝ} (ha : 0 < a) (hb : 0 < b)
     (hx : (√(1 + 4 * (b / a) ^ 2) - 1) / (2 * (b / a)) ≤ x) : b * (1 - x ^ 2) ≤ a * x := by
