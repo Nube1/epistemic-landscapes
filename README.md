@@ -6,18 +6,21 @@ The paper is a draft and has not been submitted.
 
 **Question.** How varied are the forecasting models that a market relies on, once near-copies are counted as one?
 
+Most of the tools are known. The paper combines them for weighted forecasts, and its claims are about measurement.
+
 **Main results**
 
 - A measure of diversity that ignores duplicated models, can be computed from a minimum spanning tree and changes
   little when the models or their weights change little.
 - A long bar in the model landscape means that a better model can be reached only through a worse one. The rate at which
   its length changes has an explicit formula.
-- Selection by evidence can raise diversity before lowering it. The paper gives the exact condition.
+- Selection by evidence can raise diversity before lowering it. The paper gives a condition for each case.
 - No level of diversity by itself bounds the probability of a loss.
-- The mean pairwise distance detects monoculture with fewer observations than component diversity.
+- In our simulations the mean pairwise distance detects monoculture with fewer observations than component diversity.
 - For eight models of daily S&P 500 returns, the models were far apart in late 2008 and in March 2020 while the ones
   the evidence favoured were almost identical. The same contrast appears on volatile
-  days in most of 25 markets, and in none does low diversity clearly come before larger falls.
+  days in most of 25 markets, and we found no clear evidence in any of them that low
+  diversity comes before larger falls.
 
 ## Further analyses
 
@@ -27,7 +30,8 @@ and the market example repeated in 25 markets from 1954 to 2026.
 ![Diversity on volatile days](analysis/figures/markets_stress.png)
 
 In all 25 markets the models are farther apart on the most volatile days, and in 23 of them the evidence-weighted diversity is
-lower. In none does low diversity clearly come before larger falls once volatility is allowed for.
+lower. The second result is clear in nine of them. We found no clear evidence
+that low diversity comes before larger falls once volatility is allowed for.
 
 ## Where things are
 

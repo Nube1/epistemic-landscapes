@@ -12,9 +12,10 @@ Section 7.3 of the paper and Section S13 of the supplement report the main resul
 1. No bound was broken in any random case, and every exact formula agrees with a second, unrelated computation up to rounding.
 2. The bounds differ a great deal in how close they come. Theorems 2 and 16 are reached. Theorems 9 and 12 hold with much
    room to spare, so a sharper version of them may exist.
-3. The pattern of 2008 in the paper is general. In all 25 markets the models are farther apart on the most volatile days, and
-   in 23 of them the evidence-weighted diversity is lower on those days.
-4. Low diversity does not come before larger falls in any of the 25 markets, once volatility is allowed for.
+3. The pattern of 2008 in the paper appears in other markets too. In all 25 markets the models are farther apart on the most volatile days, and
+   in 23 of them the evidence-weighted diversity is lower on those days, clearly so in nine.
+4. We found no clear evidence in any of the 25 markets that low diversity comes before larger falls, once volatility is
+   allowed for. A weak link cannot be ruled out.
 
 ---
 
@@ -198,7 +199,7 @@ negative in most markets (`results/markets.csv`).
 Each point is the rank correlation between diversity today and the largest fall over the next 21 days, with current volatility held fixed. If
 monoculture came before losses, the points would lie to the left. None lies clearly to the left. Two of 25 lie clearly to the right for
 evidence weights, and one for equal weights, which is about what chance gives when 25 intervals are read at 95%. The finding for the S&P 500 in the paper
-holds in every market here. For a currency a fall is a loss against the dollar.
+is repeated here, and a weak link could still be present. For a currency a fall is a loss against the dollar.
 
 ### Which models the evidence favours
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The claims in the abstract, the introduction, Section 7.3 and the conclusion are more cautious. The theorems and the
+  results have not changed.
 - The paper names the corresponding author and states that there was no funding and no conflict of interest.
 
 ## 1.1.2 (29 December 2026)
