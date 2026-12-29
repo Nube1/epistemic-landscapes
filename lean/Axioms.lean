@@ -16,7 +16,11 @@ open Landscapes
 #print axioms Landscapes.cov_eq
 #print axioms Landscapes.two_point_mgf
 #print axioms Landscapes.exp_chord
+#print axioms Landscapes.cond_chord
+#print axioms Landscapes.chord_le
 #print axioms Landscapes.cond_step
+#print axioms Landscapes.cond_mean_bounded
+#print axioms Landscapes.cond_step_centred
 #print axioms Landscapes.HasGap.sum_measurable
 #print axioms Landscapes.HasGap.sum_bounded
 #print axioms Landscapes.HasGap.exp_integrable
@@ -133,6 +137,12 @@ open Landscapes
 #print axioms Landscapes.kl3
 #print axioms Landscapes.kl_advantage
 #print axioms Landscapes.kl_advantage_value
+#print axioms Landscapes.centred_measurable
+#print axioms Landscapes.centred_bounded
+#print axioms Landscapes.centred_integrable
+#print axioms Landscapes.centred_exp_bound
+#print axioms Landscapes.centred_tail
+#print axioms Landscapes.selection_predictable_gap
 #print axioms Landscapes.HasGaps.sum_measurable
 #print axioms Landscapes.HasGaps.exp_integrable
 #print axioms Landscapes.HasGaps.exp_bound

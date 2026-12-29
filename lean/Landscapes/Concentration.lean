@@ -60,10 +60,11 @@ theorem exp_chord {B v z : ℝ} (hB : 0 < B) (h0 : -B ≤ z) (h1 : z ≤ B) :
 section Step
 variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ] {B g : ℝ}
 
-/-- One conditional step: `E[exp(-vZ) | ℱ] ≤ exp(-vg + v²B²/2)` when `|Z| ≤ B` and `E[Z | ℱ] ≥ g`. -/
-theorem cond_step (hm : m ≤ mΩ) {Y : Ω → ℝ} (hY : AEStronglyMeasurable Y μ) (hB : 0 < B)
-    (hb : ∀ᵐ ω ∂μ, |Y ω| ≤ B) (hg0 : -B ≤ g) (hg1 : g ≤ B) (hg : ∀ᵐ ω ∂μ, g ≤ (μ[Y|m]) ω) {v : ℝ} (hv : 0 ≤ v) :
-    ∀ᵐ ω ∂μ, (μ[fun ω => Real.exp (-(v * Y ω))|m]) ω ≤ Real.exp (-(v * g) + v ^ 2 * B ^ 2 / 2) := by
+/-- The conditional mean of the exponential lies below the chord at the conditional mean. -/
+theorem cond_chord (hm : m ≤ mΩ) {Y : Ω → ℝ} (hY : AEStronglyMeasurable Y μ) (hB : 0 < B)
+    (hb : ∀ᵐ ω ∂μ, |Y ω| ≤ B) {v : ℝ} (hv : 0 ≤ v) :
+    ∀ᵐ ω ∂μ, (μ[fun ω => Real.exp (-(v * Y ω))|m]) ω ≤ (Real.exp (v * B) + Real.exp (-(v * B))) / 2
+      + (Real.exp (-(v * B)) - Real.exp (v * B)) / (2 * B) * (μ[Y|m]) ω := by
   have hYi : Integrable Y μ := Integrable.of_bound hY B (by simpa [Real.norm_eq_abs] using hb)
   set P := Real.exp (v * B) with hP
   set Q := Real.exp (-(v * B)) with hQ
@@ -90,13 +91,38 @@ theorem cond_step (hm : m ≤ mΩ) {Y : Ω → ℝ} (hY : AEStronglyMeasurable Y
     rw [e]
     filter_upwards [a, b] with ω ha hb'
     rw [ha, Pi.add_apply, hb', c]; simp [smul_eq_mul]
-  filter_upwards [h1, h2, hg] with ω a b c
-  refine a.trans (b.le.trans ?_)
-  have hneg : (Q - P) / (2 * B) ≤ 0 := div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith)
-  have hmono := mul_le_mul_of_nonpos_left c hneg
-  refine le_trans ?_ (two_point_mgf (v := v) hB hg0 hg1)
-  have : (B - g) / (2 * B) * P + (B + g) / (2 * B) * Q = (P + Q) / 2 + (Q - P) / (2 * B) * g := by field_simp; ring
-  rw [← hP, ← hQ, this]; linarith
+  filter_upwards [h1, h2] with ω a b
+  exact a.trans b.le
+
+/-- The chord at `g` lies below Hoeffding's bound. -/
+theorem chord_le {v : ℝ} (hB : 0 < B) (hg0 : -B ≤ g) (hg1 : g ≤ B) :
+    (Real.exp (v * B) + Real.exp (-(v * B))) / 2 + (Real.exp (-(v * B)) - Real.exp (v * B)) / (2 * B) * g
+      ≤ Real.exp (-(v * g) + v ^ 2 * B ^ 2 / 2) := by
+  refine le_trans (le_of_eq ?_) (two_point_mgf (v := v) hB hg0 hg1)
+  field_simp; ring
+
+/-- One conditional step: `E[exp(-vZ) | ℱ] ≤ exp(-vg + v²B²/2)` when `|Z| ≤ B` and `E[Z | ℱ] ≥ g`. -/
+theorem cond_step (hm : m ≤ mΩ) {Y : Ω → ℝ} (hY : AEStronglyMeasurable Y μ) (hB : 0 < B)
+    (hb : ∀ᵐ ω ∂μ, |Y ω| ≤ B) (hg0 : -B ≤ g) (hg1 : g ≤ B) (hg : ∀ᵐ ω ∂μ, g ≤ (μ[Y|m]) ω) {v : ℝ} (hv : 0 ≤ v) :
+    ∀ᵐ ω ∂μ, (μ[fun ω => Real.exp (-(v * Y ω))|m]) ω ≤ Real.exp (-(v * g) + v ^ 2 * B ^ 2 / 2) := by
+  filter_upwards [cond_chord hm hY hB hb hv, hg] with ω a c
+  refine a.trans (le_trans ?_ (chord_le (v := v) hB hg0 hg1))
+  have hPQ : Real.exp (-(v * B)) ≤ Real.exp (v * B) := Real.exp_le_exp.mpr (by nlinarith [mul_nonneg hv hB.le])
+  have hneg : (Real.exp (-(v * B)) - Real.exp (v * B)) / (2 * B) ≤ 0 :=
+    div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith)
+  have := mul_le_mul_of_nonpos_left c hneg
+  linarith
+
+/-- The conditional mean of a variable bounded by `B` is bounded by `B`. -/
+theorem cond_mean_bounded (hB : 0 < B) {Y : Ω → ℝ} (hb : ∀ᵐ ω ∂μ, |Y ω| ≤ B) : ∀ᵐ ω ∂μ, |(μ[Y|m]) ω| ≤ B :=
+  ae_bdd_condExp_of_ae_bdd (R := ⟨B, hB.le⟩) hb
+
+/-- The same step centred at the conditional mean itself, which may be random. -/
+theorem cond_step_centred (hm : m ≤ mΩ) {Y : Ω → ℝ} (hY : AEStronglyMeasurable Y μ) (hB : 0 < B)
+    (hb : ∀ᵐ ω ∂μ, |Y ω| ≤ B) {v : ℝ} (hv : 0 ≤ v) :
+    ∀ᵐ ω ∂μ, (μ[fun ω => Real.exp (-(v * Y ω))|m]) ω ≤ Real.exp (-(v * (μ[Y|m]) ω) + v ^ 2 * B ^ 2 / 2) := by
+  filter_upwards [cond_chord hm hY hB hb hv, cond_mean_bounded (m := m) hB hb] with ω a c
+  exact a.trans (chord_le hB (abs_le.mp c).1 (abs_le.mp c).2)
 
 end Step
 
