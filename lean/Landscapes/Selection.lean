@@ -202,7 +202,9 @@ theorem selection_identity {u : ι → ι → ℝ} {p : ι → ℝ} (z : ι → 
     (f := fun s => diversity u (tilt p z s)) (f' := fun s => 2 * cov (tilt p z s) z (meanDist u (tilt p z s)))
     (fun s _ => hasDerivAt_diversity hsymm fun i => hasDerivAt_tilt hp z s i) (hcov.intervalIntegrable 0 1)
   rw [intervalIntegral.integral_const_mul] at h
-  rw [h, tilt_zero h1]
+  rw [h]
+  show _ = diversity u (tilt p z 1) - diversity u (tilt p z 0)
+  rw [tilt_zero h1]
 
 omit [Fintype ι] [Nonempty ι] in
 /-- The threshold as printed in the paper, with `κ = b / a`. -/
