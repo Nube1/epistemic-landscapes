@@ -468,6 +468,90 @@ def correlation(rng, out, runs=2000):
     return dict(cases=runs, ratio=(z[:, 1] / np.sqrt(2 * z[:, 0])).tolist(), broken=int((z[:, 1] > np.sqrt(2 * z[:, 0]) + 1e-12).sum()))
 
 
+def barrier(d, f, delta):
+    """For each model with a finite bar: the model at which the bar ends. Built from paths, not from the C++ kernel."""
+    k = len(f)
+    level = np.where(d <= delta, np.maximum(f[:, None], f[None]), np.inf)
+    np.fill_diagonal(level, f)
+    for m in range(k):
+        level = np.minimum(level, np.maximum(level[:, m, None], level[None, m]))
+    out = {}
+    for i in range(k):
+        end = min((level[i, j] for j in range(k) if f[j] < f[i]), default=np.inf)
+        if f[i] + 1e-9 < end < np.inf:
+            out[i] = int(np.argmin(np.abs(f - end)))
+    return out
+
+
+def rate(p, v, m):
+    """Derivative of the Hellinger distance from model m when the data law p moves at velocity v."""
+    return -(v * np.sqrt(m / p)).sum(-1) / (4 * hell(p, m)[0, 0])
+
+
+def contraction(rng, out, runs=3000, h=1e-5):
+    """Proposition 7: the rate at which a bar grows is the rate of its death level minus the rate of its birth level."""
+    q = np.array([[0.64, 0.35, 0.01], [0.49, 0.255, 0.255], [0.64, 0.01, 0.35]])
+    d, ends = core.hellinger(q, q), np.array([[0.84, 0.095, 0.065], [0.999, 0.0005, 0.0005], [0.84, 0.065, 0.095]])
+    law = lambda t: (1 - t) ** 2 * ends[0] + 2 * t * (1 - t) * ends[1] + t ** 2 * ends[2]
+    speed = lambda t: 2 * (1 - t) * (ends[1] - ends[0]) + 2 * t * (ends[2] - ends[1])
+    ts, rows = np.linspace(0, 1, 400), []
+    for t in ts:
+        f = hell(law(t), q)[0]
+        bars = barrier(d, f, 0.4)
+        if len(bars) == 1:
+            (i, b), = bars.items()
+            rows.append((t, f[i], f[b], rate(law(t), speed(t), q[i]), rate(law(t), speed(t), q[b]), i))
+    z = np.array(rows)
+    length, growth = z[:, 2] - z[:, 1], z[:, 4] - z[:, 3]
+    pred, seen, skipped = [], [], 0
+    while len(pred) < runs:
+        k = int(rng.integers(4, 10))
+        models, p, target = rng.dirichlet(np.ones(4) * 2, k), rng.dirichlet(np.ones(4) * 3), rng.dirichlet(np.ones(4) * 3)
+        dist, v = core.hellinger(models, models), target - p
+        delta = np.quantile(dist[np.triu_indices(k, 1)], 0.35)
+        now = [hell(p + s * h * v, models)[0] for s in (-1, 0, 1)]
+        holders = [barrier(dist, f, delta) for f in now]
+        for i, b in holders[1].items():
+            if not all(x.get(i) == b for x in holders):
+                skipped += 1  # the bar changes its end point inside the step, which the proposition excludes
+                continue
+            sizes = []
+            for f in (now[0], now[2]):  # lengths from the C++ kernel
+                bars = np.asarray(core.h0_lower_star(dist, f, delta)[0]).reshape(-1, 2)
+                x = bars[np.argmin(np.abs(bars[:, 0] - f[i]))]
+                sizes.append(x[1] - x[0])
+            pred.append(rate(p, v, models[b]) - rate(p, v, models[i]))
+            seen.append((sizes[1] - sizes[0]) / (2 * h))
+    pred, seen = np.array(pred), np.array(seen)
+    fig, ax = panels(3, (10.5, 3.4))
+    for left in (0, 1):
+        part = z[:, 5] == (0 if left else 2)
+        ax[0].fill_between(z[part, 0], z[part, 1], z[part, 2], facecolor="0.92" if left else "0.8", lw=0, hatch="" if left else "///",
+                           edgecolor="0.6", label="Bar shrinks" if growth[part].mean() < 0 else "Bar grows")
+    ax[0].plot(z[:, 0], z[:, 2], **LINES[0], label="Death level")
+    ax[0].plot(z[:, 0], z[:, 1], **LINES[1], label="Birth level")
+    ax[0].set(title="(a) One bar as the data law moves", xlabel="Time", ylabel="Hellinger distance from the data law")
+    ax[0].set_ylim(0.28, None)
+    ax[0].legend(fontsize=7, ncol=2, loc="lower center")
+    cut = np.flatnonzero(np.diff(z[:, 5])) + 1
+    for n, part in enumerate(np.split(np.arange(len(z)), cut)):
+        ax[1].plot(z[part, 0], growth[part], **LINES[0], label="Formula" if n == 0 else None)
+        ax[1].plot(z[part, 0][::9], np.gradient(length[part], z[part, 0])[::9], "o", ms=4, mfc="white", mec=BLACK,
+                   label="Measured from the bar" if n == 0 else None)
+    ax[1].axhline(0, color=MID, lw=0.7)
+    ax[1].set(title="(b) Rate of change of its length", xlabel="Time", ylabel="Rate")
+    ax[1].legend()
+    lim = np.quantile(np.abs(pred), 0.995)
+    ax[2].plot(pred, seen, ".", color=MID, ms=2, label=f"{len(pred):,} random bars")
+    ax[2].plot([-lim, lim], [-lim, lim], **LINES[0], lw=0.8, label="Equal")
+    ax[2].set(title="(c) Formula against measurement", xlabel="Death rate minus birth rate", ylabel="Measured rate", xlim=(-lim, lim), ylim=(-lim, lim))
+    ax[2].legend()
+    out.picture(fig, "theorem07_contraction")
+    clear = np.abs(pred) > 1e-6
+    return dict(cases=len(pred), changed_end_point=skipped, largest_error=float(np.abs(pred - seen).max()),
+                shrinking=int((pred < 0).sum()), wrong_sign=int((np.sign(pred) != np.sign(seen))[clear].sum()))
+
+
 def tightness(out, rows):
     """All inequalities on one scale: 1 means that the bound is reached."""
     fig, ax = panels(1, (7.5, 4.6))
@@ -487,7 +571,7 @@ def run(out):
     r = dict(seed=SEED, theorem_1=selection(make(0), out), theorem_2=stability(make(1), out), identities=identities(make(2), out),
              theorem_11=direction(make(3), out), theorems_9_10_12=changes(make(4), out), theorem_13=concavity(out),
              theorem_14=feedback(make(5), out), estimation=estimation(make(6), out), theorem_16=risk(make(7), out),
-             proposition_18=pooling(make(8), out), proposition_19=correlation(make(9), out))
+             proposition_18=pooling(make(8), out), proposition_19=correlation(make(9), out), proposition_7=contraction(make(10), out))
     c, p = r["theorems_9_10_12"], r["proposition_18"]
     rows = {"Thm 2: diagram, Hellinger": r["theorem_2"].pop("ratio"), "Thm 2: Hellinger, KL": r["theorem_2"].pop("kl_ratio"),
             "Thm 9: models and weights move": c.pop("nine"), "Thm 10: largest value": c.pop("ten"),

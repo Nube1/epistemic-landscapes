@@ -132,5 +132,12 @@
   "proposition_19": {
     "cases": 2000,
     "broken": 0
+  },
+  "proposition_7": {
+    "cases": 3000,
+    "changed_end_point": 0,
+    "largest_error": 2.5869108799536633e-09,
+    "shrinking": 1846,
+    "wrong_sign": 0
   }
 }

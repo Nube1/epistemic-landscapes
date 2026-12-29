@@ -110,12 +110,15 @@
       "section": "Stability and epistemic switching barriers",
       "uses": [],
       "lean": [
-        "lifetime_antitone"
+        "lifetime_antitone_iff",
+        "lifetime_antitone",
+        "distance_rate",
+        "bar_rate"
       ],
       "missing": [],
       "cited_step": false,
-      "lean_theorems": 1,
-      "lean_lines": 7
+      "lean_theorems": 9,
+      "lean_lines": 56
     },
     {
       "number": 8,
@@ -331,9 +334,9 @@
     }
   ],
   "lean": {
-    "files": 21,
-    "theorems": 214,
+    "files": 22,
+    "theorems": 219,
     "definitions": 49,
-    "lines": 3024
+    "lines": 3070
   }
 }

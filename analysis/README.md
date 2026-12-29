@@ -56,6 +56,24 @@ expected to lose ground on 36% of days, and the bound holds with the same room t
 the KL divergence. (c) A bar keeps at least the length that Proposition 6 promises. Bars shorter than twice the movement of the
 data law can vanish.
 
+### Proposition 7: when a bar shrinks
+
+![Proposition 7](figures/theorem07_contraction.png)
+
+A bar is born at the level of one model, `i`, and ends at the level of another, `b`, the worst model on the best path from `i` to something
+better. Its length is the distance of `b` from the data law minus the distance of `i`. If the data law `p` moves at velocity `v`, the distance `d` of
+a model `m` moves at the rate
+
+$$\dot d = -\frac{1}{4d}\sum_x v_x\sqrt{m_x/p_x},$$
+
+so the rate of the bar is this expression for `b` minus the same expression for `i`. The bar shrinks exactly when its end rises no faster than its
+birth. The paper states one direction; the converse holds too. Both, and the formula, are proved in `lean/Landscapes/Drift.lean`.
+
+(a) The three models of Section 3 of the paper while the data law moves. The bar first grows and then shrinks, although its birth level falls and
+rises in both halves. At the middle the two outer models change places. (b) The formula agrees with the slope measured from the bar. (c) The same
+comparison for 3,000 bars in random dictionaries. The largest difference is below 10<sup>-8</sup> and the sign is always right. The
+bars come from the C++ program, which does not use the formula.
+
 ### Theorems 9, 10 and 12: changes in models and weights
 
 ![Theorems 9, 10 and 12](figures/theorem09_12_changes.png)
@@ -110,7 +128,7 @@ more than 99% of these cases. It beats the best model in 60% of them, and otherw
 The error in estimating a law falls in proportion to the number of observations, at about a quarter of the bound in large samples.
 The mean edge of a correlation tree stays below its bound and reaches it when all correlations are equal.
 
-Proposition 7 is a statement about derivatives and has no numerical study. Proposition 4 and Corollary 3 are checked through
+Proposition 4 and Corollary 3 are checked through
 Theorem 2 only.
 
 ---
@@ -127,7 +145,7 @@ Hellinger distance with the stability results. Theorem 14 and Propositions 7 and
 ![Size of each proof](figures/proof_effort.png)
 
 The bars count everything that a result needs, back to Lean's library. Hatched results rest on a theorem on persistence modules that
-Lean's library does not have. The library `lean/` holds 214 theorems and 49 definitions, and none of them assumes anything
+Lean's library does not have. The library `lean/` holds 219 theorems and 49 definitions, and none of them assumes anything
 beyond Lean's three standard axioms. The counts come from reading the names in each proof, so steps that Lean finds by itself are missed.
 
 ---

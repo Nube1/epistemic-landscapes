@@ -19,7 +19,7 @@ almost-sure form hold on any probability space. Distances and weights are real n
 | Proposition 4, joint stability | `complex_shift`, `same_edges` (**part**) | Barriers |
 | Proposition 5, minimax death time | `IsDeath` is the definition; the elder rule is cited (**part**) | Barriers |
 | Proposition 6, meaning of a long bar | `long_bar`, `kl_floor`, `reach_shift` (**part**: persistence of the bar uses the cited theorem) | Barriers |
-| Proposition 7, basin contraction | `lifetime_antitone` (differentiable birth and death) | Barriers |
+| Proposition 7, basin contraction | `lifetime_antitone_iff`, `lifetime_antitone`, `distance_rate`, `bar_rate` (differentiable birth and death) | Barriers, Drift |
 | Theorem 8, ultrametric form and duplicates | `exists_scale`, `IsScale.ultra`, `diversity_eq_integral`, `duplicate_invariance`, `diversity_mono`, `largest_ultrametric`, `entropy_of_split` | Scale, Layers, Review9 |
 | Theorem 9, joint stability of diversity | `hellinger_diversity_stability` | Scale |
 | Theorem 10, merge identity | `merge_identity`, `cross_pairs_scale`, `diversity_bounds`, `diversity_le`, `diversity_max`, `diversity_vanishes` | Merge, Review9 |

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Proposition 7 has a numerical study and a formula for the rate of a bar, and `lean/` proves the formula and the converse.
+
 ## 1.1.1 (29 December 2026)
 
 - `analysis/` holds a graph for each theorem, a map of the proofs and the market example in 25 markets.

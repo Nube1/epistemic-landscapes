@@ -19,6 +19,7 @@ def test_no_bound_is_broken():
     assert max(v["largest"] for v in r["identities"].values()) < 1e-14
     assert r["theorem_11"]["rises_above_threshold"] == 0
     assert r["theorem_14"]["disagree"] == r["theorem_14"]["general_disagree"] == 0
+    assert r["proposition_7"]["wrong_sign"] == 0 and r["proposition_7"]["largest_error"] < 1e-8
     assert all(r["theorem_1"][k]["share_below_bound"] <= 0.05 for k in ("constant gap", "random gap"))
     assert (pd.read_csv(ROOT / "results/theorem_tightness.csv").largest <= 1 + 1e-9).all()
 

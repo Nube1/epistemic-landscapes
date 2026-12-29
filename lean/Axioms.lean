@@ -37,6 +37,11 @@ open Landscapes
 #print axioms Landscapes.correlation_distance
 #print axioms Landscapes.equal_edges_mean
 #print axioms Landscapes.small_edges_mean
+#print axioms Landscapes.rates_of_antitone
+#print axioms Landscapes.lifetime_antitone_iff
+#print axioms Landscapes.affinity_rate
+#print axioms Landscapes.distance_rate
+#print axioms Landscapes.bar_rate
 #print axioms Landscapes.linear_error
 #print axioms Landscapes.coef_tendsto
 #print axioms Landscapes.power_formula
