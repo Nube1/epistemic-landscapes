@@ -23,6 +23,12 @@ jobs:
           lake exe cache get
       - name: Check every proof
         run: lake build
+      - name: No unfinished proof and no added axiom
+        run: |
+          lake env lean Axioms.lean > axioms.txt
+          grep -c "depends on axioms" axioms.txt
+          ! grep -E "sorryAx|ofReduceBool|trustCompiler" axioms.txt
+          ! grep -rnE "\\b(sorry|admit|axiom)\\b" Landscapes
       - uses: actions/upload-artifact@v4
         if: always()
         with:
