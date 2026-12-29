@@ -1,7 +1,7 @@
 # Persistent Homology of Epistemic Landscapes
 
 Paper, proofs, code and results for "Persistent Homology of Epistemic Landscapes: Model Monoculture and
-Performative Drift in Financial Markets", by Ronald R. Mahomane, Samuel M. Nuugulu and Johnny Mahlangu.
+Performative Drift in Financial Markets", by Ronald R. Mahomane and Johnny Mahlangu.
 The paper is a draft and has not been submitted. The author list is provisional.
 
 **Question.** How varied are the forecasting models that a market relies on, once near-copies are counted as one?

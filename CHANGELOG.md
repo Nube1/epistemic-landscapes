@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The authors are Ronald R. Mahomane and Johnny Mahlangu.
 - Figure 9 has larger labels and a corrected title on panel (b). The supplement's tables are numbered S1 and S2.
 
 ## 1.1.0 (29 December 2026)
