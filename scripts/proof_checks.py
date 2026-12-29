@@ -133,6 +133,13 @@ def other_checks(rng, repeats=2000):
         for i, length in enumerate(before):
             if length > 2 * eps + 1e-9:
                 out["long_bar_loss"] = max(out["long_bar_loss"], length - 2 * eps - (after[i] if i < len(after) else 0))
+        k = int(rng.integers(2, 7))
+        q, w = rng.dirichlet(np.full(4, 0.5), k), rng.dirichlet(np.ones(k))
+        truth = w @ q if rng.random() < 0.5 else rng.dirichlet(np.ones(4))
+        single = epilandscapes.hellinger(truth[None], q)[0]
+        pooled = epilandscapes.hellinger(truth[None], (w @ q)[None])[0, 0]
+        limit = np.sqrt(w @ epilandscapes.hellinger(q, q) ** 2 @ w)
+        out["pooling_gain"] = max(out.get("pooling_gain", 0.0), w @ single - pooled - limit)
         s, k = rng.uniform(0.01, 0.9), int(rng.integers(2, 9))
         q = np.zeros((k, k + 1))
         q[:, 0], q[range(k), range(1, k + 1)] = s, 1 - s

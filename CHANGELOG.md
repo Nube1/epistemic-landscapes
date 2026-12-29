@@ -6,7 +6,9 @@
 - The supplement answers two further reviews: the dominating measure, random dictionaries, the two selection rates,
   identical laws and the bottleneck formula.
 - After an eighth review, Theorem 11 has a lower threshold for the leading weight and a third part that needs only the
-  weights before and after an update. Theorem 1 now also covers a gap that varies in time. No reported number changed.
+  weights before and after an update. Theorem 1 now also covers a gap that varies in time.
+- After a ninth review, Proposition 18 also limits the gain of the pooled forecast over the best single model.
+  No reported number changed.
 
 ## 1.0.0 (29 December 2026)
 

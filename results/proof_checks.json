@@ -17,7 +17,8 @@
     "pooling_bound": 0.0,
     "long_bar_loss": 0.0,
     "agreeing_models": 3.3306690738754696e-16,
-    "feedback_boundary": 0.0
+    "feedback_boundary": 0.0,
+    "pooling_gain": 0.0
   },
   "jacobian_error": 3.250666402720981e-11,
   "loop_example": {

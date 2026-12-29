@@ -910,9 +910,16 @@ For an event \(A\) and a law \(P\) let \(e_i=M_i(A)-P(A)\). Then
  =\tfrac12\sum_{i,j}\pi_i\pi_j(M_i(A)-M_j(A))^2
  \leq\sum_{i,j}\pi_i\pi_j\Hdist^2(M_i,M_j)\leq\mathcal D_{\rm pair}(\pi).
 \]
+For every law \(P\) and \(\bar M_\pi=\sum_i\pi_iM_i\),
+\[
+ \sum_i\pi_i\Hdist(P,M_i)-\Hdist(P,\bar M_\pi)\leq\Bigl(\sum_{i,j}\pi_i\pi_j\Hdist^2(M_i,M_j)\Bigr)^{1/2}\leq\sqrt{\mathcal D_{\rm pair}(\pi)}.
+\]
 \end{proposition}
 \begin{proof}
 The left side is the variance of \(e_i\) for a random label with law \(\pi\), and a variance is half the mean squared difference of two independent copies, in which \(P(A)\) cancels. This is the decomposition of \citet{krogh}. By \eqref{eq:tvH}, \(|M_i(A)-M_j(A)|\leq\TV(M_i,M_j)\leq\sqrt2\,\Hdist(M_i,M_j)\). The last inequality uses \(\Hdist\leq1\).
+
+
+For the second claim, \(\Hdist(P,M_i)\leq\Hdist(P,\bar M_\pi)+\Hdist(\bar M_\pi,M_i)\). Average over \(i\) and use \((\sum_i\pi_ia_i)^2\leq\sum_i\pi_ia_i^2\) with \(a_i=\Hdist(\bar M_\pi,M_i)\). By \eqref{eq:mixbound}, applied repeatedly, \(\Hdist^2(\bar M_\pi,M_i)\leq\sum_j\pi_j\Hdist^2(M_j,M_i)\). Since the smallest \(\Hdist(P,M_i)\) is at most the average, the pooled forecast can improve on the best single model by no more than the same amount.
 \end{proof}
 The bound cannot be stated with \(\mathcal D\) in place of \(\mathcal D_{\rm pair}\), because Counterexample~\ref{ex:bridge} makes \(\mathcal D\) arbitrarily small while the weighted models, and the errors they make, do not change.
 
