@@ -57,12 +57,11 @@ theorem exp_chord {B v z : ℝ} (hB : 0 < B) (h0 : -B ≤ z) (h1 : z ≤ B) :
   congr 1
   field_simp; ring
 
-section Process
-variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ] {ℱ : Filtration ℕ mΩ}
-  {Z : ℕ → Ω → ℝ} {B g : ℝ}
+section Step
+variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ] {B g : ℝ}
 
 /-- One conditional step: `E[exp(-vZ) | ℱ] ≤ exp(-vg + v²B²/2)` when `|Z| ≤ B` and `E[Z | ℱ] ≥ g`. -/
-theorem cond_step {m : MeasurableSpace Ω} (hm : m ≤ mΩ) {Y : Ω → ℝ} (hY : AEStronglyMeasurable Y μ) (hB : 0 < B)
+theorem cond_step (hm : m ≤ mΩ) {Y : Ω → ℝ} (hY : AEStronglyMeasurable Y μ) (hB : 0 < B)
     (hb : ∀ᵐ ω ∂μ, |Y ω| ≤ B) (hg0 : -B ≤ g) (hg1 : g ≤ B) (hg : ∀ᵐ ω ∂μ, g ≤ (μ[Y|m]) ω) {v : ℝ} (hv : 0 ≤ v) :
     ∀ᵐ ω ∂μ, (μ[fun ω => Real.exp (-(v * Y ω))|m]) ω ≤ Real.exp (-(v * g) + v ^ 2 * B ^ 2 / 2) := by
   have hYi : Integrable Y μ := Integrable.of_bound hY B (by simpa [Real.norm_eq_abs] using hb)
@@ -80,7 +79,7 @@ theorem cond_step {m : MeasurableSpace Ω} (hm : m ≤ mΩ) {Y : Ω → ℝ} (hY
   have hle : ∀ᵐ ω ∂μ, Real.exp (-(v * Y ω)) ≤ (P + Q) / 2 + (Q - P) / (2 * B) * Y ω := by
     filter_upwards [hb] with ω h
     refine (exp_chord (v := v) hB (abs_le.mp h).1 (abs_le.mp h).2).trans (le_of_eq ?_)
-    field_simp; ring
+    rw [← hP, ← hQ]; field_simp; ring
   have h1 := condExp_mono (m := m) hEi hLi hle
   have h2 : μ[fun ω => (P + Q) / 2 + (Q - P) / (2 * B) * Y ω|m] =ᵐ[μ] fun ω => (P + Q) / 2 + (Q - P) / (2 * B) * (μ[Y|m]) ω := by
     have a := condExp_add (m := m) (integrable_const ((P + Q) / 2) : Integrable (fun _ : Ω => (P + Q) / 2) μ) (hYi.smul ((Q - P) / (2 * B)))
@@ -98,6 +97,12 @@ theorem cond_step {m : MeasurableSpace Ω} (hm : m ≤ mΩ) {Y : Ω → ℝ} (hY
   refine le_trans ?_ (two_point_mgf (v := v) hB hg0 hg1)
   have : (B - g) / (2 * B) * P + (B + g) / (2 * B) * Q = (P + Q) / 2 + (Q - P) / (2 * B) * g := by field_simp; ring
   rw [← hP, ← hQ, this]; linarith
+
+end Step
+
+section Process
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ] {ℱ : Filtration ℕ mΩ}
+  {Z : ℕ → Ω → ℝ} {B g : ℝ}
 
 /-- The hypotheses of Theorem 1 for one competitor. -/
 structure HasGap (ℱ : Filtration ℕ mΩ) (μ : Measure Ω) (Z : ℕ → Ω → ℝ) (B g : ℝ) : Prop where
@@ -237,7 +242,7 @@ theorem posterior_lower [DecidableEq ι] {π₀ : ι → ℝ} {p : ℕ → ι �
   rw [inv_eq_one_div, div_le_div_iff₀ hq hd, one_mul]
   refine hsum.trans (le_of_eq ?_)
   have := (h0 s).ne'
-  field_simp; ring
+  field_simp
 
 end Posterior
 

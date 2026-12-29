@@ -20,11 +20,11 @@ def LocallyUnstable (f : E → E) (x₀ : E) : Prop :=
 /-- Linearisation error. -/
 theorem linear_error {g : E → E} {L : E →L[ℝ] E} {x₀ : E} (h : HasFDerivAt g L x₀) (hx : g x₀ = x₀) {c : ℝ} (hc : 0 < c) :
     ∃ ρ > 0, ∀ x, ‖x - x₀‖ < ρ → ‖g x - x₀ - L (x - x₀)‖ ≤ c * ‖x - x₀‖ := by
-  have h1 := (hasFDerivAt_iff_isLittleO.mp h).def hc
+  have h1 := (hasFDerivAt_iff_isLittleO_nhds_zero.mp h).def hc
   obtain ⟨ρ, hρ, h2⟩ := Metric.eventually_nhds_iff.mp h1
   refine ⟨ρ, hρ, fun x hxρ => ?_⟩
-  have := h2 (show dist x x₀ < ρ by rwa [dist_eq_norm])
-  rwa [hx] at this
+  have := h2 (show dist (x - x₀) 0 < ρ by rwa [dist_zero_right])
+  rwa [hx, add_sub_cancel] at this
 
 /-- The coefficients in `Jⁿ⁺¹ = aₙ₊₁ J - Δ aₙ`. -/
 def coef (T Δ : ℝ) : ℕ → ℝ
@@ -84,8 +84,18 @@ theorem power_formula {J : E →L[ℝ] E} {T Δ : ℝ} (hJ : J * J = T • J - �
   induction n with
   | zero => simp [coef]
   | succ n ih =>
-    rw [pow_succ, ih, sub_mul, smul_mul_assoc, smul_mul_assoc, one_mul, hJ]
-    show _ = (T * coef T Δ (n + 1) - Δ * coef T Δ n) • J - _
+    apply ContinuousLinearMap.ext
+    intro z
+    have h2 : J (J z) = T • J z - Δ • z := by
+      have := congrArg (fun L : E →L[ℝ] E => L z) hJ
+      simpa only [ContinuousLinearMap.mul_apply, ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
+        ContinuousLinearMap.one_apply] using this
+    have h1 : (J ^ (n + 1)) (J z) = coef T Δ (n + 1) • J (J z) - (Δ * coef T Δ n) • J z := by
+      rw [ih]
+      simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.one_apply]
+    have h3 : coef T Δ (n + 1 + 1) = T * coef T Δ (n + 1) - Δ * coef T Δ n := rfl
+    rw [pow_succ, ContinuousLinearMap.mul_apply, h1, h2, h3]
+    simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.one_apply]
     module
 
 /-- If the derivative at a fixed point satisfies `J² = T J - Δ` and the Schur conditions hold, the fixed point is
@@ -257,6 +267,17 @@ theorem leftEig_step {f : ℝ × ℝ → ℝ × ℝ} {x₀ : ℝ × ℝ} {l : �
   rw [this]
   exact (leftEig_le _ _ _ _).trans (mul_le_mul_of_nonneg_left h (by positivity))
 
+theorem shrink {C K q x y : ℝ} (hC : 0 < C) (hK : 0 < K) (hq : 0 ≤ q) (h : x ≤ K * y) :
+    C * (q / (2 * (C * K)) * x) ≤ q / 2 * y := by
+  have e : C * (q / (2 * (C * K)) * x) = q / (2 * K) * x := by field_simp
+  have e2 : q / (2 * K) * (K * y) = q / 2 * y := by field_simp
+  rw [e, ← e2]
+  exact mul_le_mul_of_nonneg_left h (div_nonneg hq (by positivity))
+
+theorem saddle_step {p m q F G F' G' c₁ c₂ e : ℝ} (h1 : p * F - c₁ * e ≤ F') (h2 : G' ≤ q * G + c₂ * e)
+    (h3 : (c₁ + c₂) * e ≤ (p - m) / 2 * (F + G)) (h4 : q * G ≤ m * G) : (p + m) / 2 * (F - G) ≤ F' - G' := by
+  linarith
+
 /-- Instability when the determinant exceeds one and `T² < 4Δ`, so that the roots are a nonreal pair. -/
 theorem unstable_of_det {f : ℝ × ℝ → ℝ × ℝ} {x₀ : ℝ × ℝ} {a b c d : ℝ} (hf : HasFDerivAt f (planar a b c d) x₀)
     (hx : f x₀ = x₀) (hb : b ≠ 0) (hdet : 1 < a * d - b * c) (hdisc : (a + d) ^ 2 < 4 * (a * d - b * c)) :
@@ -303,19 +324,17 @@ theorem unstable_of_det {f : ℝ × ℝ → ℝ × ℝ} {x₀ : ℝ × ℝ} {a b
     exact max_le (by linarith) (by linarith)
   obtain ⟨ρ, hρ, herr⟩ := linear_error hf hx (c := (‖l‖ - 1) / (2 * (C * K))) (by have := mul_pos hC0 hK0; apply div_pos <;> linarith)
   refine unstable_of_escape (V := fun z => ‖leftEig l b d z‖) (C := C) (ρ := ρ) (r := (‖l‖ + 1) / 2) hC0.le (leftEig_le l b d)
-    (by linarith) hρ (fun x hxρ _ => ?_) (fun t z ht => by rw [leftEig_smul, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht])
+    (by linarith) hρ (fun x hxρ _ => ?_) (fun t z ht => by
+      show ‖leftEig l b d (t • z)‖ = t * ‖leftEig l b d z‖
+      rw [leftEig_smul, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht])
     (z₀ := (0, 1)) (by simp [leftEig, hb])
   have h := (abs_le.mp (leftEig_step hl (herr x hxρ))).1
   have h2 := hinv (x - x₀)
-  have h3 : C * ((‖l‖ - 1) / (2 * (C * K)) * ‖x - x₀‖) ≤ (‖l‖ - 1) / 2 * ‖leftEig l b d (x - x₀)‖ := by
-    have e : C * ((‖l‖ - 1) / (2 * (C * K)) * ‖x - x₀‖) = (‖l‖ - 1) / (2 * K) * ‖x - x₀‖ := by field_simp
-    rw [e]
-    calc _ ≤ (‖l‖ - 1) / (2 * K) * (K * ‖leftEig l b d (x - x₀)‖) :=
-          mul_le_mul_of_nonneg_left h2 (div_nonneg (by linarith) (by positivity))
-      _ = _ := by field_simp
+  have h3 := shrink hC0 hK0 (show 0 ≤ ‖l‖ - 1 by linarith) h2
   show (‖l‖ + 1) / 2 * ‖leftEig l b d (x - x₀)‖ ≤ ‖leftEig l b d (f x - x₀)‖
   linarith
 
+set_option maxHeartbeats 1000000 in
 /-- Instability when the characteristic polynomial is negative at one and the trace is positive: a saddle. -/
 theorem unstable_of_saddle {f : ℝ × ℝ → ℝ × ℝ} {x₀ : ℝ × ℝ} {a b c d : ℝ} (hf : HasFDerivAt f (planar a b c d) x₀)
     (hx : f x₀ = x₀) (hb : b ≠ 0) (htr : 0 < a + d) (hneg : 1 - (a + d) + (a * d - b * c) < 0) :
@@ -383,19 +402,9 @@ theorem unstable_of_saddle {f : ℝ × ℝ → ℝ × ℝ} {x₀ : ℝ × ℝ} {
     rw [hnp] at hp'
     rw [hnq] at hq'
     have h2 := hinv (x - x₀)
-    have h3 : C * ((p - m) / (2 * (C * K)) * ‖x - x₀‖) ≤ (p - m) / 2 * (F (x - x₀) + G (x - x₀)) := by
-      have e : C * ((p - m) / (2 * (C * K)) * ‖x - x₀‖) = (p - m) / (2 * K) * ‖x - x₀‖ := by field_simp
-      rw [e]
-      calc _ ≤ (p - m) / (2 * K) * (K * (F (x - x₀) + G (x - x₀))) :=
-            mul_le_mul_of_nonneg_left h2 (div_nonneg (by linarith) (by positivity))
-        _ = _ := by field_simp
-    have hG : 0 ≤ G (x - x₀) := norm_nonneg _
-    have h4 := mul_le_mul_of_nonneg_right hqm hG
-    rw [hC, add_mul] at h3
-    show (p + m) / 2 * (F (x - x₀) - G (x - x₀)) ≤ F (f x - x₀) - G (f x - x₀)
-    have hp'' : p * F (x - x₀) - (‖(p:ℂ) - d‖ + |b|) * ((p - m) / (2 * (C * K)) * ‖x - x₀‖) ≤ F (f x - x₀) := by linarith
-    have hq'' : G (f x - x₀) ≤ |q| * G (x - x₀) + (‖(q:ℂ) - d‖ + |b|) * ((p - m) / (2 * (C * K)) * ‖x - x₀‖) := by linarith
-    nlinarith
+    have h3 := shrink hC0 hK0 (show 0 ≤ p - m by linarith) h2
+    have h4 := mul_le_mul_of_nonneg_right hqm (show 0 ≤ G (x - x₀) from norm_nonneg _)
+    exact saddle_step (e := (p - m) / (2 * (C * K)) * ‖x - x₀‖) (by linarith) (by linarith) h3 h4
   · show ‖leftEig p b d (t • z)‖ - ‖leftEig q b d (t • z)‖ = t * (‖leftEig p b d z‖ - ‖leftEig q b d z‖)
     rw [leftEig_smul, leftEig_smul, norm_mul, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht]; ring
   · have hbc : (b:ℂ) ≠ 0 := by exact_mod_cast hb

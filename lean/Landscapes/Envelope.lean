@@ -230,7 +230,7 @@ theorem allocation_exists_unique [DecidableEq ι] {d u : ι → ι → ℝ} (hu 
   have hmem : ∀ p, p ∈ stdSimplex ℝ ι ∩ {p | mean p D ≤ b} ↔ IsLaw p ∧ mean p D ≤ b := fun p =>
     ⟨fun h => ⟨⟨h.1.1, h.1.2⟩, h.2⟩, fun h => ⟨⟨h.1.nonneg, h.1.sum_one⟩, h.2⟩⟩
   have hne : (stdSimplex ℝ ι ∩ {p | mean p D ≤ b}).Nonempty := by
-    refine ⟨fun i => if i = i₀ then 1 else 0, (hmem _).mpr ⟨⟨fun i => by dsimp only; split_ifs <;> norm_num, by simp⟩, ?_⟩⟩
+    refine ⟨fun i => if i = i₀ then 1 else 0, (hmem _).mpr ⟨⟨fun i => by split_ifs <;> norm_num, by simp⟩, ?_⟩⟩
     unfold mean; simpa using hb
   obtain ⟨p, hp, hmax⟩ := hcomp.exists_isMaxOn hne hcont.continuousOn
   have hp' := (hmem p).mp hp

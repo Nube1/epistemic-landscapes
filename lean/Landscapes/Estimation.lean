@@ -70,7 +70,7 @@ theorem mean_hellinger_error {X : ℕ → Ω → κ} (hX : ∀ i, Measurable (X 
   have hint : Integrable (fun ω => hellSq (freq X n ω) p) μ := by
     refine Integrable.of_bound (Measurable.aestronglyMeasurable ?_) 1 (Filter.Eventually.of_forall fun ω => ?_)
     · unfold hellSq affinity freq
-      refine measurable_const.sub (Finset.measurable_fun_sum _ fun x _ => Real.measurable_sqrt.comp ?_)
+      refine measurable_const.sub (Finset.measurable_fun_sum _ fun x _ => Real.continuous_sqrt.measurable.comp ?_)
       exact ((Finset.measurable_fun_sum _ fun i _ => hit_meas hX x i).div_const _).mul_const _
     · rw [Real.norm_eq_abs, abs_of_nonneg (hellSq_nonneg (hFlaw ω) hp)]; exact hellSq_le_one _ _
   refine ⟨hint, ?_⟩
@@ -144,7 +144,7 @@ theorem hellinger_radius {X : ℕ → Ω → κ} (hX : ∀ i, Measurable (X i)) 
   rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by positivity)] at h2
   have h3 : ((#{x | 0 < p x} : ℝ) - 1) * (2 * n) * μ.real {ω | ((#{x | 0 < p x} : ℝ) - 1) / (2 * n * α) ≤ hellSq (freq X n ω) p}
       ≤ ((#{x | 0 < p x} : ℝ) - 1) * (2 * n) * α := by
-    unfold Measure.real; linarith
+    linarith
   exact le_of_mul_le_mul_left h3 (by positivity)
 
 end Landscapes
