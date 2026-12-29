@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- The paper names the corresponding author.
+- The paper names the corresponding author and states that there was no funding and no conflict of interest.
 
 ## 1.1.2 (29 December 2026)
 
