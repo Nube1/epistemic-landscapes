@@ -2,7 +2,7 @@
 
 The journal asks for double spacing, one-inch margins, tables and figure legends after the references, and figures as
 separate files. This script moves the floats, changes the layout and leaves the text alone.
-Output: dist/journal/ (manuscript.tex, supplement.tex, Figure1.pdf, Figure1.eps, ...).
+Output in dist/journal/: manuscript/ and supplement/, each with its own LaTeX file and figures, and eps/ for the printer.
 """
 import re
 import shutil
@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER, OUT = ROOT / "paper", ROOT / "dist" / "journal"
+MAIN, EXTRA, EPS = OUT / "manuscript", OUT / "supplement", OUT / "eps"
 
 
 def replace(text, old, new):
@@ -21,7 +22,8 @@ def replace(text, old, new):
 
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
-    OUT.mkdir(parents=True)
+    for folder in (MAIN, EXTRA, EPS):
+        folder.mkdir(parents=True)
     text = (PAPER / "main.tex").read_text()
     tables = re.findall(r"\\begin\{table\}.*?\\end\{table\}\n?", text, flags=re.S)
     figures = re.findall(r"\\begin\{figure\}.*?\\end\{figure\}\n?", text, flags=re.S)
@@ -39,20 +41,21 @@ def main():
     for number, block in enumerate(figures, 1):
         source = re.search(r"\\includegraphics\[[^\]]*\]\{(.*?)\}", block).group(1)
         caption, label = re.search(r"\\caption\{(.*)\}\\label\{(.*?)\}\n", block, flags=re.S).groups()
-        shutil.copy(PAPER / source, OUT / f"Figure{number}.pdf")
-        subprocess.run(["pdftops", "-eps", "-level3", OUT / f"Figure{number}.pdf", OUT / f"Figure{number}.eps"], check=True)
+        shutil.copy(PAPER / source, MAIN / f"Figure{number}.pdf")
+        subprocess.run(["pdftops", "-eps", "-level3", MAIN / f"Figure{number}.pdf", EPS / f"Figure{number}.eps"], check=True)
         legends.append(f"\\noindent\\refstepcounter{{figure}}\\label{{{label}}}\\textbf{{Figure \\thefigure:}} {caption}\\par\\medskip\n")
         plates.append("\\clearpage\\thispagestyle{plain}\\begin{center}"
                       f"\\includegraphics[width=.95\\linewidth]{{Figure{number}.pdf}}\\\\[1em]Figure {number}\\end{{center}}\n")
     text = replace(text, "\\end{document}", "".join(tail + legends + plates) + "\\end{document}")
-    (OUT / "manuscript.tex").write_text(text)
+    (MAIN / "manuscript.tex").write_text(text)
     extra = (PAPER / "supplement.tex").read_text()
     for number, source in enumerate(re.findall(r"\\includegraphics\[[^\]]*\]\{(.*?)\}", extra), 1):
-        shutil.copy(PAPER / source, OUT / f"FigureS{number}.pdf")
+        shutil.copy(PAPER / source, EXTRA / f"FigureS{number}.pdf")
         extra = replace(extra, f"{{{source}}}", f"{{FigureS{number}.pdf}}")
-    (OUT / "supplement.tex").write_text(extra)
-    subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "-silent",
-                    "manuscript.tex", "supplement.tex"], cwd=OUT, check=True)
+    (EXTRA / "supplement.tex").write_text(extra)
+    for folder in (MAIN, EXTRA):
+        subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "-silent", f"{folder.name}.tex"],
+                       cwd=folder, check=True)
 
 
 if __name__ == "__main__":
