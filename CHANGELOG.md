@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- The claims in the abstract, the introduction, Section 7.3 and the conclusion are more cautious. The theorems and the
+- Section 7 now presents the 25 markets as the application and the S&P 500 as the case studied in detail, with a new table
+  by type of market. The results for all markets are in Section 7.4.
+- The claims in the abstract, the introduction, Section 7.4 and the conclusion are more cautious. The theorems and the
   results have not changed.
 - The paper names the corresponding author and states that there was no funding and no conflict of interest.
 

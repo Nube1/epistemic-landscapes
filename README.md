@@ -17,15 +17,14 @@ Most of the tools are known. The paper combines them for weighted forecasts, and
 - Selection by evidence can raise diversity before lowering it. The paper gives a condition for each case.
 - No level of diversity by itself bounds the probability of a loss.
 - In our simulations the mean pairwise distance detects monoculture with fewer observations than component diversity.
-- For eight models of daily S&P 500 returns, the models were far apart in late 2008 and in March 2020 while the ones
-  the evidence favoured were almost identical. The same contrast appears on volatile
-  days in most of 25 markets, and we found no clear evidence in any of them that low
-  diversity comes before larger falls.
+- We ran eight forecasting models in 25 markets: ten equity indices, 14 currencies and crude oil. On the most volatile days
+  the models were farther apart in every market, and evidence-weighted diversity was lower in 23, clearly so in nine. We
+  found no clear evidence that low diversity comes before larger falls.
 
 ## Further analyses
 
 [`analysis/`](analysis/README.md) has a graph for each theorem that compares the bound with what happens, a map of the proofs,
-and the market example repeated in 25 markets from 1954 to 2026.
+and the results for 25 markets from 1954 to 2026.
 
 ![Diversity on volatile days](analysis/figures/markets_stress.png)
 
@@ -39,11 +38,11 @@ that low diversity comes before larger falls once volatility is allowed for.
 |---|---|---|
 | Sections 6.2 to 6.7: Experiments 1 to 6 | `python/epilandscapes/experiments.py` | `results/summary.json` and one table per experiment |
 | Section 4.2, Section 6.8 and the scaling of jumps in Section 6.4 | `python/epilandscapes/studies.py` | `results/selection.csv`, `comparison.csv`, `studies.json` |
-| Sections 7.1 and 7.2: the S&P 500 example | `python/epilandscapes/market.py`, `market_models.py`, `studies.py` | `results/market.json`, `market_diversity.csv`, `market_band.csv` |
+| Sections 7.1 to 7.3: the S&P 500 in detail | `python/epilandscapes/market.py`, `market_models.py`, `studies.py` | `results/market.json`, `market_diversity.csv`, `market_band.csv` |
 | Proofs | `paper/supplement.tex` | |
 | Proofs checked by computer | `lean/` | `lean/README.md` lists them |
 | Sections S5 and S11.2, graphs for each theorem, map of the proofs | `python/epilandscapes/theorems.py`, `scripts/proof_map.py` | `analysis/`, `results/theorems.json`, `proof_map.json` |
-| Section 7.3 and Section S13: 25 markets | `python/epilandscapes/markets.py`, `sources.py` | `analysis/`, `results/markets*.csv` |
+| Section 7.4 and Section S13: all 25 markets | `python/epilandscapes/markets.py`, `sources.py` | `analysis/`, `results/markets*.csv` |
 | Numerical checks of the proofs | `scripts/proof_checks.py` | `results/proof_checks.json` |
 
 The kernels are in C++ (`cpp/`). `python/epilandscapes/reference.py` holds plain Python versions that the tests

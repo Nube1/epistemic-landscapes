@@ -1,7 +1,7 @@
 # Further analyses
 
-This page holds two sets of analyses: a numerical study of the theorems, and the market example repeated in 25 markets.
-Section 7.3 of the paper and Section S13 of the supplement report the main results of the second. All of it can be run again with the commands at the end.
+This page holds two sets of analyses: a numerical study of the theorems, and the results for 25 markets.
+Section 7.4 of the paper and Section S13 of the supplement report the main results of the second. All of it can be run again with the commands at the end.
 
 - [Do the theorems hold, and how close are the bounds?](#1-the-theorems)
 - [What rests on what in the proofs?](#2-the-proofs)

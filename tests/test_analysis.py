@@ -68,3 +68,13 @@ def test_falls_and_floating():
 def test_every_graph_is_on_the_page():
     shown = set(re.findall(r"\(figures/([\w.]+)\)", page()))
     assert shown == {f.name for f in (ROOT / "analysis/figures").glob("*.png")}
+
+
+def test_table_by_type_of_market():
+    s = pd.read_csv(ROOT / "results/markets_screen.csv").set_index("market")
+    t = pd.read_csv(ROOT / "results/markets.csv").set_index("market").join(s[["kind", "forecasts"]])
+    tex, short = (ROOT / "paper/main.tex").read_text(encoding="utf-8"), lambda v: f"{v:.3f}".lstrip("0")
+    for kind, name in (("Equity index", "Equity indices"), ("Currency", "Currencies"), ("Commodity", "Crude oil")):
+        g = t[t.kind == kind]
+        cells = [short(g[c].mean()) for c in ("equal_stress", "equal_other", "diversity_stress", "diversity_other")]
+        assert " & ".join([name, str(len(g)), f"{g.forecasts.sum():,}", *cells]) in tex
