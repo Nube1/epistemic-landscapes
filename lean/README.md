@@ -13,7 +13,7 @@ almost-sure form hold on any probability space. Distances and weights are real n
 
 | Paper | Lean theorem | File |
 |---|---|---|
-| Theorem 1, finite-sample selection | `finite_sample_selection`, `almost_sure_selection`, `posterior_update` | Concentration |
+| Theorem 1, finite-sample selection | `finite_sample_selection`, `selection_varying_gap`, `almost_sure_selection`, `posterior_update` | Concentration, Review8 |
 | Theorem 2, stability | `adequacy_interleaving`, `abs_hell_sub_le`, `hellSq_le_kl` (**part**, see below) | Barriers, Hellinger |
 | Corollary 3, performative drift | `drift_step` (Hellinger bound; the diagram bound then follows from Theorem 2) | Hellinger |
 | Proposition 4, joint stability | `complex_shift`, `same_edges` (**part**) | Barriers |
@@ -23,10 +23,10 @@ almost-sure form hold on any probability space. Distances and weights are real n
 | Theorem 8, ultrametric form and duplicates | `exists_scale`, `IsScale.ultra`, `diversity_eq_integral`, `duplicate_invariance`, `diversity_mono` | Scale, Layers |
 | Theorem 9, joint stability of diversity | `hellinger_diversity_stability` | Scale |
 | Theorem 10, merge identity | `merge_identity`, `cross_pairs_scale`, `diversity_bounds` | Merge |
-| Theorem 11, selection and diversity | `selection_identity`, `selection_lowers_diversity`, `threshold_form` | Selection |
+| Theorem 11, selection and diversity | `selection_identity`, `leader_threshold`, `finite_change`, `no_rise_of_shift` | Selection, Threshold |
 | Theorem 12, dictionary replacement | `dictionary_replacement` | Scale |
 | Theorem 13, concavity | `diversity_concave`, `diversity_strictly_concave`, `concavity_identity` | Layers |
-| Theorem 14, feedback stability | `feedback_stability`, `unique_fixed_point`, `general_stable`, `general_unstable_above`, `general_unstable_below` | Dynamics, Feedback |
+| Theorem 14, feedback stability | `feedback_stability`, `unique_fixed_point`, `general_stable`, `general_unstable_above`, `general_unstable_below`, `herding_stability` | Dynamics, Feedback, Review8 |
 | Proposition 15, robust loss | `robust_loss` | Risk |
 | Theorem 16, sharp envelope | `event_envelope`, `envelope_attained` | Risk, Envelope |
 | Proposition 17, diversity does not tighten it | `diversity_does_not_tighten` | Envelope |

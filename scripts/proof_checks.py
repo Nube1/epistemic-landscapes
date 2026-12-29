@@ -92,7 +92,7 @@ def jacobian_error():
 def selection_checks(rng, repeats=2000):
     """Covariance identity, and the weight above which gains by the leader always lower diversity."""
     x, g = np.polynomial.legendre.leggauss(60)
-    x, g, identity, rise = (x + 1) / 2, g / 2, 0.0, 0.0
+    x, g, identity, rise, shift = (x + 1) / 2, g / 2, 0.0, 0.0, 0.0
     tilt = lambda p, z, s: (lambda w: w / w.sum())(p * np.exp(s * (z - z.max())))
     for _ in range(repeats):
         k = int(rng.integers(2, 7))
@@ -106,12 +106,16 @@ def selection_checks(rng, repeats=2000):
             v = u @ w
             total += 2 * weight * (w @ (z * v) - (w @ z) * (w @ v))
         identity = max(identity, abs(total - div(tilt(p, z, 1)) + div(p)))
+        p2 = rng.dirichlet(np.ones(k))
+        if (p2 - p) @ u @ p <= 0:
+            shift = max(shift, div(p2) - div(p))
         ratio = u[0, 1:].max() / u[0, 1:].min()
-        lead = rng.uniform((np.sqrt(1 + 4 * ratio ** 2) - 1) / (2 * ratio), 1)
+        lead = rng.uniform(ratio / (1 + ratio), 1)
         p = np.r_[lead, (1 - lead) * rng.dirichlet(np.ones(k - 1))]
         z = np.r_[0, -rng.exponential(size=k - 1)]
         rise = max(rise, div(tilt(p, z, 1)) - div(p))
-    return dict(covariance_identity=float(identity), rise_above_threshold=float(max(0, rise)))
+    return dict(covariance_identity=float(identity), rise_above_threshold=float(max(0, rise)),
+                rise_without_shift=float(shift))
 
 
 def other_checks(rng, repeats=2000):

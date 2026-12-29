@@ -198,7 +198,7 @@ If the assumptions of Theorem~\ref{thm:concentration} hold for every \(n\) with 
 \begin{proof}
 In the preceding proof choose \(z=ng/2\). The probability that any competing log-odds increment is less than \(ng/2\) is bounded by \((K-1)e^{-ng^2/(8B^2)}\). Summing these probabilities over \(n\geq1\) gives a finite number. The first Borel--Cantelli lemma implies that almost surely only finitely many failures occur. The bound then follows from the summed odds, using \(1-\pi_{k^\star,n}\leq(1-\pi_{k^\star,n})/\pi_{k^\star,n}\).
 \end{proof}
-The theorem and the corollary say different things. The theorem gives a rate for a fixed \(n\) with failure probability \(\alpha\); the corollary gives half that rate for all large \(n\) with probability one, from a random time that depends on the path. The result does not require iid observations. It does require a uniformly preferred fixed label; if feedback reverses model rankings then the hypothesis fails. For iid observations and fixed predictive laws, if their log ratios are integrable, the strong law of large numbers applied to \eqref{eq:odds} instead yields \(n^{-1}\log(\pi_{j,n}/\pi_{k,n})\to D_k-D_j\) almost surely, without bounded log ratios. For fixed iid models that are all incorrect, \citet{berk} shows that the posterior concentrates on the minimisers of the KL divergence. None of these results establishes instantaneous tracking of a changing optimum.
+The theorem and the corollary say different things. The theorem gives a rate for a fixed \(n\) with failure probability \(\alpha\); the corollary gives half that rate for all large \(n\) with probability one, from a random time that depends on the path. The gap need not be constant in time either. If \(\E[Z_{k,t+1}\mid\mathcal F_t]\geq g_t\) for deterministic \(g_t\in[-B,B]\), the sum of the conditional means is at least \(\sum_{t<n}g_t\) and the proof of the theorem gives the same bounds with \(L_n=\sum_{t<n}g_t-B\sqrt{2n\log((K-1)/\alpha)}\). The result does not require iid observations. It does require a uniformly preferred fixed label; if feedback reverses model rankings then the hypothesis fails. For iid observations and fixed predictive laws, if their log ratios are integrable, the strong law of large numbers applied to \eqref{eq:odds} instead yields \(n^{-1}\log(\pi_{j,n}/\pi_{k,n})\to D_k-D_j\) almost surely, without bounded log ratios. For fixed iid models that are all incorrect, \citet{berk} shows that the posterior concentrates on the minimisers of the KL divergence. None of these results establishes instantaneous tracking of a changing optimum.
 
 \section{Hellinger geometry and information inequalities}
 \label{sec:h}
@@ -538,7 +538,11 @@ Corollary~\ref{cor:selectiondiv} is an upper bound. The next theorem gives the d
 Let \(\pi\) have positive entries and let \(z\in\mathbb R^K\). Put \(\pi(s)_i=\pi_ie^{sz_i}/\sum_j\pi_je^{sz_j}\) and \(v_i(s)=\sum_j\pi(s)_ju(i,j)\) for \(0\leq s\leq1\).
 \begin{enumerate}
 \item \(\mathcal D(\pi(1))-\mathcal D(\pi)=2\int_0^1\operatorname{Cov}_{\pi(s)}(z,v(s))\,ds\).
-\item Let label \(1\) satisfy \(z_1>z_j\) for every \(j\ne1\). Put \(u_-=\min_{j\ne1}u(1,j)>0\), \(u_+=\max_{j\ne1}u(1,j)\) and \(\rho=u_+/u_-\). If \(\pi_1\geq p_\rho:=(\sqrt{1+4\rho^2}-1)/(2\rho)\), then \(\mathcal D(\pi(s))\) is strictly decreasing on \([0,1]\).
+\item Let label \(1\) satisfy \(z_1>z_j\) for every \(j\ne1\). Put \(u_-=\min_{j\ne1}u(1,j)>0\) and \(u_+=\max_{j\ne1}u(1,j)\). If \(\pi_1\geq u_+/(u_-+u_+)\), then \(\mathcal D(\pi(s))\) is strictly decreasing on \([0,1]\).
+\item For any weight vectors \(\pi,\pi'\) and \(v_i=\sum_j\pi_ju(i,j)\),
+\[
+ \mathcal D(\pi')-\mathcal D(\pi)=2\sum_i(\pi_i'-\pi_i)v_i-\int_0^1\sum_{C\in\mathcal C_r}\bigl(m_C(\pi')-m_C(\pi)\bigr)^2dr .
+\]
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -548,13 +552,25 @@ For the second part write \(m_i=z_1-z_i\), so \(m_1=0\) and \(m_j>0\) otherwise.
 \[
  \operatorname{Cov}_{\pi(s)}(z,v)=-\operatorname{Cov}_{\pi(s)}(m,v)=-\sum_{j\ne1}\pi(s)_jm_j\bigl(v_j-\mathcal D(\pi(s))\bigr).
 \]
-For \(j\ne1\), keeping only the term of label \(1\) gives \(v_j\geq\pi(s)_1u(1,j)\geq\pi(s)_1u_-\). By the strong triangle inequality \(u(j,k)\leq\max\{u(1,j),u(1,k)\}\leq u_+\) for all \(j,k\), so
+It is enough to show that \(v_j>\mathcal D(\pi(s))\) for every \(j\ne1\) when \(0<s\leq1\). Since \(\dot\pi_1=\pi_1(z_1-\bar z)>0\), the weight \(x=\pi(s)_1\) then exceeds \(u_+/(u_-+u_+)\), which gives
+\begin{equation}
+ u_+(1-x)<u_-x.\label{eq:lead}
+\end{equation}
+In particular \(x>1/2\), because \(u_-\leq u_+\).
+
+Fix \(j\ne1\), write \(c=u(1,j)\) and \(t_m=u(j,m)\), and drop the argument \(s\). Call a competitor \(m\) near if \(t_m\leq c\) and far otherwise; \(j\) itself is near. Let \(y\) and \(w\) be the weights of the near and the far competitors, so \(x+y+w=1\), and put \(\sigma=\sum_{\rm near}\pi_mt_m\), \(\Phi=\sum_{\rm far}\pi_mt_m\). Then \(v_j=xc+\sigma+\Phi\). The strong triangle inequality through \(j\) gives \(u(1,m)\leq\max(c,t_m)\) and \(u(l,m)\leq\max(t_l,t_m)\), and through label \(1\) it gives \(t_m\leq u_+\). We bound the ordered pairs in \(\mathcal D\). Pairs of the leader and a competitor contribute at most \(2x(yc+\Phi)\). Two near competitors contribute at most \(\sum\pi_l\pi_m(t_l+t_m)=2y\sigma\), a near and a far one \(2y\Phi\), and two far ones \(w^2u_+\). Hence
 \[
- \mathcal D(\pi(s))\leq u_+\Bigl(1-\sum_i\pi(s)_i^2\Bigr)<u_+\bigl(1-\pi(s)_1^2\bigr),
+ \mathcal D-v_j\leq-xc(1-2y)-(1-2y)\sigma+(2x+2y-1)\Phi+w^2u_+ .
 \]
-the last step being strict because the competitors have positive weight. Therefore \(v_j-\mathcal D(\pi(s))>u_-\{\pi(s)_1-\rho(1-\pi(s)_1^2)\}\). The bracket is nonnegative exactly when \(\rho x^2+x-\rho\geq0\) at \(x=\pi(s)_1\), that is when \(\pi(s)_1\geq p_\rho\). Finally \(\dot\pi_1=\pi_1(z_1-\bar z)>0\), so if the condition holds at \(s=0\) it holds on the whole path. Every term of the sum is then positive and the covariance is negative.
+Here \(1-2y>0\) and \(2x+2y-1>0\), since \(x>1/2\). Using \(\sigma\geq0\), \(\Phi\leq wu_+\) and \(2x+2y-1+w=x+y\),
+\[
+ \mathcal D-v_j\leq wu_+(x+y)-xc(1-2y).
+\]
+By \eqref{eq:lead} and \(c\geq u_-\), \(xc>u_+(y+w)\). The right side is therefore less than \(u_+\{w(x+y)-(y+w)(1-2y)\}=-u_+\{y(1-2y-2w)+w^2\}\). As \(y+w=1-x<1/2\), the bracket is nonnegative, so \(\mathcal D<v_j\). Every term of the sum above is then positive, and the covariance is negative for \(0<s\leq1\).
+
+For the third part write \(\pi'=\pi+\xi\) with \(\sum_i\xi_i=0\) and expand \(\sum_{ij}\pi_i'\pi_j'u(i,j)\). The linear term is \(2\sum_i\xi_iv_i\) and the quadratic term \(\sum_{ij}\xi_i\xi_ju(i,j)\), which equals \(-\int_0^1\sum_C(\sum_{i\in C}\xi_i)^2dr\) by the calculation in the proof of Theorem~\ref{thm:concave}.
 \end{proof}
-The value \(p_\rho\) increases from \((\sqrt5-1)/2\simeq.618\) at \(\rho=1\) to one as \(\rho\to\infty\). It is sufficient. With two models \(\mathcal D=2\pi_1(1-\pi_1)u(1,2)\), and the exact threshold is one half. If some model has the same law as the leader, the two are first merged, which changes nothing by Theorem~\ref{thm:ultra}. For several dates and a fixed dictionary, \(z\) is the sum of the log scores. The theorem concerns gains by the leader over every competitor. A single surprising observation can reverse one of these gains, and diversity may then rise at any weight.
+The threshold is one half when \(u_-=u_+\) and tends to one as \(u_+/u_-\to\infty\). It is sufficient. With two models \(\mathcal D=2\pi_1(1-\pi_1)u(1,2)\), and one half is exact. If some model has the same law as the leader, the two are first merged, which changes nothing by Theorem~\ref{thm:ultra}. For several dates and a fixed dictionary, \(z\) is the sum of the log scores. The theorem concerns gains by the leader over every competitor. A single surprising observation can reverse one of these gains, and diversity may then rise at any weight.
 
 \begin{example}[Diversity can rise while the leader gains]\label{ex:rise}
 Take \(M_1=(.5,.3,.2)\), \(M_2=(.3,.5,.2)\), \(M_3=(.8,.02,.18)\) and weights \((.4,.5,.1)\). The connection scales are \(u(1,2)\simeq.1594\) and \(u(1,3)=u(2,3)\simeq.3168\). After one observation of the first outcome the weights are approximately \((.465,.349,.186)\). The weight of \(M_1\) has increased, and diversity has increased from .1208 to .1477, because weight moved from the near model \(M_2\) to the distant model \(M_3\).
@@ -795,7 +811,7 @@ and unstable if \(s\) is strictly outside this interval.
 \begin{proof}
 The Jacobian at the fixed point has trace \(T_0=2-\kappa-\lambda\) and determinant \(\Delta_s=(1-\kappa)(1-\lambda)+2c\lambda s\). Its characteristic polynomial satisfies \(p_J(1)=\lambda(\kappa+2cs)\) and \(p_J(-1)=(2-\kappa)(2-\lambda)+2c\lambda s\). Both eigenvalues lie inside the unit circle if and only if \(p_J(1)>0\), \(p_J(-1)>0\) and \(\Delta_s<1\) \citep{elaydi}. The first and third conditions are the two stated inequalities. The first implies the second, since \(2c\lambda s>-\kappa\lambda\) gives \(p_J(-1)>(2-\kappa)(2-\lambda)-\kappa\lambda=2(2-\kappa-\lambda)\geq0\). Stability follows as in Theorem~\ref{thm:dynamics}. If \(s<-\kappa/(2c)\) then \(p_J(1)<0\) and there is a real eigenvalue above one; if \(s\) exceeds the upper limit then the product of the eigenvalues exceeds one. In both cases an eigenvalue lies outside the unit circle, and the fixed point of a continuously differentiable map is then unstable \citep{elaydi}.
 \end{proof}
-The response in \eqref{eq:pdyn} has \(s=\beta/2\), which recovers Theorem~\ref{thm:dynamics}. The proposition does not claim that the fixed point is unique for a general \(\varphi\). If acting on the popular forecast removes a share \(\iota\) of the move, \(\varphi(h)=1/2-\iota(\sigma(h)-1/2)\) and \(s=\iota/4\).
+The response in \eqref{eq:pdyn} has \(s=\beta/2\), which recovers Theorem~\ref{thm:dynamics}. If the law moves instead towards the mixture \(wM_++(1-w)M_-\), the target probability is \(w(1-a)+(1-w)a=1/2+\beta\tanh(h/2)\), so \(s=-\beta/2\), and the two conditions reduce to \(c\beta<\kappa\). The proposition does not claim that the fixed point is unique for a general \(\varphi\). If acting on the popular forecast removes a share \(\iota\) of the move, \(\varphi(h)=1/2-\iota(\sigma(h)-1/2)\) and \(s=\iota/4\).
 
 \subsection{Exact two-law diversity and simulated regimes}
 For two Bernoulli laws with the stated probabilities,

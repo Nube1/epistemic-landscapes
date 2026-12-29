@@ -9,8 +9,9 @@
     "sharp_event_excess": 7.147060721024445e-16
   },
   "selection": {
-    "covariance_identity": 1.970645868709653e-15,
-    "rise_above_threshold": 0.0
+    "covariance_identity": 1.2490009027033011e-15,
+    "rise_above_threshold": 0.0,
+    "rise_without_shift": 0.0
   },
   "further": {
     "pooling_bound": 0.0,

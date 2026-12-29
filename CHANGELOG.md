@@ -4,7 +4,9 @@
 
 - `lean/` holds proofs of the paper's results in Lean 4. `lean/README.md` names the three steps that are cited instead.
 - The supplement answers two further reviews: the dominating measure, random dictionaries, the two selection rates,
-  identical laws and the bottleneck formula. No result or number changed.
+  identical laws and the bottleneck formula.
+- After an eighth review, Theorem 11 has a lower threshold for the leading weight and a third part that needs only the
+  weights before and after an update. Theorem 1 now also covers a gap that varies in time. No reported number changed.
 
 ## 1.0.0 (29 December 2026)
 
