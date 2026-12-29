@@ -13,6 +13,34 @@ variable {ι : Type*} [Fintype ι]
 theorem double_sum (A B : ι → ℝ) : ∑ l, ∑ m, A l * B m = (∑ l, A l) * ∑ m, B m :=
   (Finset.sum_mul_sum _ _ _ _).symm
 
+/-- The arithmetic of the next result. -/
+theorem far_arith {D x y w a b c σ Φ : ℝ} (hx0 : 0 < x) (hb0 : 0 < b) (hy0 : 0 ≤ y) (hσ0 : 0 ≤ σ)
+    (hmass : y + w + x = 1) (hc0 : a ≤ c) (hcb : c ≤ b) (hthr : b * (1 - x) < a * x) (hΦb : Φ ≤ w * b) (hw0 : 0 ≤ w)
+    (hD : D ≤ 2 * (y * σ) + 2 * (y * Φ) + b * (w * w) + 2 * (x * (c * y + Φ))) : D < x * c + σ + Φ := by
+  have hR : b * (y + w) < c * x := by
+    have : y + w = 1 - x := by linarith
+    rw [this]; exact hthr.trans_le (mul_le_mul_of_nonneg_right hc0 hx0.le)
+  have hhalf : y + w < x := by
+    by_contra hcon
+    push_neg at hcon
+    have := mul_le_mul hcb hcon hx0.le hb0.le
+    linarith
+  have hy2 : 2 * y < 1 := by linarith
+  have s1 : 2 * (y * σ) ≤ σ := by nlinarith
+  have s2 : (2 * x + 2 * y - 1) * Φ ≤ (2 * x + 2 * y - 1) * (w * b) := mul_le_mul_of_nonneg_left hΦb (by linarith)
+  have s3 : b * (y + w) * (1 - 2 * y) < c * x * (1 - 2 * y) := mul_lt_mul_of_pos_right hR (by linarith)
+  have s4 : b * (w * (x + y)) ≤ b * ((y + w) * (1 - 2 * y)) := by
+    refine mul_le_mul_of_nonneg_left ?_ hb0.le
+    have hx : x = 1 - y - w := by linarith
+    have : (y + w) * (1 - 2 * y) - w * (x + y) = y * (1 - 2 * (y + w)) + w ^ 2 := by rw [hx]; ring
+    have h5 : 0 ≤ y * (1 - 2 * (y + w)) := mul_nonneg hy0 (by linarith)
+    nlinarith [sq_nonneg w]
+  have s5 : (2 * x + 2 * y - 1) * (w * b) + b * (w * w) = b * (w * (x + y)) := by
+    have hx : x = 1 - y - w := by linarith
+    rw [hx]; ring
+  nlinarith
+
+set_option maxHeartbeats 2000000 in
 /-- If the leader `k` has weight above `b / (a + b)`, every competitor is farther from a random draw than two random
 draws are from one another. Here `a` and `b` bound the distances from the leader. -/
 theorem competitor_far [DecidableEq ι] {u : ι → ι → ℝ} {p : ι → ℝ} {k j : ι} {a b : ℝ}
@@ -127,31 +155,7 @@ theorem competitor_far [DecidableEq ι] {u : ι → ι → ℝ} {p : ι → ℝ}
     rw [e1, e2, he]
     ring
   rw [hv]
-  set x := p k
-  have hx0 : 0 < x := hp k
-  have hR : b * (y + w) < c * x := by
-    have : y + w = 1 - x := by linarith
-    rw [this]; exact hthr.trans_le (mul_le_mul_of_nonneg_right hc0 hx0.le)
-  have hcb : c ≤ b := hkb j
-  have hhalf : y + w < x := by
-    by_contra hcon
-    push_neg at hcon
-    have := mul_le_mul hcb hcon hx0.le hb0.le
-    linarith
-  have hy2 : 2 * y < 1 := by linarith
-  have s1 : 2 * (y * σ) ≤ σ := by nlinarith
-  have s2 : (2 * x + 2 * y - 1) * Φ ≤ (2 * x + 2 * y - 1) * (w * b) := mul_le_mul_of_nonneg_left hΦb (by linarith)
-  have s3 : b * (y + w) * (1 - 2 * y) < c * x * (1 - 2 * y) := mul_lt_mul_of_pos_right hR (by linarith)
-  have s4 : b * (w * (x + y)) ≤ b * ((y + w) * (1 - 2 * y)) := by
-    refine mul_le_mul_of_nonneg_left ?_ hb0.le
-    have hx : x = 1 - y - w := by linarith
-    have : (y + w) * (1 - 2 * y) - w * (x + y) = y * (1 - 2 * (y + w)) + w ^ 2 := by rw [hx]; ring
-    have h5 : 0 ≤ y * (1 - 2 * (y + w)) := mul_nonneg hy0 (by linarith)
-    nlinarith [sq_nonneg w]
-  have s5 : (2 * x + 2 * y - 1) * (w * b) + b * (w * w) = b * (w * (x + y)) := by
-    have hx : x = 1 - y - w := by linarith
-    rw [hx]; ring
-  nlinarith
+  exact far_arith (hp k) hb0 hy0 hσ0 hmass hc0 (hkb j) hthr hΦb hw0 hD
 
 /-- When every competitor is farther from a random draw than average, a gain by the leader over all of them has
 negative covariance with distance. -/

@@ -187,6 +187,7 @@ open Landscapes
 #print axioms Landscapes.selection_identity
 #print axioms Landscapes.threshold_form
 #print axioms Landscapes.double_sum
+#print axioms Landscapes.far_arith
 #print axioms Landscapes.competitor_far
 #print axioms Landscapes.cov_neg_of_far
 #print axioms Landscapes.leader_weight_strict
