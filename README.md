@@ -40,6 +40,7 @@ make test        # C++ and Python tests
 make results     # write results/ and every figure again
 make paper       # build paper/main.pdf and paper/supplement.pdf
 make overleaf    # one zip for Overleaf in dist/
+make journal     # the submission files for Mathematical Finance in dist/journal/
 ```
 
 The index values come inside the open-source package skfolio. No source data are stored here.

@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: install test cpp results paper overleaf clean
+.PHONY: install test cpp results paper overleaf journal clean
 install:
 	$(PYTHON) -m pip install ".[test]"
 cpp:
@@ -15,5 +15,8 @@ paper:
 # One zip with the paper, the supplement and the figures, ready to upload to Overleaf.
 overleaf:
 	mkdir -p dist && cd paper && zip -q ../dist/epistemic-landscapes-overleaf.zip main.tex supplement.tex figures/*.pdf
+# The same paper in the layout that Mathematical Finance asks for.
+journal:
+	$(PYTHON) scripts/journal.py
 clean:
 	rm -rf build dist && cd paper && latexmk -C -silent main.tex supplement.tex

@@ -1,9 +1,12 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=25mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,graphicx,microtype,hyperref,natbib}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,graphicx,microtype,hyperref}
+\usepackage[longnamesfirst,sort]{natbib}
 \usepackage[font=small,labelfont=bf]{caption}
 \hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
 \setlength{\emergencystretch}{3em}
+\makeatletter\DeclareRobustCommand{\nand}{\ifNAT@swa\&\else and\fi}\makeatother
+\newcommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
 \renewcommand{\thesection}{S\arabic{section}}
 \makeatletter
 \renewcommand*\l@section{\@dottedtocline{1}{0em}{3.0em}}
@@ -32,12 +35,12 @@
 \DeclareMathOperator{\tr}{tr}
 \title{Mathematical Supplement\\[4pt]\large Persistent Homology of Epistemic Landscapes:\\ Model Monoculture and Performative Drift in Financial Markets}
 \author{Ronald R. Mahomane \and Samuel M. Nuugulu \and Johnny Mahlangu}
-\date{26 December 2026}
+\date{29 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-This supplement develops the probability, statistical geometry, persistence theory, decision theory and dynamical-system arguments underlying the standalone manuscript. All notation, hypotheses and mathematical dependencies are stated here. We give complete derivations of finite-sample Bayesian concentration; Hellinger stability of adequacy filtrations; elder-rule minimax death times; weighted single-linkage diversity, merge decomposition, stability under dictionary replacement and strict concavity; finite-sample Hellinger estimation; a two-law feedback stability boundary; sharp stress-event envelopes; and the observable-topology formulas. We explicitly separate established results from their applications, provide counterexamples to unconditional claims and explain the implementation checks. No empirical market or fund data are used.
+This supplement develops the probability, statistical geometry, persistence theory, decision theory and dynamical-system arguments underlying the standalone manuscript. All notation, hypotheses and mathematical dependencies are stated here. We give complete derivations of finite-sample Bayesian concentration; Hellinger stability of adequacy filtrations; elder-rule minimax death times; weighted single-linkage diversity, merge decomposition, stability under dictionary replacement and strict concavity; finite-sample Hellinger estimation; a two-law feedback stability boundary; sharp stress-event envelopes; and the observable-topology formulas. We explicitly separate established results from their applications, provide counterexamples to unconditional claims explain the implementation checks and set out a design for later empirical work. No empirical market or fund data are used.
 \end{abstract}
 
 \tableofcontents
@@ -1008,6 +1011,40 @@ The model dictionary experiment fixes the posterior vector and expands a ring of
 
 In the expected-score feedback experiment, the two parameter settings verify the local Jacobian classification by direct calculation and show different finite trajectories. No global periodic-orbit theorem is inferred from a plot. In the posterior selection experiment, the five candidate Bernoulli probabilities are .35, .45, .55, .65 and .75, with true probability .65 and uniform priors. Direct computation gives a minimum positive KL gap of \(0.0206251051\), and the uniform absolute bound on relative log likelihood ratios \(B=0.6190392084\). The finite-sample lower bound is conservative; it is a worst-case guarantee for all competitors and all histories under the hypotheses. Exact posterior normalisation is computed by log-sum-exp to prevent exponential underflow; tiny reported diversities at large sample size are limited by floating-point arithmetic, and are not data-derived estimates of market-level risk.
 
+\section{A design for later empirical work}\label{sec:prospective}
+The market example in the paper describes one index, and its comparisons with later outcomes are exploratory. The analyses below have not been carried out. They specify the next stage of research, and Table~\ref{tab:plan} states each hypothesis with the result that would count against it. The data and design should be secured and frozen before hypothesis testing.
+
+\subsection{Predictive-model and regime panel}
+The dictionary would be fixed in advance and estimated on expanding or rolling training sets. It would contain Gaussian and Student-\(t\) GARCH models, jump mixtures \citep{merton}, regime switching \citep{hamilton}, stochastic-volatility forecasts and one nonparametric density estimator, all with the same target and horizon. The densities would be regularised and the numerical error of the Hellinger distances reported. A reference law would be estimated from an independent or strictly earlier window, with its own error. Prequential log scores \citep{dawid} would update the weights from stated priors, and other weighting schemes would be reported separately. The outputs are \(\mathcal D\), \(\mathcal D_\mathrm{pair}\), label entropy and the adequacy diagrams, together with loop statistics on raw and standardised returns, their sensitivity to lag and dimension, and the correlation tree length. Statements about adoption would need separate data on deployment.
+
+\begin{table}[htbp]\centering
+\caption{Pre-specified empirical questions and falsification criteria.}\label{tab:plan}
+\small
+\begin{tabular}{p{.24\linewidth}p{.34\linewidth}p{.31\linewidth}}\toprule
+Hypothesis & Primary estimand or comparison & Falsification or qualification\\\midrule
+H1: redundancy & Incremental held-out predictive score from \(\mathcal D\) and \(\mathcal D_\mathrm{pair}\) beyond entropy, model count and current fit & No gain over label entropy or direct pairwise diversity\\
+H2: systemic crowding & Association of lagged geometric diversity with subsequent downside outcomes after volatility and factor controls & Null or unstable relationship across holdouts\\
+H3: performative drift & Event-study changes in topology and separately measured algorithmic adoption & Pretrends, placebo effects or spillovers compromise identification\\
+H4: fund survival & Incremental held-out survival prediction from lagged excursion and peer-distance metrics & No improvement over conventional survival model; nonproportional hazards\\\bottomrule
+\end{tabular}
+\end{table}
+H1 and H2 would be tested on walk-forward blocks that keep crisis periods whole. Losses would be compared with those of a conventional baseline by a paired moving-block bootstrap \citep{kunsch} and by the test of equal predictive accuracy of \citet{diebold}. The downside measures, such as the probability of exceeding a loss in the next window, scored by Brier loss \citep{brier}, and tail quantile loss, would be fixed in advance. Volatility, kurtosis, drawdown, direct model disagreement and mean correlation serve as controls and as competing predictors. Overlapping windows are dependent, and the block length must allow for this.
+
+\subsection{Fund survival and the hazard model}
+H4 could be tested on point-in-time archives of hedge funds such as TASS or HFR, subject to access. A preregistered protocol would fix the sampling years and keep inactive and delisted funds, to limit survivorship bias \citep{brown}. Funds that stop reporting are not all liquidated, which calls for a competing-risk analysis \citep{finegray}. With delayed entry, right censoring and all exposures measured before the risk interval, the proportional hazards model \citep{cox} is
+\[
+\begin{aligned} h_i(t)&=h_0(t)\exp\{\beta_1\mathrm{TailAware}_i+\beta_2T_{\mathrm{exc},i}(t-1)\\ &\qquad+\beta_3\mathrm{PeerIso}_i(t-1)+\beta_4\mathrm{Leverage}_i(t-1)+\gamma^\top Z_i(t-1)\}.\end{aligned}
+\]
+Peer isolation is the distance between the predictive law of a fund and that of a peer group chosen in advance. The controls \(Z_i\) are age, size, prior returns, volatility and strategy. Residual diagnostics \citep{grambsch} would test the proportional hazards assumption, and the held-out integrated Brier score \citep{graf} would compare the model with the baseline. The analysis would predict survival without identifying a cause.
+
+\subsection{Regulatory events and causal limits}
+US decimalisation and Regulation NMS are candidate events for H3, once their effective dates and phases have been verified. \citet{hendershott} use a change in New York Stock Exchange quoting as a source of variation in algorithmic trading, which is a precedent for this kind of design. Let \(A_i\) be pre-event algorithmic-exposure intensity and \(Y_{it}\) a lagged-window topology measure. A descriptive event study with asset and time effects is
+\[
+ Y_{it}=\alpha_i+\tau_t+\sum_{\ell\ne-1}\beta_\ell A_i\mathbf1\{t-T=\ell\}
+ +\gamma^\top Z_{it}+e_{it}.
+\]
+With staggered dates, two-way fixed effects can mislead, and effects would be estimated by group and time \citep{callaway,goodmanbacon}. A causal reading needs parallel untreated trends given the covariates, no anticipation, a valid measure of exposure and no interference between assets. These are strong conditions, because algorithmic trading, liquidity and volatility tend to change together. Tests for earlier trends, placebo dates and the omission of one sector at a time would probe them. If no credible untreated assets exist, the estimates can only be read as associations.
+
 \section{Crosswalk of manuscript results and their mathematical support}
 The following table identifies every theoretical claim in the main paper with its full mathematical support in this supplement. The counterexamples show where the results stop.
 \begin{longtable}{p{.35\linewidth}p{.52\linewidth}}
@@ -1041,33 +1078,47 @@ Computational checks & Section~\ref{sec:checks}; accompanying code, figures and 
 \paragraph{Limitations.} All statements are conditional on the specified assumptions. The Hellinger geometry compares probability laws on a common target and horizon. Fixed-scale diagrams can be discontinuous under model changes across an edge threshold; a joint shift is more robust. The weighted diversity functional necessarily inherits single-linkage chaining. The feedback results are local. The bound on estimation error needs iid draws from a finite alphabet, and the risk bound covers one period and one event under stress-law coverage.
 
 \begin{thebibliography}{99}
-\bibitem[Atienza et al.(2020)]{atienza} Atienza, N., Gonz\'alez-D\'iaz, R., Soriano-Trigueros, M. (2020). On the stability of persistent entropy and new summary functions for topological data analysis. \emph{Pattern Recognition}, 107, 107509. \url{https://doi.org/10.1016/j.patcog.2020.107509}.
-\bibitem[Azuma(1967)]{azuma} Azuma, K. (1967). Weighted sums of certain dependent random variables. \emph{Tohoku Mathematical Journal}, 19, 357--367.
-\bibitem[Bauer and Lesnick(2015)]{bauer} Bauer, U., Lesnick, M. (2015). Induced matchings and the algebraic stability of persistence barcodes. \emph{Journal of Computational Geometry}, 6, 162--191.
-\bibitem[Berk(1966)]{berk} Berk, R. H. (1966). Limiting behavior of posterior distributions when the model is incorrect. \emph{Annals of Mathematical Statistics}, 37, 51--58.
-\bibitem[Bubenik(2015)]{bubenik} Bubenik, P. (2015). Statistical topological data analysis using persistence landscapes. \emph{Journal of Machine Learning Research}, 16, 77--102.
-\bibitem[Carlsson and M\'emoli(2010)]{carlssonmemoli} Carlsson, G., M\'emoli, F. (2010). Characterization, stability and convergence of hierarchical clustering methods. \emph{Journal of Machine Learning Research}, 11, 1425--1470.
-\bibitem[Carlsson and Zomorodian(2009)]{multid} Carlsson, G., Zomorodian, A. (2009). The theory of multidimensional persistence. \emph{Discrete \& Computational Geometry}, 42, 71--93.
-\bibitem[Chazal et al.(2009)]{proximity} Chazal, F., Cohen-Steiner, D., Glisse, M., Guibas, L. J., Oudot, S. Y. (2009). Proximity of persistence modules and their diagrams. \emph{Proceedings of the 25th Annual Symposium on Computational Geometry}, 237--246.
-\bibitem[Chazal et al.(2014)]{chazal} Chazal, F., de Silva, V., Oudot, S. (2014). Persistence stability for geometric complexes. \emph{Geometriae Dedicata}, 173, 193--214. \url{https://doi.org/10.1007/s10711-013-9937-z}.
-\bibitem[Cohen-Steiner et al.(2007)]{cohenstability} Cohen-Steiner, D., Edelsbrunner, H., Harer, J. (2007). Stability of persistence diagrams. \emph{Discrete \& Computational Geometry}, 37, 263--271. \url{https://doi.org/10.1007/s00454-006-1276-5}.
-\bibitem[Cohen-Steiner et al.(2006)]{vineyard} Cohen-Steiner, D., Edelsbrunner, H., Morozov, D. (2006). Vines and vineyards by updating persistence in linear time. \emph{Proceedings of the 22nd Annual Symposium on Computational Geometry}.
-\bibitem[de Moura and Ullrich(2021)]{lean} de Moura, L., Ullrich, S. (2021). The Lean 4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, 625--635. Springer.
-\bibitem[Edelsbrunner et al.(2002)]{edelsbrunner} Edelsbrunner, H., Letscher, D., Zomorodian, A. (2002). Topological persistence and simplification. \emph{Discrete \& Computational Geometry}, 28, 511--533.
+\bibitem[Atienza et al.(2020)Atienza, Gonz\'alez-D\'iaz, \nand{} Soriano-Trigueros]{atienza} Atienza, N., Gonz\'alez-D\'iaz, R., \& Soriano-Trigueros, M. (2020). On the stability of persistent entropy and new summary functions for topological data analysis. \emph{Pattern Recognition, 107}, 107509. \doi{10.1016/j.patcog.2020.107509}
+\bibitem[Azuma(1967)]{azuma} Azuma, K. (1967). Weighted sums of certain dependent random variables. \emph{Tohoku Mathematical Journal, 19}, 357--367. \doi{10.2748/tmj/1178243286}
+\bibitem[Bauer \nand{} Lesnick(2015)]{bauer} Bauer, U., \& Lesnick, M. (2015). Induced matchings and the algebraic stability of persistence barcodes. \emph{Journal of Computational Geometry, 6}, 162--191. \doi{10.20382/jocg.v6i2a9}
+\bibitem[Berk(1966)]{berk} Berk, R. H. (1966). Limiting behavior of posterior distributions when the model is incorrect. \emph{Annals of Mathematical Statistics, 37}, 51--58. \doi{10.1214/aoms/1177699597}
+\bibitem[Brier(1950)]{brier} Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. \emph{Monthly Weather Review, 78}, 1--3. \doi{10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2}
+\bibitem[Brown et al.(1992)Brown, Goetzmann, Ibbotson, \nand{} Ross]{brown} Brown, S. J., Goetzmann, W., Ibbotson, R. G., \& Ross, S. A. (1992). Survivorship bias in performance studies. \emph{Review of Financial Studies, 5}, 553--580. \doi{10.1093/rfs/5.4.553}
+\bibitem[Bubenik(2015)]{bubenik} Bubenik, P. (2015). Statistical topological data analysis using persistence landscapes. \emph{Journal of Machine Learning Research, 16}, 77--102.
+\bibitem[Callaway \nand{} Sant'Anna(2021)]{callaway} Callaway, B., \& Sant'Anna, P. H. C. (2021). Difference-in-differences with multiple time periods. \emph{Journal of Econometrics, 225}, 200--230. \doi{10.1016/j.jeconom.2020.12.001}
+\bibitem[Carlsson \nand{} M\'emoli(2010)]{carlssonmemoli} Carlsson, G., \& M\'emoli, F. (2010). Characterization, stability and convergence of hierarchical clustering methods. \emph{Journal of Machine Learning Research, 11}, 1425--1470.
+\bibitem[Carlsson \nand{} Zomorodian(2009)]{multid} Carlsson, G., \& Zomorodian, A. (2009). The theory of multidimensional persistence. \emph{Discrete \& Computational Geometry, 42}, 71--93. \doi{10.1007/s00454-009-9176-0}
+\bibitem[Chazal et al.(2009)Chazal, Cohen-Steiner, Glisse, Guibas, \nand{} Oudot]{proximity} Chazal, F., Cohen-Steiner, D., Glisse, M., Guibas, L. J., \& Oudot, S. Y. (2009). Proximity of persistence modules and their diagrams. \emph{Proceedings of the 25th Annual Symposium on Computational Geometry}, 237--246. \doi{10.1145/1542362.1542407}
+\bibitem[Chazal et al.(2014)Chazal, de Silva, \nand{} Oudot]{chazal} Chazal, F., de Silva, V., \& Oudot, S. (2014). Persistence stability for geometric complexes. \emph{Geometriae Dedicata, 173}, 193--214. \doi{10.1007/s10711-013-9937-z}
+\bibitem[Cohen-Steiner et al.(2007)Cohen-Steiner, Edelsbrunner, \nand{} Harer]{cohenstability} Cohen-Steiner, D., Edelsbrunner, H., \& Harer, J. (2007). Stability of persistence diagrams. \emph{Discrete \& Computational Geometry, 37}, 263--271. \doi{10.1007/s00454-006-1276-5}
+\bibitem[Cohen-Steiner et al.(2006)Cohen-Steiner, Edelsbrunner, \nand{} Morozov]{vineyard} Cohen-Steiner, D., Edelsbrunner, H., \& Morozov, D. (2006). Vines and vineyards by updating persistence in linear time. \emph{Proceedings of the 22nd Annual Symposium on Computational Geometry}, 119--126. \doi{10.1145/1137856.1137877}
+\bibitem[Cox(1972)]{cox} Cox, D. R. (1972). Regression models and life-tables. \emph{Journal of the Royal Statistical Society, Series B, 34}, 187--220. \doi{10.1111/j.2517-6161.1972.tb00899.x}
+\bibitem[Dawid(1984)]{dawid} Dawid, A. P. (1984). Present position and potential developments: Some personal views. Statistical theory: The prequential approach. \emph{Journal of the Royal Statistical Society, Series A, 147}, 278--292. \doi{10.2307/2981683}
+\bibitem[de Moura \nand{} Ullrich(2021)]{lean} de Moura, L., \& Ullrich, S. (2021). The Lean 4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, 625--635. Springer. \doi{10.1007/978-3-030-79876-5_37}
+\bibitem[Diebold \nand{} Mariano(1995)]{diebold} Diebold, F. X., \& Mariano, R. S. (1995). Comparing predictive accuracy. \emph{Journal of Business \& Economic Statistics, 13}, 253--263. \doi{10.1080/07350015.1995.10524599}
+\bibitem[Edelsbrunner et al.(2002)Edelsbrunner, Letscher, \nand{} Zomorodian]{edelsbrunner} Edelsbrunner, H., Letscher, D., \& Zomorodian, A. (2002). Topological persistence and simplification. \emph{Discrete \& Computational Geometry, 28}, 511--533. \doi{10.1007/s00454-002-2885-2}
 \bibitem[Elaydi(2005)]{elaydi} Elaydi, S. (2005). \emph{An Introduction to Difference Equations}, 3rd edition. Springer.
-\bibitem[Gibbs and Su(2002)]{gibbs} Gibbs, A. L., Su, F. E. (2002). On choosing and bounding probability metrics. \emph{International Statistical Review}, 70, 419--435.
-\bibitem[Gower and Ross(1969)]{gower} Gower, J. C., Ross, G. J. S. (1969). Minimum spanning trees and single linkage cluster analysis. \emph{Journal of the Royal Statistical Society, Series C}, 18, 54--64.
-\bibitem[Hoeffding(1963)]{hoeffding} Hoeffding, W. (1963). Probability inequalities for sums of bounded random variables. \emph{Journal of the American Statistical Association}, 58, 13--30.
-\bibitem[Krogh and Vedelsby(1995)]{krogh} Krogh, A., Vedelsby, J. (1995). Neural network ensembles, cross validation, and active learning. \emph{Advances in Neural Information Processing Systems}, 7, 231--238.
-\bibitem[Kruskal(1956)]{kruskal} Kruskal, J. B. (1956). On the shortest spanning subtree of a graph and the traveling salesman problem. \emph{Proceedings of the American Mathematical Society}, 7, 48--50.
-\bibitem[Leinster and Cobbold(2012)]{leinster} Leinster, T., Cobbold, C. A. (2012). Measuring diversity: The importance of species similarity. \emph{Ecology}, 93, 477--489. \url{https://doi.org/10.1890/10-2402.1}.
-\bibitem[Mantegna(1999)]{mantegna} Mantegna, R. N. (1999). Information and hierarchical structure in financial markets. \emph{Computer Physics Communications}, 121--122, 153--156. \url{https://doi.org/10.1016/S0010-4655(99)00302-1}.
-\bibitem[M\'emoli(2011)]{memoli} M\'emoli, F. (2011). Gromov--Wasserstein distances and the metric approach to object matching. \emph{Foundations of Computational Mathematics}, 11, 417--487.
-\bibitem[Onnela et al.(2003)]{onnela} Onnela, J.-P., Chakraborti, A., Kaski, K., Kert\'esz, J., Kanto, A. (2003). Dynamics of market correlations: Taxonomy and portfolio analysis. \emph{Physical Review E}, 68, 056110. \url{https://doi.org/10.1103/PhysRevE.68.056110}.
-\bibitem[Pavoine et al.(2005)]{pavoine} Pavoine, S., Ollier, S., Pontier, D. (2005). Measuring diversity from dissimilarities with Rao's quadratic entropy: Are any dissimilarities suitable? \emph{Theoretical Population Biology}, 67, 231--239. \url{https://doi.org/10.1016/j.tpb.2005.01.004}.
-\bibitem[Rao(1982)]{rao} Rao, C. R. (1982). Diversity and dissimilarity coefficients: A unified approach. \emph{Theoretical Population Biology}, 21, 24--43.
-\bibitem[The mathlib Community(2020)]{mathlib} The mathlib Community (2020). The Lean mathematical library. In \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs}, 367--381.
-\bibitem[van der Vaart(1998)]{vaart} van der Vaart, A. W. (1998). \emph{Asymptotic Statistics}. Cambridge University Press.
-\bibitem[Zomorodian and Carlsson(2005)]{zomorodian} Zomorodian, A., Carlsson, G. (2005). Computing persistent homology. \emph{Discrete \& Computational Geometry}, 33, 249--274.
+\bibitem[Fine \nand{} Gray(1999)]{finegray} Fine, J. P., \& Gray, R. J. (1999). A proportional hazards model for the subdistribution of a competing risk. \emph{Journal of the American Statistical Association, 94}, 496--509. \doi{10.1080/01621459.1999.10474144}
+\bibitem[Gibbs \nand{} Su(2002)]{gibbs} Gibbs, A. L., \& Su, F. E. (2002). On choosing and bounding probability metrics. \emph{International Statistical Review, 70}, 419--435. \doi{10.1111/j.1751-5823.2002.tb00178.x}
+\bibitem[Goodman-Bacon(2021)]{goodmanbacon} Goodman-Bacon, A. (2021). Difference-in-differences with variation in treatment timing. \emph{Journal of Econometrics, 225}, 254--277. \doi{10.1016/j.jeconom.2021.03.014}
+\bibitem[Gower \nand{} Ross(1969)]{gower} Gower, J. C., \& Ross, G. J. S. (1969). Minimum spanning trees and single linkage cluster analysis. \emph{Journal of the Royal Statistical Society, Series C, 18}, 54--64. \doi{10.2307/2346439}
+\bibitem[Graf et al.(1999)Graf, Schmoor, Sauerbrei, \nand{} Schumacher]{graf} Graf, E., Schmoor, C., Sauerbrei, W., \& Schumacher, M. (1999). Assessment and comparison of prognostic classification schemes for survival data. \emph{Statistics in Medicine, 18}, 2529--2545.
+\bibitem[Grambsch \nand{} Therneau(1994)]{grambsch} Grambsch, P. M., \& Therneau, T. M. (1994). Proportional hazards tests and diagnostics based on weighted residuals. \emph{Biometrika, 81}, 515--526. \doi{10.1093/biomet/81.3.515}
+\bibitem[Hamilton(1989)]{hamilton} Hamilton, J. D. (1989). A new approach to the economic analysis of nonstationary time series and the business cycle. \emph{Econometrica, 57}, 357--384. \doi{10.2307/1912559}
+\bibitem[Hendershott et al.(2011)Hendershott, Jones, \nand{} Menkveld]{hendershott} Hendershott, T., Jones, C. M., \& Menkveld, A. J. (2011). Does algorithmic trading improve liquidity? \emph{Journal of Finance, 66}, 1--33. \doi{10.1111/j.1540-6261.2010.01624.x}
+\bibitem[Hoeffding(1963)]{hoeffding} Hoeffding, W. (1963). Probability inequalities for sums of bounded random variables. \emph{Journal of the American Statistical Association, 58}, 13--30. \doi{10.1080/01621459.1963.10500830}
+\bibitem[Krogh \nand{} Vedelsby(1995)]{krogh} Krogh, A., \& Vedelsby, J. (1995). Neural network ensembles, cross validation, and active learning. \emph{Advances in Neural Information Processing Systems, 7}, 231--238.
+\bibitem[Kruskal(1956)]{kruskal} Kruskal, J. B. (1956). On the shortest spanning subtree of a graph and the traveling salesman problem. \emph{Proceedings of the American Mathematical Society, 7}, 48--50. \doi{10.1090/S0002-9939-1956-0078686-7}
+\bibitem[K\"unsch(1989)]{kunsch} K\"unsch, H. R. (1989). The jackknife and the bootstrap for general stationary observations. \emph{Annals of Statistics, 17}, 1217--1241. \doi{10.1214/aos/1176347265}
+\bibitem[Leinster \nand{} Cobbold(2012)]{leinster} Leinster, T., \& Cobbold, C. A. (2012). Measuring diversity: The importance of species similarity. \emph{Ecology, 93}, 477--489. \doi{10.1890/10-2402.1}
+\bibitem[Mantegna(1999)]{mantegna} Mantegna, R. N. (1999). Information and hierarchical structure in financial markets. \emph{Computer Physics Communications, 121--122}, 153--156. \doi{10.1016/S0010-4655(99)00302-1}
+\bibitem[M\'emoli(2011)]{memoli} M\'emoli, F. (2011). Gromov--Wasserstein distances and the metric approach to object matching. \emph{Foundations of Computational Mathematics, 11}, 417--487. \doi{10.1007/s10208-011-9093-5}
+\bibitem[Merton(1976)]{merton} Merton, R. C. (1976). Option pricing when underlying stock returns are discontinuous. \emph{Journal of Financial Economics, 3}, 125--144. \doi{10.1016/0304-405X(76)90022-2}
+\bibitem[Onnela et al.(2003)Onnela, Chakraborti, Kaski, Kert\'esz, \nand{} Kanto]{onnela} Onnela, J.-P., Chakraborti, A., Kaski, K., Kert\'esz, J., \& Kanto, A. (2003). Dynamics of market correlations: Taxonomy and portfolio analysis. \emph{Physical Review E, 68}, 056110. \doi{10.1103/PhysRevE.68.056110}
+\bibitem[Pavoine et al.(2005)Pavoine, Ollier, \nand{} Pontier]{pavoine} Pavoine, S., Ollier, S., \& Pontier, D. (2005). Measuring diversity from dissimilarities with Rao's quadratic entropy: Are any dissimilarities suitable? \emph{Theoretical Population Biology, 67}, 231--239. \doi{10.1016/j.tpb.2005.01.004}
+\bibitem[Rao(1982)]{rao} Rao, C. R. (1982). Diversity and dissimilarity coefficients: A unified approach. \emph{Theoretical Population Biology, 21}, 24--43. \doi{10.1016/0040-5809(82)90004-1}
+\bibitem[The mathlib Community(2020)]{mathlib} The mathlib Community (2020). The Lean mathematical library. In \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs}, 367--381. \doi{10.1145/3372885.3373824}
+\bibitem[van der Vaart(1998)]{vaart} van der Vaart, A. W. (1998). \emph{Asymptotic Statistics}. Cambridge University Press. \doi{10.1017/CBO9780511802256}
+\bibitem[Zomorodian \nand{} Carlsson(2005)]{zomorodian} Zomorodian, A., \& Carlsson, G. (2005). Computing persistent homology. \emph{Discrete \& Computational Geometry, 33}, 249--274. \doi{10.1007/s00454-004-1146-y}
 \end{thebibliography}
 \end{document}

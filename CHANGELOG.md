@@ -10,6 +10,9 @@
 - After a ninth review, Proposition 18 also limits the gain of the pooled forecast over the best single model.
 - After a tenth review, the gap in Theorem 1 may be random as well as varying. The prose of both papers has been revised
   throughout, with a shorter abstract and a new conclusion. No reported number changed.
+- The paper is laid out for *Mathematical Finance*: an abstract of under 200 words, references in APA style, notes under
+  the tables and key points for practitioners. The plan for later empirical work moved to Section S12 of the supplement.
+  `make journal` builds the submission files.
 
 ## 1.0.0 (29 December 2026)
 
