@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The paper names the corresponding author.
+
 ## 1.1.2 (29 December 2026)
 
 - Proposition 7 has a numerical study and a formula for the rate of a bar, and `lean/` proves the formula and the converse.
