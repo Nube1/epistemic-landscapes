@@ -71,7 +71,7 @@ def run(out, memory=0.99):
     data.shade(ax)
     ax.plot(monthly.index, monthly["diversity"], color=BLACK, label="Component diversity (left)")
     ax.plot(monthly.index, monthly["equal_weight"], color=DARK, ls="--", lw=1, label="Same, equal weights (left)")
-    ax.set(ylabel="Diversity", ylim=(0, None), xlim=(dates[0], dates[-1]), title="(b) Diversity of the forecasts in use")
+    ax.set(ylabel="Diversity", ylim=(0, None), xlim=(dates[0], dates[-1]), title="(b) Diversity of the forecasts")
     twin = ax.twinx()
     twin.plot(monthly.index, monthly["entropy"], color=MID, ls=":", label="Label entropy (right)")
     twin.set(ylabel="Entropy (nats)", ylim=(0, 2.2))
@@ -84,7 +84,7 @@ def run(out, memory=0.99):
     for ax, (label, day) in zip(axes, (("(c) Calm: 30 June 2017", "2017-06-30"), ("(d) Crisis: 15 October 2008", "2008-10-15"))):
         i = dates.get_loc(pd.Timestamp(day))
         dendrogram(linkage(squareform(dist[i], checks=False), "single"), labels=NAMES, orientation="right", ax=ax,
-                   color_threshold=0, above_threshold_color=BLACK, leaf_font_size=7)
+                   color_threshold=0, above_threshold_color=BLACK, leaf_font_size=8.5)
         ax.set(title=label, xlabel="Hellinger distance at which models join", xlim=(0.62, 0))
         trees[day] = dict(diameter=float(dist[i].max()), equal_weight=float(equal[i]), diversity=float(div[i]))
     out.figure(fig, "market_diversity")

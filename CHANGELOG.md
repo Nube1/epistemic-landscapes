@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Figure 9 has larger labels and a corrected title on panel (b). The supplement's tables are numbered S1 and S2.
+
 ## 1.1.0 (29 December 2026)
 
 - `lean/` holds proofs of the paper's results in Lean 4. `lean/README.md` names the three steps that are cited instead.
