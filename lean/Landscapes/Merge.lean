@@ -65,7 +65,7 @@ theorem merge_identity {d u : ι → ι → ℝ} (hu : IsScale d u) (hs : ∀ i 
     | merge _ hAB he ih => rw [merge_step (hu.symm hs) p _ hAB he, ih]; ring
   rw [← key]
   unfold within diversity
-  simp [hend]
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [if_pos (hend i j), mul_one]
 
 /-- What Kruskal's algorithm guarantees at a merger: members of a component are joined within `e`, an edge of length
 `e` links the two components, and nothing shorter does. Then every cross pair has connection scale `e`. -/
@@ -90,7 +90,7 @@ theorem diversity_bounds [DecidableEq ι] {u : ι → ι → ℝ} (h0 : ∀ i j,
       · rw [if_neg h, sub_zero, mul_comm m]
         exact mul_le_mul_of_nonneg_left (h1 i j) (mul_nonneg (hp.nonneg i) (hp.nonneg j))
     refine (Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hterm i j).trans (le_of_eq ?_)
-    simp only [Finset.sum_sub_distrib, ← Finset.mul_sum, hp.sum_one, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    simp only [Finset.sum_sub_distrib, ← Finset.mul_sum, hp.sum_one, mul_one, Finset.sum_ite_eq, Finset.mem_univ, if_true]
     ring
   · have hk : p k ^ 2 ≤ ∑ i, p i ^ 2 := Finset.single_le_sum (f := fun i => p i ^ 2) (fun i _ => sq_nonneg _) (Finset.mem_univ k)
     have : 1 - ∑ i, p i ^ 2 ≤ 2 * (1 - p k) := by nlinarith [sq_nonneg (1 - p k)]

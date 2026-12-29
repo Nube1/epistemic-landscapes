@@ -27,7 +27,14 @@ theorem layer {c : ℝ} (h0 : 0 ≤ c) (h1 : c ≤ 1) : ∫ r in (0:ℝ)..1, (if
 /-- `∑ᵢⱼ xᵢ yⱼ uᵢⱼ` as an integral over scales. -/
 theorem bilinear_layers {u : ι → ι → ℝ} (h0 : ∀ i j, 0 ≤ u i j) (h1 : ∀ i j, u i j ≤ 1) (x y : ι → ℝ) :
     ∑ i, ∑ j, x i * y j * u i j = ∫ r in (0:ℝ)..1, ∑ i, ∑ j, x i * y j * (if r < u i j then 1 else 0) := by
-  rw [intervalIntegral.integral_finset_sum fun i _ => IntervalIntegrable.sum _ fun j _ => (layer_integrable _).const_mul _]
+  have hint : ∀ i ∈ (Finset.univ : Finset ι), IntervalIntegrable
+      (fun r : ℝ => ∑ j, x i * y j * (if r < u i j then (1:ℝ) else 0)) volume 0 1 := fun i _ => by
+    have e : (fun r : ℝ => ∑ j, x i * y j * (if r < u i j then (1:ℝ) else 0))
+        = ∑ j, fun r : ℝ => x i * y j * (if r < u i j then (1:ℝ) else 0) := by
+      funext r; rw [Finset.sum_apply]
+    rw [e]
+    exact IntervalIntegrable.sum _ fun j _ => (layer_integrable _).const_mul _
+  rw [intervalIntegral.integral_finset_sum hint]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [intervalIntegral.integral_finset_sum fun j _ => (layer_integrable _).const_mul _]
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -71,8 +78,10 @@ theorem ultrametric_neg_type {u : ι → ι → ℝ} (h0 : ∀ i j, 0 ≤ u i j)
       by_cases hh : u i j ≤ r
       · rw [if_neg (not_lt.mpr hh), if_pos (show s.r i j from hh)]; ring
       · rw [if_pos (not_le.mp hh), if_neg (show ¬ s.r i j from hh)]; ring
-    simp only [e, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.sum_mul, hx] at *
-    simp only [Finset.mul_sum] at *
+    have e' : ∑ i, ∑ j, x i * x j * (if r < u i j then (1:ℝ) else 0)
+        = (∑ i, x i) * (∑ j, x j) - ∑ i, ∑ j, x i * x j * (if s.r i j then 1 else 0) := by
+      simp only [e, Finset.sum_sub_distrib, Finset.sum_mul_sum]
+    rw [e', hx]
     linarith
   have := intervalIntegral.integral_nonneg (μ := volume) (f := fun r => -∑ i, ∑ j, x i * x j * (if r < u i j then (1:ℝ) else 0))
     zero_le_one fun r hr => neg_nonneg.mpr (h r hr)
@@ -139,7 +148,7 @@ theorem diversity_strictly_concave [DecidableEq ι] {d u : ι → ι → ℝ} (h
       · subst h; simp only [v, if_true, hu.diag]; ring
       · simp only [v, if_neg h]; ring
     simp only [hterm, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, hsum, Finset.sum_ite_eq,
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, if_true, mul_zero, Finset.sum_const_zero]
     ring
   have e := concavity_identity u p q t
   have : 0 < -∑ i, ∑ j, (p i - q i) * (p j - q j) * u i j := by rw [e2]; nlinarith [mul_pos hm hsq]

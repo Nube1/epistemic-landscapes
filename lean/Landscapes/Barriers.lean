@@ -31,8 +31,10 @@ theorem adequacy_interleaving {M : ι → κ → ℝ} (hM : ∀ i, IsLaw (M i)) 
   constructor
   · have := complex_shift (d := d) (d' := d) (η := 0) (fun i j => by simp) (fun i => abs_hell_sub_le hP hQ (hM i)) δ a
     simpa using this
-  · have := complex_shift (d := d) (d' := d) (η := 0) (fun i j => by simp)
-      (fun i => by have h := abs_hell_sub_le hQ hP (hM i); rwa [hell_symm Q P] at h) δ a
+  · have h' : ∀ i, |hell Q (M i) - hell P (M i)| ≤ hell P Q := fun i => by
+      rw [hell_symm P Q]; exact abs_hell_sub_le hQ hP (hM i)
+    have := complex_shift (d := d) (d' := d) (η := 0) (fun i j => by simp)
+      h' δ a
     simpa using this
 
 /-- If no distance is within `2η` of `δ`, matched dictionaries have the same edges. -/

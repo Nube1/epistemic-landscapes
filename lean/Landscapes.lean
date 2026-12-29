@@ -11,3 +11,6 @@ import Landscapes.Merge
 import Landscapes.Barriers
 import Landscapes.Correlation
 import Landscapes.Dynamics
+import Landscapes.Envelope
+import Landscapes.Concentration
+import Landscapes.Estimation
