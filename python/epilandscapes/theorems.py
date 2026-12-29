@@ -443,6 +443,7 @@ def pooling(rng, out, runs=4000):
     ok = gain[:, 0] > 1e-3
     return dict(cases=runs, event=(spread[ok, 1] / spread[ok, 0]).tolist(), average=np.maximum(0, gain[ok, 1] / gain[ok, 0]).tolist(),
                 best=np.maximum(0, gain[ok, 2] / gain[ok, 0]).tolist(), better_than_best=float((gain[:, 2] > 0).mean()),
+                better_than_average=float((gain[:, 1] > 0).mean()),
                 broken=int((gain[:, 1] > gain[:, 0] + 1e-9).sum() + (spread[:, 1] > spread[:, 0] + 1e-12).sum()))
 
 

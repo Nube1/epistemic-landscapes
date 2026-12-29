@@ -126,6 +126,7 @@
   "proposition_18": {
     "cases": 4000,
     "better_than_best": 0.597,
+    "better_than_average": 0.99475,
     "broken": 0
   },
   "proposition_19": {
