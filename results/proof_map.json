@@ -1,0 +1,339 @@
+{
+  "results": [
+    {
+      "number": 1,
+      "name": "Thm 1",
+      "title": "Finite-sample selection",
+      "label": "thm:selection",
+      "section": "Learning and information-geometric model space",
+      "uses": [],
+      "lean": [
+        "finite_sample_selection",
+        "selection_predictable_gap",
+        "almost_sure_selection",
+        "posterior_update"
+      ],
+      "missing": [],
+      "cited_step": false,
+      "lean_theorems": 29,
+      "lean_lines": 470
+    },
+    {
+      "number": 2,
+      "name": "Thm 2",
+      "title": "Epistemic-topological stability",
+      "label": "thm:stable",
+      "section": "Stability and epistemic switching barriers",
+      "uses": [],
+      "lean": [
+        "adequacy_interleaving",
+        "abs_hell_sub_le",
+        "hellSq_le_kl"
+      ],
+      "missing": [],
+      "cited_step": true,
+      "lean_theorems": 16,
+      "lean_lines": 84
+    },
+    {
+      "number": 3,
+      "name": "Cor. 3",
+      "title": "Performative drift",
+      "label": "cor:drift",
+      "section": "Stability and epistemic switching barriers",
+      "uses": [
+        2
+      ],
+      "lean": [
+        "drift_step"
+      ],
+      "missing": [],
+      "cited_step": true,
+      "lean_theorems": 6,
+      "lean_lines": 30
+    },
+    {
+      "number": 4,
+      "name": "Prop. 4",
+      "title": "Joint adequacy and similarity stability",
+      "label": "prop:bi",
+      "section": "Stability and epistemic switching barriers",
+      "uses": [],
+      "lean": [
+        "complex_shift",
+        "same_edges"
+      ],
+      "missing": [],
+      "cited_step": true,
+      "lean_theorems": 3,
+      "lean_lines": 15
+    },
+    {
+      "number": 5,
+      "name": "Prop. 5",
+      "title": "Minimax death time",
+      "label": "prop:minimax",
+      "section": "Stability and epistemic switching barriers",
+      "uses": [],
+      "lean": [
+        "IsDeath"
+      ],
+      "missing": [],
+      "cited_step": true,
+      "lean_theorems": 2,
+      "lean_lines": 5
+    },
+    {
+      "number": 6,
+      "name": "Prop. 6",
+      "title": "Meaning of a long bar",
+      "label": "prop:longbar",
+      "section": "Stability and epistemic switching barriers",
+      "uses": [
+        2
+      ],
+      "lean": [
+        "long_bar",
+        "kl_floor",
+        "reach_shift"
+      ],
+      "missing": [],
+      "cited_step": true,
+      "lean_theorems": 14,
+      "lean_lines": 69
+    },
+    {
+      "number": 7,
+      "name": "Prop. 7",
+      "title": "Conditional basin contraction",
+      "label": "prop:contract",
+      "section": "Stability and epistemic switching barriers",
+      "uses": [],
+      "lean": [
+        "lifetime_antitone"
+      ],
+      "missing": [],
+      "cited_step": false,
+      "lean_theorems": 1,
+      "lean_lines": 7
+    },
+    {
+      "number": 8,
+      "name": "Thm 8",
+      "title": "Ultrametric representation and duplicate invariance",
+      "label": "thm:div",
+      "section": "Component diversity and risk control",
+      "uses": [],
+      "lean": [
+        "exists_scale",
+        "IsScale.ultra",
+        "diversity_eq_integral",
+        "duplicate_invariance",
+        "diversity_mono",
+        "largest_ultrametric",
+        "entropy_of_split"
+      ],
+      "missing": [],
+      "cited_step": false,
+      "lean_theorems": 20,
+      "lean_lines": 117
+    },
+    {
+      "number": 9,
+      "name": "Thm 9",
+      "title": "Joint stability of weighted diversity",
+      "label": "thm:divstable",
+      "section": "Component diversity and risk control",
+      "uses": [
+        8
+      ],
+      "lean": [
+        "hellinger_diversity_stability"
+      ],
+      "missing": [],
+      "cited_step": false,
+      "lean_theorems": 26,
+      "lean_lines": 118
+    },
+    {
+      "number": 10,
+      "name": "Thm 10",
+      "title": "Posterior-weighted merge identity",
+      "label": "thm:merge",
+      "section": "Component diversity and risk control",
+      "uses": [],
+      "lean": [
+        "merge_identity",
+        "cross_pairs_scale",
+        "diversity_bounds",
+        "diversity_le",
+        "diversity_max",
+        "diversity_vanishes"
+      ],
+      "missing": [],
+      "cited_step": false,
+      "lean_theorems": 17,
+      "lean_lines": 112
+    },
+    {
+      "number": 11,
+      "name": "Thm 11",
+      "title": "Selection and diversity",
+      "label": "thm:direction",
+      "section": "Component diversity and risk control",
+      "uses": [
+        8,
+        13
+      ],
+      "lean": [
+        "selection_identity",
+        "leader_threshold",
+        "finite_change",
+        "no_rise_of_shift"
+      ],
+      "missing": [],
+      "cited_step": false,
+      "lean_theorems": 39,
+      "lean_lines": 400
+    },
+    {
+      "number": 12,
+      "name": "Thm 12",
+      "title": "Weighted diversity under dictionary replacement",
+      "label": "thm:correspond",
+      "section": "Component diversity and risk control",
+      "uses": [],
+      "lean": [
+        "dictionary_replacement"
+      ],
+      "missing": [],
+      "cited_step": false,
+      "lean_theorems": 7,
+      "lean_lines": 85
+    },
+    {
+      "number": 13,
+      "name": "Thm 13",
+      "title": "Concavity on the posterior simplex",
+      "label": "thm:concave",
+      "section": "Component diversity and risk control",
+      "uses": [],
+      "lean": [
+        "diversity_concave",
+        "diversity_strictly_concave",
+        "concavity_identity"
+      ],
+      "missing": [],
+      "cited_step": false,
+      "lean_theorems": 17,
+      "lean_lines": 150
+    },
+    {
+      "number": 14,
+      "name": "Thm 14",
+      "title": "Local feedback stability",
+      "label": "thm:feedback",
+      "section": "Component diversity and risk control",
+      "uses": [],
+      "lean": [
+        "feedback_stability",
+        "unique_fixed_point",
+        "general_stable",
+        "general_unstable_above",
+        "general_unstable_below",
+        "herding_stability"
+      ],
+      "missing": [],
+      "cited_step": false,
+      "lean_theorems": 36,
+      "lean_lines": 505
+    },
+    {
+      "number": 15,
+      "name": "Prop. 15",
+      "title": "One-period robust loss bound",
+      "label": "prop:risk",
+      "section": "Component diversity and risk control",
+      "uses": [],
+      "lean": [
+        "robust_loss"
+      ],
+      "missing": [],
+      "cited_step": false,
+      "lean_theorems": 11,
+      "lean_lines": 60
+    },
+    {
+      "number": 16,
+      "name": "Thm 16",
+      "title": "Sharp Hellinger event envelope",
+      "label": "thm:sharp",
+      "section": "Component diversity and risk control",
+      "uses": [],
+      "lean": [
+        "event_envelope",
+        "envelope_attained"
+      ],
+      "missing": [],
+      "cited_step": false,
+      "lean_theorems": 14,
+      "lean_lines": 138
+    },
+    {
+      "number": 17,
+      "name": "Prop. 17",
+      "title": "Diversity does not tighten the envelope",
+      "label": "prop:nogo",
+      "section": "Component diversity and risk control",
+      "uses": [],
+      "lean": [
+        "diversity_does_not_tighten"
+      ],
+      "missing": [],
+      "cited_step": false,
+      "lean_theorems": 24,
+      "lean_lines": 277
+    },
+    {
+      "number": 18,
+      "name": "Prop. 18",
+      "title": "Diversity and pooled errors",
+      "label": "prop:pool",
+      "section": "Component diversity and risk control",
+      "uses": [],
+      "lean": [
+        "pooling_identity",
+        "pooling_bound",
+        "pooling_gain",
+        "gain_over_best"
+      ],
+      "missing": [],
+      "cited_step": false,
+      "lean_theorems": 24,
+      "lean_lines": 171
+    },
+    {
+      "number": 19,
+      "name": "Prop. 19",
+      "title": "Correlation compression",
+      "label": "prop:corr",
+      "section": "Observable market topology",
+      "uses": [],
+      "lean": [
+        "correlation_distance",
+        "equal_edges_mean",
+        "small_edges_mean"
+      ],
+      "missing": [],
+      "cited_step": false,
+      "lean_theorems": 3,
+      "lean_lines": 20
+    }
+  ],
+  "lean": {
+    "files": 21,
+    "theorems": 214,
+    "definitions": 49,
+    "lines": 3024
+  }
+}

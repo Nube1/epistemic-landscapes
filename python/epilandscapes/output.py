@@ -21,10 +21,11 @@ plt.rcParams.update({
 
 
 class Output:
-    """Writes tables to results/ and figures to paper/figures/."""
+    """Writes tables to results/, figures for the paper to paper/figures/ and further graphs to analysis/figures/."""
 
     def __init__(self, root):
         self.results, self.figures = Path(root) / "results", Path(root) / "paper" / "figures"
+        self.pictures = Path(root) / "analysis" / "figures"
 
     def table(self, name, rows):
         self.results.mkdir(parents=True, exist_ok=True)
@@ -42,4 +43,10 @@ class Output:
         fig.tight_layout()
         # No creation date, so an unchanged figure is an unchanged file in git.
         fig.savefig(self.figures / f"{name}.pdf", metadata={"CreationDate": None})
+        plt.close(fig)
+
+    def picture(self, fig, name):
+        self.pictures.mkdir(parents=True, exist_ok=True)
+        fig.tight_layout()
+        fig.savefig(self.pictures / f"{name}.png", dpi=160, metadata={"Software": None})
         plt.close(fig)

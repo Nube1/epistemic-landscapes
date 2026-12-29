@@ -16,6 +16,16 @@ The paper is a draft and has not been submitted. The author list is provisional.
 - For eight models of daily S&P 500 returns, the models were far apart in late 2008 and in March 2020 while the ones
   the evidence favoured were almost identical. We find no clear sign that low diversity comes before falls in the index.
 
+## Further analyses
+
+[`analysis/`](analysis/README.md) has a graph for each theorem that compares the bound with what happens, a map of the proofs,
+and the market example repeated in 25 markets from 1954 to 2026.
+
+![Diversity on volatile days](analysis/figures/markets_stress.png)
+
+In all 25 markets the models are farther apart on the most volatile days, and in 23 of them the evidence-weighted diversity is
+lower. In none does low diversity come before larger falls once volatility is allowed for.
+
 ## Where things are
 
 | In the paper | Code | Results |
@@ -25,6 +35,8 @@ The paper is a draft and has not been submitted. The author list is provisional.
 | Section 7: the market example | `python/epilandscapes/market.py`, `market_models.py`, `studies.py` | `results/market.json`, `market_diversity.csv`, `market_band.csv` |
 | Proofs | `paper/supplement.tex` | |
 | Proofs checked by computer | `lean/` | `lean/README.md` lists them |
+| Graphs for each theorem, map of the proofs | `python/epilandscapes/theorems.py`, `scripts/proof_map.py` | `analysis/`, `results/theorems.json`, `proof_map.json` |
+| The example in 25 markets | `python/epilandscapes/markets.py`, `sources.py` | `analysis/`, `results/markets*.csv` |
 | Numerical checks of the proofs | `scripts/proof_checks.py` | `results/proof_checks.json` |
 
 The kernels are in C++ (`cpp/`). `python/epilandscapes/reference.py` holds plain Python versions that the tests
@@ -38,9 +50,12 @@ You need a C++17 compiler (GCC or Clang), CMake and Python 3.10 or later. LaTeX 
 make install     # build and install the package
 make test        # C++ and Python tests
 make results     # write results/ and every figure again
+make analysis    # graphs for each theorem and the map of the proofs
+make markets     # the 25 markets; downloads the prices
 make paper       # build paper/main.pdf and paper/supplement.pdf
 make overleaf    # one zip for Overleaf in dist/
 make journal     # the submission files for Mathematical Finance in dist/journal/
 ```
 
-The index values come inside the open-source package skfolio. No source data are stored here.
+The index values in the paper come inside the open-source package skfolio. The 25 markets use public files that the code
+downloads; `analysis/README.md` lists them. No source data are stored here.

@@ -1,0 +1,76 @@
+market,rank,month,equal
+Australian dollar,1,1985-02,0.171113
+Australian dollar,2,2008-10,0.168245
+Australian dollar,3,2020-04,0.139218
+Brazilian real,1,2008-10,0.197685
+Brazilian real,2,2002-08,0.162251
+Brazilian real,3,2012-10,0.155725
+Brent crude oil,1,2020-04,0.195136
+Brent crude oil,2,2026-04,0.145864
+Brent crude oil,3,2023-09,0.140316
+CAC 40,1,2004-01,0.15712
+CAC 40,2,2008-10,0.155902
+CAC 40,3,2011-02,0.118817
+Canadian dollar,1,1991-06,0.171422
+Canadian dollar,2,1983-11,0.166152
+Canadian dollar,3,1996-09,0.155034
+DAX,1,2004-01,0.163077
+DAX,2,2008-10,0.150418
+DAX,3,2006-01,0.124672
+Dow Jones,1,2008-10,0.164863
+Dow Jones,2,2011-01,0.156295
+Dow Jones,3,2003-09,0.123437
+Euro,1,2014-08,0.124052
+Euro,2,2009-01,0.113591
+Euro,3,2022-03,0.097885
+Euro Stoxx 50,1,2004-01,0.179642
+Euro Stoxx 50,2,2008-10,0.156724
+Euro Stoxx 50,3,2012-12,0.131334
+FTSE 100,1,2004-01,0.163671
+FTSE 100,2,2008-10,0.156774
+FTSE 100,3,1987-11,0.140839
+Hang Seng,1,2008-11,0.148492
+Hang Seng,2,1997-11,0.140453
+Hang Seng,3,2011-05,0.121652
+Japanese yen,1,1983-07,0.132666
+Japanese yen,2,2014-06,0.124863
+Japanese yen,3,2023-01,0.115713
+Mexican peso,1,2008-10,0.198758
+Mexican peso,2,1998-05,0.179566
+Mexican peso,3,2020-03,0.146067
+NASDAQ 100,1,2008-10,0.156961
+NASDAQ 100,2,2012-03,0.141685
+NASDAQ 100,3,2005-09,0.139782
+New Zealand dollar,1,2008-10,0.15589
+New Zealand dollar,2,1989-04,0.153892
+New Zealand dollar,3,2020-04,0.13002
+Nikkei 225,1,2008-11,0.159177
+Nikkei 225,2,1994-10,0.140466
+Nikkei 225,3,1990-04,0.137005
+Norwegian krone,1,2020-04,0.160538
+Norwegian krone,2,2014-05,0.138173
+Norwegian krone,3,2008-11,0.123334
+Pound sterling,1,2016-07,0.15652
+Pound sterling,2,2008-11,0.156176
+Pound sterling,3,1985-04,0.122378
+S&P 500,1,2020-03,0.207419
+S&P 500,2,2008-10,0.172736
+S&P 500,3,2011-01,0.171365
+Singapore dollar,1,2012-12,0.162547
+Singapore dollar,2,1998-01,0.159943
+Singapore dollar,3,2020-04,0.131004
+South African rand,1,1998-07,0.209457
+South African rand,2,2001-12,0.170686
+South African rand,3,2008-10,0.139868
+South Korean won,1,2008-10,0.192687
+South Korean won,2,2012-09,0.158778
+South Korean won,3,2017-10,0.097961
+Swedish krona,1,1982-10,0.169751
+Swedish krona,2,2008-12,0.130073
+Swedish krona,3,1996-09,0.122101
+Swiss Market Index,1,2008-10,0.154602
+Swiss Market Index,2,2005-03,0.135725
+Swiss Market Index,3,2015-01,0.129864
+Swiss franc,1,1978-01,0.161615
+Swiss franc,2,2015-02,0.159595
+Swiss franc,3,1975-06,0.156732

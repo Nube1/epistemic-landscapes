@@ -1,0 +1,38 @@
+market,kind,available,start,end,forecasts,years,longest_gap,falls,passes,depth,detail
+S&P 500,Equity index,1950-01-04,1954-01-06,2022-12-28,17366,69.0,7,13,True,47.0,True
+Brent crude oil,Commodity,1987-05-21,1996-02-29,2026-12-22,7809,30.8,6,41,True,40.0,True
+Swiss franc,Currency,1971-01-05,1975-01-09,2026-12-24,13036,52.0,10,7,True,38.0,True
+Pound sterling,Currency,1971-01-05,1980-02-21,2026-12-24,11755,46.8,5,7,True,35.0,True
+Norwegian krone,Currency,1971-01-05,1980-12-16,2026-12-24,11549,46.0,5,7,True,34.0,True
+Nikkei 225,Equity index,1984-01-05,1988-02-04,2015-12-30,6879,27.9,10,14,True,34.0,True
+Swedish krona,Currency,1971-01-05,1981-02-19,2026-12-24,11505,45.8,5,7,True,33.0,False
+Australian dollar,Currency,1971-01-05,1982-03-05,2026-12-24,11245,44.8,5,7,True,32.0,False
+Japanese yen,Currency,1971-01-05,1979-07-12,2026-12-24,11906,47.5,5,6,True,31.5,False
+New Zealand dollar,Currency,1971-01-05,1987-03-16,2026-12-24,9985,39.8,5,7,True,31.0,False
+Hang Seng,Equity index,1987-01-02,1991-01-18,2015-12-31,6213,25.0,7,15,True,31.0,True
+NASDAQ 100,Equity index,1985-10-02,1989-09-15,2015-12-31,6627,26.3,7,10,True,30.0,True
+South African rand,Currency,1980-01-03,1997-06-16,2026-12-24,7405,29.5,5,7,True,28.0,False
+Canadian dollar,Currency,1971-01-05,1976-05-06,2026-12-24,12704,50.6,5,4,True,27.5,False
+Euro Stoxx 50,Equity index,1987-01-01,1990-11-01,2015-12-23,6444,25.1,7,9,True,27.5,False
+CAC 40,Equity index,1990-03-02,1994-03-04,2015-12-31,5548,21.8,5,8,True,22.0,False
+DAX,Equity index,1990-11-27,1994-11-28,2015-12-30,5354,21.1,6,9,True,21.5,False
+FTSE 100,Equity index,1984-01-04,1987-11-04,2015-12-31,7332,28.2,5,5,True,19.5,False
+Mexican peso,Currency,1993-11-09,1998-01-22,2026-12-24,7255,28.9,5,4,True,17.5,False
+Singapore dollar,Currency,1981-01-05,1995-08-08,2026-12-24,7871,31.4,5,1,True,17.0,False
+Dow Jones,Equity index,1985-01-30,1989-01-16,2015-12-31,6796,27.0,7,4,True,14.5,False
+Brazilian real,Currency,1995-01-03,2002-06-25,2026-12-24,6141,24.5,5,5,True,13.5,False
+Swiss Market Index,Equity index,1990-11-12,1994-11-03,2015-12-30,5349,21.2,6,6,True,12.5,False
+Euro,Currency,1999-01-05,2002-12-26,2026-12-24,6015,24.0,5,4,True,9.5,False
+South Korean won,Currency,1981-04-14,2006-02-03,2026-12-24,5234,20.9,5,2,True,3.0,False
+Danish krone,Currency,1971-01-05,1980-07-09,2026-12-24,11658,46.5,5,9,False,nan,False
+Shanghai Composite,Equity index,1990-12-20,2007-12-24,2015-12-31,1984,8.0,12,7,False,nan,False
+CSI 300,Equity index,2005-04-11,2009-04-17,2015-12-18,1662,6.7,10,5,False,nan,False
+Thai baht,Currency,1981-01-05,2023-09-20,2026-12-24,816,3.3,5,0,False,nan,False
+Hong Kong dollar,Currency,1981-01-05,2026-09-29,2026-12-24,60,0.2,4,0,False,nan,False
+Chinese yuan,Currency,1981-01-05,,2026-12-24,0,0.0,0,0,False,nan,False
+Indian rupee,Currency,1973-01-03,,2026-12-24,0,0.0,0,0,False,nan,False
+Malaysian ringgit,Currency,1971-01-05,,2026-12-24,0,0.0,0,0,False,nan,False
+Taiwan dollar,Currency,1983-10-04,,2026-12-24,0,0.0,0,0,False,nan,False
+Venezuelan bolivar,Currency,2000-01-04,,2026-12-24,0,0.0,0,0,False,nan,False
+Natural gas,Commodity,1997-01-08,,2026-12-22,0,0.0,0,0,False,nan,False
+Gold,Commodity,1970-04-01,,2015-12-31,0,0.0,0,0,False,nan,False

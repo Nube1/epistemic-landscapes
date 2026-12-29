@@ -1,0 +1,36 @@
+{
+  "candidates": 37,
+  "studied": 25,
+  "detail": [
+    "S&P 500",
+    "Brent crude oil",
+    "Swiss franc",
+    "Pound sterling",
+    "Norwegian krone",
+    "Nikkei 225",
+    "Hang Seng",
+    "NASDAQ 100"
+  ],
+  "forecasts": 215323,
+  "equal_higher_in_stress": 25,
+  "equal_higher_clear": 22,
+  "diversity_lower_in_stress": 23,
+  "diversity_lower_clear": 9,
+  "diversity_higher_clear": 0,
+  "falls_after_high": 2,
+  "falls_after_low": 0,
+  "falls_after_high_equal": 1,
+  "falls_after_low_equal": 0,
+  "comovement": {
+    "equal": {
+      "mean": 0.357868887431082,
+      "pairs": 300
+    },
+    "diversity": {
+      "mean": 0.16793663784764062,
+      "pairs": 300
+    }
+  },
+  "fits_at_limit": 93,
+  "fits": 2598
+}

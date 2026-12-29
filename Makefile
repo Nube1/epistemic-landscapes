@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: install test cpp results paper overleaf journal clean
+.PHONY: install test cpp results analysis markets paper overleaf journal clean
 install:
 	$(PYTHON) -m pip install ".[test]"
 cpp:
@@ -10,6 +10,13 @@ test: cpp
 results:
 	$(PYTHON) -P -m epilandscapes all
 	$(PYTHON) scripts/proof_checks.py
+# The studies in analysis/. The second one downloads prices.
+analysis:
+	$(PYTHON) -P -m epilandscapes theorems
+	$(PYTHON) -P scripts/proof_map.py
+markets:
+	$(PYTHON) -m pip install ".[markets]"
+	$(PYTHON) -P -m epilandscapes markets
 paper:
 	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error -silent main.tex supplement.tex
 # One zip with the paper, the supplement and the figures, ready to upload to Overleaf.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `analysis/` holds a graph for each theorem, a map of the proofs and the market example in 25 markets.
+  The paper has not changed.
 - The authors are Ronald R. Mahomane and Johnny Mahlangu.
 - Figure 9 has larger labels and a corrected title on panel (b). The supplement's tables are numbered S1 and S2.
 

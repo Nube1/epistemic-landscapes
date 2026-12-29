@@ -18,6 +18,7 @@ jobs:
       - name: Results reproduce
         run: |
           make results
+          make analysis
           make test
   paper:
     runs-on: ubuntu-latest
