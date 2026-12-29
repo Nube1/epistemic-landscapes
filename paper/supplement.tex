@@ -68,7 +68,7 @@ Symbol & Meaning\\\midrule
 
 We use ordinary homology over \(\mathbb F_2\); persistent intervals that survive after the terminal finite complex are essential, with death \(+\infty\). Degree-zero intervals of zero length are diagonal points and may be ignored. Model indices with identical laws are permitted; their Hellinger distance is zero and the model space is then a pseudometric space. Passing to the quotient by equality of laws gives a metric space. A second label with the same law adds one zero-length bar in degree zero to the similarity filtration and changes no other bar. We keep labels for Bayesian updating but formulate weighted diversity so arbitrary label duplication has no effect. Except for explicitly infinite-time arguments, the statements are finite sample and finite dictionary.
 
-The supplement invokes the established algebraic stability theorem for finite persistence modules as a mathematical theorem, rather than re-proving the full isometry theorem of persistence. All conditions needed to apply it are checked below; other arguments are presented directly.
+The algebraic stability theorem for finite persistence modules is cited and used without proof. All conditions needed to apply it are checked below; other arguments are presented directly.
 
 \section{Sequential learning and capital-weight selection}
 \label{sec:bayes}
@@ -81,7 +81,7 @@ Define the weights by the sequential multiplicative update
  {\sum_{\ell=1}^K\pi_{\ell,t}p_{\ell,t}(X_{t+1})}.
  \label{eq:Sbayes}
 \end{equation}
-The update uses only the densities of the models, so \(\mu_t\) may be taken to be any measure that dominates \(M_{1,t},\ldots,M_{K,t}\); the reference law enters the analysis and not the calculation. Under the positivity assumption, the denominator is positive almost surely and the updated vector lies in the interior of the probability simplex. Iterating the ratio for two labels \(j,k\) gives
+The update uses only the densities of the models, so \(\mu_t\) may be taken to be any measure that dominates \(M_{1,t},\ldots,M_{K,t}\); the reference law enters only the analysis. Under the positivity assumption, the denominator is positive almost surely and the updated vector lies in the interior of the probability simplex. Iterating the ratio for two labels \(j,k\) gives
 \begin{equation}
  \log\frac{\pi_{j,n}}{\pi_{k,n}}
  =
@@ -115,7 +115,7 @@ Suppose the next payoff has finitely many states \(x\in\mathsf X\). A state clai
  {\sum_j W_{j,t}p_{j,t}(x)/c_t(x)}
  =\frac{w_{k,t}p_{k,t}(x)}{\sum_j w_{j,t}p_{j,t}(x)} .
 \]
-Thus if \(w_0=\pi_0\) and the same likelihoods are used, induction gives \(w_t=\pi_t\) at every date, almost surely under positive payoffs. The claim is an accounting identity for a specified allocation rule and common prices. It is not an equilibrium-existence theorem, nor does it establish equality of real portfolio returns and log scores. For example, if all agents allocate the same portfolio independently of their predictive probabilities, relative wealth shares remain constant under common returns, while the statistical posterior may change. This explicit counterexample separates forecasting and wealth allocation.
+Thus if \(w_0=\pi_0\) and the same likelihoods are used, induction gives \(w_t=\pi_t\) at every date, almost surely under positive payoffs. The claim is an accounting identity for this allocation rule and common prices, and it fails for other rules. For example, if all agents allocate the same portfolio independently of their predictive probabilities, relative wealth shares remain constant under common returns, while the statistical posterior may change.
 
 \subsection{Conditional exponential inequality}
 The exponential bound for bounded variables is due to \citet{hoeffding} and its use for martingale differences to \citet{azuma}. We state and prove the conditional form that the theorem needs.
@@ -198,7 +198,7 @@ If the assumptions of Theorem~\ref{thm:concentration} hold for every \(n\) with 
 \begin{proof}
 In the preceding proof choose \(z=ng/2\). The probability that any competing log-odds increment is less than \(ng/2\) is bounded by \((K-1)e^{-ng^2/(8B^2)}\). Summing these probabilities over \(n\geq1\) gives a finite number. The first Borel--Cantelli lemma implies that almost surely only finitely many failures occur. The bound then follows from the summed odds, using \(1-\pi_{k^\star,n}\leq(1-\pi_{k^\star,n})/\pi_{k^\star,n}\).
 \end{proof}
-The theorem and the corollary say different things. The theorem gives a rate for a fixed \(n\) with failure probability \(\alpha\); the corollary gives half that rate for all large \(n\) with probability one, from a random time that depends on the path. The gap need not be constant in time either. If \(\E[Z_{k,t+1}\mid\mathcal F_t]\geq g_t\) for deterministic \(g_t\in[-B,B]\), the sum of the conditional means is at least \(\sum_{t<n}g_t\) and the proof of the theorem gives the same bounds with \(L_n=\sum_{t<n}g_t-B\sqrt{2n\log((K-1)/\alpha)}\). The result does not require iid observations. It does require a uniformly preferred fixed label; if feedback reverses model rankings then the hypothesis fails. For iid observations and fixed predictive laws, if their log ratios are integrable, the strong law of large numbers applied to \eqref{eq:odds} instead yields \(n^{-1}\log(\pi_{j,n}/\pi_{k,n})\to D_k-D_j\) almost surely, without bounded log ratios. For fixed iid models that are all incorrect, \citet{berk} shows that the posterior concentrates on the minimisers of the KL divergence. None of these results establishes instantaneous tracking of a changing optimum.
+The theorem and the corollary say different things. The theorem gives a rate for a fixed \(n\) with failure probability \(\alpha\); the corollary gives half that rate for all large \(n\) with probability one, from a random time that depends on the path. The gap may vary. If \(\E[Z_{k,t+1}\mid\mathcal F_t]\geq g_t\) for \(\mathcal F_t\)-measurable \(g_t\), possibly random and of either sign, the sum of the conditional means is at least \(\sum_{t<n}g_t\) almost surely, and the proof of the theorem, which centres each term at its conditional mean, gives the same bounds with \(L_n=\sum_{t<n}g_t-B\sqrt{2n\log((K-1)/\alpha)}\). The result does not require iid observations. It does require a uniformly preferred fixed label; if feedback reverses model rankings then the hypothesis fails. For iid observations and fixed predictive laws, if their log ratios are integrable, the strong law of large numbers applied to \eqref{eq:odds} instead yields \(n^{-1}\log(\pi_{j,n}/\pi_{k,n})\to D_k-D_j\) almost surely, without bounded log ratios. For fixed iid models that are all incorrect, \citet{berk} shows that the posterior concentrates on the minimisers of the KL divergence. If several models tie for the minimum, their log odds have mean zero and need not settle.
 
 \section{Hellinger geometry and information inequalities}
 \label{sec:h}
@@ -353,7 +353,7 @@ If \(t\mapsto P_t\) has \(\Hdist(P_t,P_s)\leq L|t-s|\) for all \(s,t\), the same
 \begin{proof}
 Apply \eqref{eq:mixbound} with \(R=P_t\), so the term of weight \(1-\lambda_t\) vanishes. Take square roots and use Theorem~\ref{thm:land}. The Lipschitz statement follows by applying the theorem at every pair of indices.
 \end{proof}
-This result bounds diagram motion. It does not assign a unique labelled persistence interval across ties, imply continuous derivative of every labelled bar, or identify the causal distribution map \(F\). A vineyard can track diagrams over a specified one-parameter path \citep{vineyard}; its implementation still requires conventions for changing order and ties.
+This result bounds diagram motion. At a tie the label of a bar can change, so a statement about a labelled bar needs an interval without ties. A vineyard can track diagrams over a specified one-parameter path \citep{vineyard}; its implementation still requires conventions for changing order and ties.
 
 \subsection{Joint similarity and adequacy perturbations}
 \begin{proposition}[Matched dictionaries and scale margins]\label{prop:joint}
@@ -529,7 +529,7 @@ Under Theorem~\ref{thm:concentration} with posterior lower bound \(b_n\), with p
 Under Corollary~\ref{cor:as}, \(\mathcal D(\pi_n)\to0\) almost surely.
 \end{corollary}
 \begin{proof}
-Apply \eqref{eq:divbound} with \(k=k^\star\) on the same simultaneous probability event. Since \(d_{\max,n}\leq1\), the almost-sure assertion follows by the preceding corollary. The conclusion is about posterior-weighted diversity, not a shrinking similarity complex or proof of portfolio crowding.
+Apply \eqref{eq:divbound} with \(k=k^\star\) on the same simultaneous probability event. Since \(d_{\max,n}\leq1\), the almost-sure assertion follows by the preceding corollary. The similarity complex itself stays the same.
 \end{proof}
 
 \subsection{When selection lowers diversity}
@@ -628,7 +628,7 @@ Let \((X_1,Y_1),(X_2,Y_2)\) be independent draws from \(\Gamma\). Their first co
 \]
 The event that both pairs are in \(R\) has probability \(p=\Gamma(R)^2\geq(1-\zeta)^2\). On this event Lemma~\ref{lem:corr} bounds the absolute difference by \(\bar\xi\); on its complement both ultrametrics are in \([0,1]\) so the difference is at most one. The expected absolute difference is at most \(p\bar\xi+(1-p)=1-p(1-\bar\xi)\), which is nonincreasing in \(p\) and therefore at most the first displayed bound. The second follows by expanding \(1-(1-\zeta)^2\) and using the trivial bound of one.
 \end{proof}
-As a useful special case, if all model laws live in a common Hellinger space and each related pair is within distance \(\eta\), then \(\operatorname{dis}(R)\leq2\eta\) by the metric triangle inequality. This theorem is stronger than requiring identical cardinalities: it explicitly handles close replicas and changing dictionaries provided the relation and mass coupling are defensible. It does not establish robustness to arbitrary dictionary expansion.
+As a useful special case, if all model laws live in a common Hellinger space and each related pair is within distance \(\eta\), then \(\operatorname{dis}(R)\leq2\eta\) by the metric triangle inequality. The two dictionaries may differ in size, and close copies may be added or removed. A new model without a close match falls outside the bound, as Counterexample~\ref{ex:bridge} shows.
 
 \begin{example}[Zero-weight bridge and chaining]\label{ex:bridge}
 Let two models be the endpoints of a continuous path of distinct laws in the Hellinger geometry, for example \(M_s=\mathrm{Bern}(p_0+s(p_1-p_0))\) with \(0<p_0<p_1<1\). Give endpoints weights \(1/2,1/2\). Without intermediate laws, \(\mathcal D=\Hdist(M_0,M_1)/2>0\). Add \(n-1\) intermediate laws at \(s=j/n\) with weight zero. By uniform continuity on the compact path, the maximum adjacent Hellinger distance \(a_n\to0\); a path through the new labels gives \(u(M_0,M_1)\leq a_n\). Hence the new \(\mathcal D\leq a_n/2\to0\), but the direct \(\mathcal D_{\rm pair}=\Hdist(M_0,M_1)/2\) does not change. The weighted endpoints have not changed. A dictionary-wide chain changes topology even if its internal models have no posterior mass. The correspondence-stability theorem does not apply with a vanishing distortion and negligible coupling error unless new bridge laws admit suitable close matches in the old dictionary.
@@ -682,7 +682,7 @@ has a unique solution. In the two-model case \(D_1<D_2\) with \(g=D_2-D_1\), the
 \begin{proof}
 The feasible set is the intersection of the compact simplex with a closed halfspace, nonempty because a point mass on a minimiser of \(D_i\) satisfies the constraint. It is convex. The quadratic form is continuous; the extreme-value theorem gives a maximiser. If two distinct maximisers existed, their midpoint would be feasible and have strictly larger value by Theorem~\ref{thm:concave}, a contradiction. For two distinct laws \(d=d_H(M_1,M_2)>0\), put \(\pi=(1-w,w)\). The score constraint gives \(0\leq w\leq\min(1,\tau/g)\), while the objective \(2dw(1-w)\) increases on \([0,1/2]\) and decreases on \([1/2,1]\). This proves the displayed optimiser.
 \end{proof}
-This does not optimise portfolio returns or guarantee tail risk. It characterises an explicitly defined decision problem over predictive weights. The role of empirical score error and stress-law coverage must be handled separately.
+The weights are weights on models, and portfolio returns do not enter. It characterises an explicitly defined decision problem over predictive weights. The role of empirical score error and stress-law coverage must be handled separately.
 
 \subsection{Entropy comparators and finite dictionary limits}
 Label entropy is \(H(\pi)=-\sum_i\pi_i\log\pi_i\), with \(0\log0=0\). If \(K\) labels define exactly the same law and have uniform weights, \(H=\log K\) while \(\mathcal D=0\). By expanding only labels we can increase \(H\) without changing any predictive law or its aggregate weight. Conversely, a posterior concentrated on one perfectly calibrated model has zero diversity without necessarily indicating forecasting failure.
@@ -693,7 +693,7 @@ If the dictionary diameter tends to zero, all \(e_j\to0\) for \(j<K\), \(q_K\to1
 
 \section{Finite-sample estimation of the reference law}
 \label{sec:estimation}
-An oracle DGP is not normally observed. The persistence and diversity bounds above operate on probability laws, so an estimated law requires an uncertainty envelope. We derive a simple finite-alphabet bound, deliberately not a dependent-data result.
+An oracle DGP is not normally observed. The persistence and diversity bounds above operate on probability laws, so an estimated law requires an uncertainty envelope. We derive a simple bound for a finite alphabet and iid data.
 
 \begin{theorem}[Categorical Hellinger estimation]\label{thm:estimation}
 Let \(P=(p_1,\ldots,p_m)\) on a finite alphabet, and let \(\widehat P_n\) be empirical frequencies from \(n\geq1\) iid draws. Write \(s=|\{i:p_i>0\}|\). Then
@@ -750,9 +750,9 @@ Define \(h_t\in\mathbb R\) as log deployment odds and \(w_t=\sigma(h_t)=(1+e^{-h
  p_{t+1}&=(1-\lambda)p_t+\lambda(\tfrac12-\beta\tanh(h_t/2)).
  \label{eq:pdyn}
 \end{align}
-The first equation estimates a discounted expected score, not the realised Bayesian log-odds recursion. The second pulls the reference law toward the opposite deployment's Bernoulli probability, because the target probability
+The first equation uses the expected score in place of the realised one. The second pulls the reference law toward the opposite deployment's Bernoulli probability, because the target probability
 \(1/2-\beta\tanh(h/2)= (1-a)(1-w)+a w\).
-This negative feedback is one specified stylised mechanism, not an identified empirical relation.
+This negative feedback is a stylised form of crowding.
 
 If \(p_t\in[0,1]\), the target lies in \([a,1-a]\), and \eqref{eq:pdyn} is a convex combination in \([0,1]\). By induction \(p_t\) remains in that interval. Also
 \[
@@ -829,7 +829,7 @@ Since \(\cosh(x)\geq1\) with equality only at zero, diversity reaches its unique
  \mathcal D(h)=\frac{d_\ast}{2}
  \left(1-\frac{h^2}{4}+O(h^4)\right).
 \]
-This follows from \(\cosh(h/2)=1+h^2/8+O(h^4)\) and expansion of its inverse square. If the equilibrium is locally stable, nearby trajectories converge to maximum diversity, but individual increments need not be monotone. When it is unstable, the theorem establishes local departure and boundedness, not any particular long-run time series.
+This follows from \(\cosh(h/2)=1+h^2/8+O(h^4)\) and expansion of its inverse square. If the equilibrium is locally stable, nearby trajectories converge to maximum diversity, but individual increments need not be monotone. When it is unstable, trajectories leave the neighbourhood and stay bounded, and the theorem leaves their long-run behaviour open.
 
 For \(a=.05\), \(c=\log19\), \(\beta=.45\), \(d_\ast\simeq0.7510726\). With \((\kappa,\lambda)=(.2,.2)\), \(\Delta\simeq.9049995\) and the spectral radius is approximately .9513146. With \((\kappa,\lambda)=(.02,.6)\), \(\Delta\simeq1.1869985\), spectral radius approximately 1.0894946. The manuscript's deterministic plots use these values and explicitly identify the two settings. The calculations are reproduced in the package using both the matrix eigenvalues and the closed-form determinant.
 
@@ -841,7 +841,7 @@ For a measurable loss event \(A\in\mathcal X\), assume a set of stress laws \(\m
  P(A)\leq S_0(A)+\TV(P,S_0)
  \leq \sup_{S\in\mathcal S}S(A)+\sqrt2\,\varepsilon
 \]
-by Lemma~\ref{lem:variation}. Therefore if the supremum is no greater than \(\alpha-\sqrt2\varepsilon\), \(P(A)\leq\alpha\). This proves the manuscript's one-period robust loss proposition for \(A=\{LX\leq-b\}\), \(L\geq0,b\in(0,1]\); if \(L=0\), \(A=\varnothing\). When the slack is negative the sufficient condition may be infeasible; this is a limitation of that bound, not a claim of impossibility of risk control. The sharper envelope below uses the exact binary structure.
+by Lemma~\ref{lem:variation}. Therefore if the supremum is no greater than \(\alpha-\sqrt2\varepsilon\), \(P(A)\leq\alpha\). This proves the manuscript's one-period robust loss proposition for \(A=\{LX\leq-b\}\), \(L\geq0,b\in(0,1]\); if \(L=0\), \(A=\varnothing\). When the slack is negative the sufficient condition may be infeasible; this limits the bound, and other information may still control the risk. The sharper envelope below uses the exact binary structure.
 
 \subsection{Sharp event-specific probability bound}
 \begin{lemma}[Binary coarse-graining]
@@ -934,7 +934,7 @@ If the conditional bounds hold only before the first event, the same conclusion 
 \begin{proof}
 The tower property gives \(\Prob(A_{t+1})\leq\alpha_t\); the ordinary union bound proves the first claim. For the second, put \(S_t=\cap_{j=1}^t A_j^c\in\mathcal F_t\). The disjoint events \(S_t\cap A_{t+1}\) partition the event of at least one loss through \(T\). Each has probability \(\E[\one_{S_t}\Prob(A_{t+1}\mid\mathcal F_t)]\leq\alpha_t\Prob(S_t)\leq\alpha_t\); sum. 
 \end{proof}
-For iid recurring events of probability \(p>0\), survival probability through \(T\) is \((1-p)^T\to0\); existence of a nonzero per-period survival probability is not an infinite-horizon solvency guarantee. If \(1+LX\leq0\) can occur, \(\log(1+LX)\) is not defined on all outcomes; a second-order continuous-return approximation cannot establish exact log-wealth or ruin results in that setting. These are reasons to use a specified event and a coverage assumption rather than a general claim of survival from nonzero posterior entropy.
+For iid recurring events of probability \(p>0\), survival probability through \(T\) is \((1-p)^T\to0\); existence of a nonzero per-period survival probability is not an infinite-horizon solvency guarantee. If \(1+LX\leq0\) can occur, \(\log(1+LX)\) is not defined on all outcomes; a second-order continuous-return approximation cannot establish exact log-wealth or ruin results in that setting. For these reasons the results above concern a specified event under a coverage assumption.
 
 \section{Observable topology: return clouds, excursions and correlations}
 \label{sec:observable}
@@ -997,19 +997,19 @@ The experiments are in the module \texttt{epilandscapes.experiments}, with seeds
  \item \textbf{Minimax and merge identity.} Compare the dynamic-programming update in Section~\ref{sec:diversity} with component merging via the independent weighted Kruskal formula \eqref{eq:merge}. The 100 random categorical dictionaries use arbitrary weight vectors; maximum observed absolute discrepancy is \(1.11\times10^{-16}\).
  \item \textbf{Lower-star degree zero.} Assign each edge the maximum of its endpoint filter values. Process edges monotonically, joining components and retaining the oldest birth. For a three-vertex path with filter values \((0,.5,.1)\), the finite degree-zero interval is \([.1,.5)\), with the first vertex essential. This is Proposition~\ref{prop:minimax} evaluated exactly.
  \item \textbf{Degree one of Rips.} Include all vertices, edges and triangles, ordered by diameter with faces preceding cofaces at ties. Work over \(\mathbb F_2\). Edge addition either joins connected components (kills \(H_0\)) or creates a one-cycle; a triangle boundary can kill an existing cycle. In a boundary-column reduction, repeatedly xor earlier reduced columns having the same highest nonzero row until the current boundary is zero or has a new pivot. A nonzero reduced triangle with pivot edge pairs that edge's degree-one birth with the triangle's filtration value. The procedure is standard finite persistent boundary reduction \citep{edelsbrunner,zomorodian}; the code checks every killing pivot is a previously recorded cycle edge. Since the full Rips complex ultimately contains the full two-skeleton of a simplex, its \(H_1\) is zero and all cycle births must be paired. Adding dimensions above two does not affect \(H_1\), so the two-skeleton is sufficient. Zero-length pairs are discarded and the exact norm \(\sum\ell_i^3/12\) is used. Unit-square and scalar-line assertions test the expected bar and the degenerate case.
- \item \textbf{Numerical stability.} For 100 randomly perturbed categorical dictionaries the code checks the bound of Theorem~\ref{thm:weightstab}. It also checks the sharp Bernoulli event envelope of Theorem~\ref{thm:sharp} on random pairs; no violations occur at the tolerance \(10^{-12}\). An independent regression suite checks 100 further random examples: the component integral, merge formula, exact concavity identity, dictionary-correspondence bound, attained binary event envelope and numerical Jacobians. All discrepancies are below \(10^{-12}\) except the separately tolerance-checked finite-difference Jacobians (\(10^{-8}\)); no bound violations beyond these tolerances occurred. It also verifies the KL-ranking and declining-advantage counterexamples, and it tests Theorem~\ref{thm:direction} and Propositions~\ref{prop:longbar}, \ref{prop:general}, \ref{prop:nogo} and \ref{prop:pool} on 2,000 random cases each. The output is recorded in \texttt{results/proof\_checks.json}. These checks are not a statistical proof and cannot establish a theorem on their own.
+ \item \textbf{Numerical stability.} For 100 randomly perturbed categorical dictionaries the code checks the bound of Theorem~\ref{thm:weightstab}. It also checks the sharp Bernoulli event envelope of Theorem~\ref{thm:sharp} on random pairs; no violations occur at the tolerance \(10^{-12}\). An independent regression suite checks 100 further random examples: the component integral, merge formula, exact concavity identity, dictionary-correspondence bound, attained binary event envelope and numerical Jacobians. All discrepancies are below \(10^{-12}\) except the separately tolerance-checked finite-difference Jacobians (\(10^{-8}\)); no bound violations beyond these tolerances occurred. It also verifies the KL-ranking and declining-advantage counterexamples, and it tests Theorem~\ref{thm:direction} and Propositions~\ref{prop:longbar}, \ref{prop:general}, \ref{prop:nogo} and \ref{prop:pool} on 2,000 random cases each. The output is recorded in \texttt{results/proof\_checks.json}. They serve to detect errors in the code and in the statements.
 \end{enumerate}
 
 \subsection{Machine-checked proofs}
-The folder \texttt{lean} of the repository states the results in Lean~4 with its library Mathlib \citep{lean,mathlib} and proves them there, for laws on a finite outcome space; Theorem~\ref{thm:concentration} is proved on a general probability space. The file \texttt{lean/README.md} lists each result with the name of its Lean theorem. Three steps are cited and not formalised, because Mathlib has no theory of persistence modules: the algebraic stability theorem used in Lemma~\ref{lem:interleave}, the elder rule used in Proposition~\ref{prop:minimax}, and the homotopy argument for points on a line. For these the Lean files prove what the paper contributes: the inclusions that form the interleaving, the minimax path statement, and the absence of long cycles without a chord. The market calculations and the simulations are outside the Lean files.
+The folder \texttt{lean} of the repository states the results in Lean~4 with its library Mathlib \citep{lean,mathlib} and proves them there, for laws on a finite outcome space; Theorem~\ref{thm:concentration} is proved on a general probability space. The file \texttt{lean/README.md} lists each result with the name of its Lean theorem. Three steps are cited, because Mathlib has no theory of persistence modules: the algebraic stability theorem used in Lemma~\ref{lem:interleave}, the elder rule used in Proposition~\ref{prop:minimax}, and the homotopy argument for points on a line. For these the Lean files prove what the paper contributes: the inclusions that form the interleaving, the minimax path statement, and the absence of long cycles without a chord. The market calculations and the simulations are outside the Lean files.
 
 \subsection{Experiment definitions and limiting interpretation}
-The model dictionary experiment fixes the posterior vector and expands a ring of 12 categorical laws in the probability simplex. Its observed diversity change cannot be attributed to posterior movement. The imposed-drift experiment keeps 13 models fixed and varies the reference law along a straight interpolation; it illustrates finite-bar movement, not identified endogenous dynamics. In the return-cloud experiment the variance-matched rare-jump process is \((Z+6B)/\sqrt{2.8}\): \(Z\sim N(0,1)\) and \(B\in\{-1,0,1\}\) has variance .05 and is independent of \(Z\), so the variance is exactly one. The noisy sinusoid has marginal variance one under a uniform independent phase. The three regimes have different dependence and tail structure. With 100 independent windows per regime, observed norms are descriptive; no historical classifier has been trained. The correlation experiment uses a population benchmark derived in Proposition~\ref{prop:corcompression}.
+The model dictionary experiment fixes the posterior vector and expands a ring of 12 categorical laws in the probability simplex. Its observed diversity change cannot be attributed to posterior movement. The imposed-drift experiment keeps 13 models fixed and varies the reference law along a straight interpolation; it illustrates the movement of finite bars. In the return-cloud experiment the variance-matched rare-jump process is \((Z+6B)/\sqrt{2.8}\): \(Z\sim N(0,1)\) and \(B\in\{-1,0,1\}\) has variance .05 and is independent of \(Z\), so the variance is exactly one. The noisy sinusoid has marginal variance one under a uniform independent phase. The three regimes have different dependence and tail structure. With 100 independent windows per regime, observed norms are descriptive; no historical classifier has been trained. The correlation experiment uses a population benchmark derived in Proposition~\ref{prop:corcompression}.
 
 In the expected-score feedback experiment, the two parameter settings verify the local Jacobian classification by direct calculation and show different finite trajectories. No global periodic-orbit theorem is inferred from a plot. In the posterior selection experiment, the five candidate Bernoulli probabilities are .35, .45, .55, .65 and .75, with true probability .65 and uniform priors. Direct computation gives a minimum positive KL gap of \(0.0206251051\), and the uniform absolute bound on relative log likelihood ratios \(B=0.6190392084\). The finite-sample lower bound is conservative; it is a worst-case guarantee for all competitors and all histories under the hypotheses. Exact posterior normalisation is computed by log-sum-exp to prevent exponential underflow; tiny reported diversities at large sample size are limited by floating-point arithmetic, and are not data-derived estimates of market-level risk.
 
 \section{Crosswalk of manuscript results and their mathematical support}
-The following table identifies every theoretical claim in the main paper with its full mathematical support in this supplement. Counterexamples are part of the theoretical contribution: they define where the results do not apply.
+The following table identifies every theoretical claim in the main paper with its full mathematical support in this supplement. The counterexamples show where the results stop.
 \begin{longtable}{p{.35\linewidth}p{.52\linewidth}}
 \toprule
 Main-manuscript result & Mathematical support in the supplement\\\midrule
@@ -1038,7 +1038,7 @@ Excursion and correlation compression & Section~\ref{sec:observable}, Propositio
 Computational checks & Section~\ref{sec:checks}; accompanying code, figures and raw CSVs.\\\bottomrule
 \end{longtable}
 
-\paragraph{Limitations.} All statements are conditional on the specified assumptions. The Hellinger geometry compares probability laws on a common target and horizon. Fixed-scale diagrams can be discontinuous under model changes across an edge threshold; a joint shift is more robust. The weighted diversity functional necessarily inherits single-linkage chaining. Smooth local feedback stability is not a global dynamical classification. An uncertainty bound on a finite synthetic alphabet is not a statistical guarantee for dependent financial data. The risk bound is a one-period event envelope under stress-law coverage, not a guarantee of economic solvency. Empirical applications and identification remain prospective.
+\paragraph{Limitations.} All statements are conditional on the specified assumptions. The Hellinger geometry compares probability laws on a common target and horizon. Fixed-scale diagrams can be discontinuous under model changes across an edge threshold; a joint shift is more robust. The weighted diversity functional necessarily inherits single-linkage chaining. The feedback results are local. The bound on estimation error needs iid draws from a finite alphabet, and the risk bound covers one period and one event under stress-law coverage.
 
 \begin{thebibliography}{99}
 \bibitem[Atienza et al.(2020)]{atienza} Atienza, N., Gonz\'alez-D\'iaz, R., Soriano-Trigueros, M. (2020). On the stability of persistent entropy and new summary functions for topological data analysis. \emph{Pattern Recognition}, 107, 107509. \url{https://doi.org/10.1016/j.patcog.2020.107509}.

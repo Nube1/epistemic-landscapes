@@ -13,7 +13,7 @@ almost-sure form hold on any probability space. Distances and weights are real n
 
 | Paper | Lean theorem | File |
 |---|---|---|
-| Theorem 1, finite-sample selection | `finite_sample_selection`, `selection_varying_gap`, `almost_sure_selection`, `posterior_update` | Concentration, Review8 |
+| Theorem 1, finite-sample selection | `finite_sample_selection`, `selection_predictable_gap`, `almost_sure_selection`, `posterior_update` | Concentration, Predictable |
 | Theorem 2, stability | `adequacy_interleaving`, `abs_hell_sub_le`, `hellSq_le_kl` (**part**, see below) | Barriers, Hellinger |
 | Corollary 3, performative drift | `drift_step` (Hellinger bound; the diagram bound then follows from Theorem 2) | Hellinger |
 | Proposition 4, joint stability | `complex_shift`, `same_edges` (**part**) | Barriers |
