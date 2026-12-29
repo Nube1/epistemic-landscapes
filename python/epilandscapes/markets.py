@@ -164,7 +164,7 @@ def draw(out):
            ylim=(-len(use) + 0.3, 0.8))
     box = lambda **k: plt.Rectangle((0, 0), 1, 1, ec=BLACK, lw=0.6, **k)
     ax.legend([box(fc="0.45"), box(fc="0.8"), box(fc="white", hatch="////")], ["studied in detail", "studied", "left out by the rules"], loc="lower left")
-    out.picture(fig, "markets_data")
+    out.picture(fig, "markets_data", paper=True)
 
     names = list(chosen[chosen.detail].market)
     fig, axs = plt.subplots(4, 2, figsize=(10, 8.4), sharey=True)
@@ -180,18 +180,18 @@ def draw(out):
     for ax in axs[:, 0]:
         ax.set_ylabel("Diversity")
     axs[0, 0].legend(ncol=2, loc="upper left")
-    out.picture(fig, "markets_paths")
+    out.picture(fig, "markets_paths", paper=True)
 
     fig, ax = plt.subplots(1, 2, figsize=(9.6, 6.6), sharey=True)
     forest(ax[0], t, [("equal_gap", "")], "(a) Equal weights: how far apart the models are", "Volatile days minus other days", "o")
     forest(ax[1], t, [("diversity_gap", "")], "(b) Evidence weights", "Volatile days minus other days", "o")
-    out.picture(fig, "markets_stress")
+    out.picture(fig, "markets_stress", paper=True)
 
     fig, ax = plt.subplots(figsize=(7.6, 7.4))
     forest(ax, t, [("diversity_fall_given_volatility", "Evidence weights"), ("equal_fall_given_volatility", "Equal weights")],
            "Diversity and the largest fall in the next 21 days, given volatility", "Partial rank correlation", "os")
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.17), ncol=2)
-    out.picture(fig, "markets_falls")
+    out.picture(fig, "markets_falls", paper=True)
 
     fig, ax = plt.subplots(figsize=(8.6, 6.8))
     faces, hatches = ["white", "0.85", "0.7", "0.55", "white", "0.85", "0.35", "0.95"], ["", "", "", "", "///", "\\\\\\", "", "..."]

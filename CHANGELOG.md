@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.1.1 (29 December 2026)
 
 - `analysis/` holds a graph for each theorem, a map of the proofs and the market example in 25 markets.
-  The paper has not changed.
+- The paper has a new Section 7.3 on the 25 markets, and the supplement has a new Section S13 and a comparison of the
+  bounds with random cases. The earlier results have not changed.
 - The authors are Ronald R. Mahomane and Johnny Mahlangu.
 - Figure 9 has larger labels and a corrected title on panel (b). The supplement's tables are numbered S1 and S2.
 

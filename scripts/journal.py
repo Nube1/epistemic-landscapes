@@ -46,7 +46,11 @@ def main():
                       f"\\includegraphics[width=.95\\linewidth]{{Figure{number}.pdf}}\\\\[1em]Figure {number}\\end{{center}}\n")
     text = replace(text, "\\end{document}", "".join(tail + legends + plates) + "\\end{document}")
     (OUT / "manuscript.tex").write_text(text)
-    shutil.copy(PAPER / "supplement.tex", OUT / "supplement.tex")
+    extra = (PAPER / "supplement.tex").read_text()
+    for number, source in enumerate(re.findall(r"\\includegraphics\[[^\]]*\]\{(.*?)\}", extra), 1):
+        shutil.copy(PAPER / source, OUT / f"FigureS{number}.pdf")
+        extra = replace(extra, f"{{{source}}}", f"{{FigureS{number}.pdf}}")
+    (OUT / "supplement.tex").write_text(extra)
     subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "-silent",
                     "manuscript.tex", "supplement.tex"], cwd=OUT, check=True)
 

@@ -9,6 +9,7 @@
 \newcommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
 \makeatletter
 \renewcommand*\l@section{\@dottedtocline{1}{0em}{3.0em}}
 \renewcommand*\l@subsection{\@dottedtocline{2}{3.0em}{3.9em}}
@@ -41,7 +42,7 @@
 \maketitle
 
 \begin{abstract}
-This supplement develops the probability, statistical geometry, persistence theory, decision theory and dynamical-system arguments underlying the standalone manuscript. All notation, hypotheses and mathematical dependencies are stated here. We give complete derivations of finite-sample Bayesian concentration; Hellinger stability of adequacy filtrations; elder-rule minimax death times; weighted single-linkage diversity, merge decomposition, stability under dictionary replacement and strict concavity; finite-sample Hellinger estimation; a two-law feedback stability boundary; sharp stress-event envelopes; and the observable-topology formulas. We explicitly separate established results from their applications, provide counterexamples to unconditional claims explain the implementation checks and set out a design for later empirical work. No empirical market or fund data are used.
+This supplement develops the probability, statistical geometry, persistence theory, decision theory and dynamical-system arguments underlying the standalone manuscript. All notation, hypotheses and mathematical dependencies are stated here. We give complete derivations of finite-sample Bayesian concentration; Hellinger stability of adequacy filtrations; elder-rule minimax death times; weighted single-linkage diversity, merge decomposition, stability under dictionary replacement and strict concavity; finite-sample Hellinger estimation; a two-law feedback stability boundary; sharp stress-event envelopes; and the observable-topology formulas. We explicitly separate established results from their applications, provide counterexamples to unconditional claims explain the implementation checks set out a design for later empirical work and repeat the market example in 25 markets. No fund data are used.
 \end{abstract}
 
 \tableofcontents
@@ -993,7 +994,7 @@ This is a geometric identity, related to financial hierarchy methods \citep{mant
 
 \section{Numerical verification and reproducibility}
 \label{sec:checks}
-The experiments are in the module \texttt{epilandscapes.experiments}, with seeds 20261226 and 20261227, and the kernels are in \texttt{cpp/src}. The tests compare the kernels with independent Python versions and check the merge identity, the stability bound and the reported numbers. All numerical inputs are synthetic and fully specified. No data-source access or external market-data subscription is necessary.
+The experiments are in the module \texttt{epilandscapes.experiments}, with seeds 20261226 and 20261227, and the kernels are in \texttt{cpp/src}. The tests compare the kernels with independent Python versions and check the merge identity, the stability bound and the reported numbers. All inputs to the experiments and checks in this section are synthetic and fully specified. The market data of Section~\ref{sec:markets25} are public.
 
 \subsection{Exact finite computations}
 \begin{enumerate}
@@ -1004,6 +1005,13 @@ The experiments are in the module \texttt{epilandscapes.experiments}, with seeds
  \item \textbf{Numerical stability.} For 100 randomly perturbed categorical dictionaries the code checks the bound of Theorem~\ref{thm:weightstab}. It also checks the sharp Bernoulli event envelope of Theorem~\ref{thm:sharp} on random pairs; no violations occur at the tolerance \(10^{-12}\). An independent regression suite checks 100 further random examples: the component integral, merge formula, exact concavity identity, dictionary-correspondence bound, attained binary event envelope and numerical Jacobians. All discrepancies are below \(10^{-12}\) except the separately tolerance-checked finite-difference Jacobians (\(10^{-8}\)); no bound violations beyond these tolerances occurred. It also verifies the KL-ranking and declining-advantage counterexamples, and it tests Theorem~\ref{thm:direction} and Propositions~\ref{prop:longbar}, \ref{prop:general}, \ref{prop:nogo} and \ref{prop:pool} on 2,000 random cases each. The output is recorded in \texttt{results/proof\_checks.json}. They serve to detect errors in the code and in the statements.
 \end{enumerate}
 
+\subsection{How close the bounds come}
+Figure~\ref{fig:tightness} compares each inequality of the paper with random cases, between 2,000 and 4,000 for most of them. No bound is broken. The bounds of Theorem~2 on the diagram, of Theorem~16 on losses and of Proposition~19 on correlation are reached. The changes in diversity covered by Theorems~9 and 12 stay near or below one half of their bounds. Random draws need not include the worst case, so this does not show that the two bounds can be improved, but it suggests that sharper versions may exist. The page \texttt{analysis/README.md} of the repository has a graph for each theorem.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.8\linewidth]{figures/tightness.pdf}
+\caption{Value found divided by the bound, for random models and weights. Boxes hold the middle half of the cases, whiskers run from the 5th to the 95th percentile and diamonds mark the largest value. Theorem and proposition numbers are those of the paper.}\label{fig:tightness}
+\end{figure}
+
 \subsection{Machine-checked proofs}
 The folder \texttt{lean} of the repository states the results in Lean~4 with its library Mathlib \citep{lean,mathlib} and proves them there, for laws on a finite outcome space; Theorem~\ref{thm:concentration} is proved on a general probability space. The file \texttt{lean/README.md} lists each result with the name of its Lean theorem. Three steps are cited, because Mathlib has no theory of persistence modules: the algebraic stability theorem used in Lemma~\ref{lem:interleave}, the elder rule used in Proposition~\ref{prop:minimax}, and the homotopy argument for points on a line. For these the Lean files prove what the paper contributes: the inclusions that form the interleaving, the minimax path statement, and the absence of long cycles without a chord. The market calculations and the simulations are outside the Lean files.
 
@@ -1013,7 +1021,7 @@ The model dictionary experiment fixes the posterior vector and expands a ring of
 In the expected-score feedback experiment, the two parameter settings verify the local Jacobian classification by direct calculation and show different finite trajectories. No global periodic-orbit theorem is inferred from a plot. In the posterior selection experiment, the five candidate Bernoulli probabilities are .35, .45, .55, .65 and .75, with true probability .65 and uniform priors. Direct computation gives a minimum positive KL gap of \(0.0206251051\), and the uniform absolute bound on relative log likelihood ratios \(B=0.6190392084\). The finite-sample lower bound is conservative; it is a worst-case guarantee for all competitors and all histories under the hypotheses. Exact posterior normalisation is computed by log-sum-exp to prevent exponential underflow; tiny reported diversities at large sample size are limited by floating-point arithmetic, and are not data-derived estimates of market-level risk.
 
 \section{A design for later empirical work}\label{sec:prospective}
-The market example in the paper describes one index, and its comparisons with later outcomes are exploratory. The analyses below have not been carried out. They specify the next stage of research, and Table~\ref{tab:plan} states each hypothesis with the result that would count against it. The data and design should be secured and frozen before hypothesis testing.
+The market example in the paper covers one index in detail and 25 markets more briefly, and its comparisons with later outcomes are exploratory. The analyses below have not been carried out. They specify the next stage of research, and Table~\ref{tab:plan} states each hypothesis with the result that would count against it. The data and design should be secured and frozen before hypothesis testing.
 
 \subsection{Predictive-model and regime panel}
 The dictionary would be fixed in advance and estimated on expanding or rolling training sets. It would contain Gaussian and Student-\(t\) GARCH models, jump mixtures \citep{merton}, regime switching \citep{hamilton}, stochastic-volatility forecasts and one nonparametric density estimator, all with the same target and horizon. The densities would be regularised and the numerical error of the Hellinger distances reported. A reference law would be estimated from an independent or strictly earlier window, with its own error. Prequential log scores \citep{dawid} would update the weights from stated priors, and other weighting schemes would be reported separately. The outputs are \(\mathcal D\), \(\mathcal D_\mathrm{pair}\), label entropy and the adequacy diagrams, together with loop statistics on raw and standardised returns, their sensitivity to lag and dimension, and the correlation tree length. Statements about adoption would need separate data on deployment.
@@ -1045,6 +1053,32 @@ US decimalisation and Regulation NMS are candidate events for H3, once their eff
  +\gamma^\top Z_{it}+e_{it}.
 \]
 With staggered dates, two-way fixed effects can mislead, and effects would be estimated by group and time \citep{callaway,goodmanbacon}. A causal reading needs parallel untreated trends given the covariates, no anticipation, a valid measure of exposure and no interference between assets. These are strong conditions, because algorithmic trading, liquidity and volatility tend to change together. Tests for earlier trends, placebo dates and the omission of one sector at a time would probe them. If no credible untreated assets exist, the estimates can only be read as associations.
+
+\section{The market example in 25 markets}\label{sec:markets25}
+\subsection{Data and choice of markets}
+Section~7 of the paper repeats its market example in 25 markets, and this section gives the details. The 37 candidates are the equity indices in the R package qrmdata, the currencies in release H.10 of the Federal Reserve Board, and Brent crude oil, natural gas and gold. The S\&P 500 series starts in 1950 and is continued after 2015 with the series used in the paper; the two agree on every common day. Currencies are priced in US dollars, so that a fall is a loss against the dollar.
+
+A series is used from the first day after which every block of 1,000 days has fewer than 5\% zero changes. This removes managed currencies and prices that are recorded without change from day to day. It also has to leave at least 5,000 days for forecasts and no gap longer than 14 days. The Danish krone passes these tests and was left out because it is tied to the euro. Figure~\ref{fig:mdata} shows the result. We rank the markets by depth, which is the rank by years of forecasts plus the rank by the number of falls of 20\% or more, and show the paths of the four deepest equity indices, the three deepest currencies and the deepest commodity. These rules were set before any diversity was computed.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.86\linewidth]{figures/markets_data.pdf}
+\caption{Days for which forecasts can be made. The number counts separate falls of 20\% or more from a peak. Seven more candidates leave no days for forecasts under the rules and are not shown.}\label{fig:mdata}
+\end{figure}
+
+\subsection{Paths and volatile days}
+Figure~\ref{fig:mpaths} shows monthly diversity in the eight deepest markets. Diversity with equal weights jumps in most of the shaded months, in which volatility is highest, and evidence-weighted diversity tends to fall. Equal-weight diversity can also stay high in the calm years after a crisis, as for the NASDAQ 100 from 2003 to 2006, because models with a long memory still expect the earlier volatility. Autumn 2008 to early 2009 is among the three highest episodes of equal-weight diversity in 20 of the 25 markets.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{figures/markets_paths.pdf}
+\caption{Monthly mean diversity with equal weights and with evidence weights in the eight deepest markets. Shaded months are the 5\% with the highest volatility.}\label{fig:mpaths}
+\end{figure}
+
+The asymmetric GARCH model has the largest average weight in all ten equity indices. In currencies the weights are more even. Of the 2,598 yearly GARCH fits, 93 end at the limit where a shock to volatility never fades, most of them for the Swiss franc and the pound.
+
+\subsection{Later falls}
+Figure~\ref{fig:mfalls} gives the partial rank correlation between diversity and the largest fall over the next 21 days, with current volatility held fixed. Observations are 21 days apart, and the intervals come from a bootstrap with blocks of 12 observations. If low diversity came before larger falls the points would lie to the left of zero, and no interval does. Two of the 25 intervals for evidence weights and one of the 25 for equal weights lie to the right.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.74\linewidth]{figures/markets_falls.pdf}
+\caption{Diversity and the largest fall in the next 21 days, given volatility, with 95\% intervals. Filled points have intervals that exclude zero.}\label{fig:mfalls}
+\end{figure}
 
 \section{Crosswalk of manuscript results and their mathematical support}
 The following table identifies every theoretical claim in the main paper with its full mathematical support in this supplement. The counterexamples show where the results stop.

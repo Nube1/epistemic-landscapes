@@ -5,6 +5,8 @@ type: software
 authors:
   - family-names: Mahomane
     given-names: "Ronald R."
-version: 1.1.0
+  - family-names: Mahlangu
+    given-names: Johnny
+version: 1.1.1
 date-released: 2026-12-29
 repository-code: "https://github.com/Nube1/epistemic-landscapes"

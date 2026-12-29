@@ -45,8 +45,11 @@ class Output:
         fig.savefig(self.figures / f"{name}.pdf", metadata={"CreationDate": None})
         plt.close(fig)
 
-    def picture(self, fig, name):
+    def picture(self, fig, name, paper=False):
+        """A graph for analysis/, and with paper=True also a PDF for the paper or its supplement."""
         self.pictures.mkdir(parents=True, exist_ok=True)
         fig.tight_layout()
+        if paper:
+            fig.savefig(self.figures / f"{name}.pdf", metadata={"CreationDate": None})
         fig.savefig(self.pictures / f"{name}.png", dpi=160, metadata={"Software": None})
         plt.close(fig)

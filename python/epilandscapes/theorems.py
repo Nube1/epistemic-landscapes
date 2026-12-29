@@ -479,7 +479,7 @@ def tightness(out, rows):
     ax[0].set_yticks(range(1, len(names) + 1), names)
     ax[0].set(xlabel="Value found / bound (1 means that the bound is reached)", xlim=(0, 1.04))
     ax[0].legend(loc="upper center", bbox_to_anchor=(0.5, 1.1))
-    out.picture(fig, "tightness")
+    out.picture(fig, "tightness", paper=True)
 
 
 def run(out):
