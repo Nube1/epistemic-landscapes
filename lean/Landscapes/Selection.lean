@@ -188,6 +188,23 @@ theorem selection_lowers_diversity [DecidableEq ι] {u : ι → ι → ℝ} {p z
   linarith
 
 omit [Fintype ι] [Nonempty ι] in
+/-- Theorem 11, first part: the change in diversity is twice the integral of the covariance along the path. -/
+theorem selection_identity {u : ι → ι → ℝ} {p : ι → ℝ} (z : ι → ℝ) (hsymm : ∀ i j, u i j = u j i) (hp : ∀ i, 0 < p i)
+    (h1 : ∑ i, p i = 1) :
+    diversity u (tilt p z 1) - diversity u p = 2 * ∫ s in (0:ℝ)..1, cov (tilt p z s) z (meanDist u (tilt p z s)) := by
+  have hc : ∀ i, Continuous fun s => tilt p z s i := fun i =>
+    continuous_iff_continuousAt.mpr fun s => (hasDerivAt_tilt hp z s i).continuousAt
+  have hcov : Continuous fun s => 2 * cov (tilt p z s) z (meanDist u (tilt p z s)) := by
+    unfold cov meanDist mean
+    refine continuous_const.mul (continuous_finset_sum _ fun i _ => ((hc i).mul (continuous_const.sub
+      (continuous_finset_sum _ fun j _ => (hc j).mul continuous_const))).mul
+      (continuous_finset_sum _ fun j _ => (hc j).mul continuous_const))
+  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt (a := 0) (b := 1)
+    (f := fun s => diversity u (tilt p z s)) (f' := fun s => 2 * cov (tilt p z s) z (meanDist u (tilt p z s)))
+    (fun s _ => hasDerivAt_diversity hsymm fun i => hasDerivAt_tilt hp z s i) (hcov.intervalIntegrable 0 1)
+  rw [intervalIntegral.integral_const_mul] at h
+  rw [h, tilt_zero h1]
+
 /-- The threshold as printed in the paper, with `κ = b / a`. -/
 theorem threshold_form {a b x : ℝ} (ha : 0 < a) (hb : 0 < b)
     (hx : (√(1 + 4 * (b / a) ^ 2) - 1) / (2 * (b / a)) ≤ x) : b * (1 - x ^ 2) ≤ a * x := by

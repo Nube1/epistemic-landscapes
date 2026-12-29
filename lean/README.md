@@ -23,7 +23,7 @@ almost-sure form hold on any probability space. Distances and weights are real n
 | Theorem 8, ultrametric form and duplicates | `exists_scale`, `IsScale.ultra`, `diversity_eq_integral`, `duplicate_invariance`, `diversity_mono` | Scale, Layers |
 | Theorem 9, joint stability of diversity | `hellinger_diversity_stability` | Scale |
 | Theorem 10, merge identity | `merge_identity`, `cross_pairs_scale`, `diversity_bounds` | Merge |
-| Theorem 11, selection and diversity | `selection_lowers_diversity`, `threshold_form` | Selection |
+| Theorem 11, selection and diversity | `selection_identity`, `selection_lowers_diversity`, `threshold_form` | Selection |
 | Theorem 12, dictionary replacement | `dictionary_replacement` | Scale |
 | Theorem 13, concavity | `diversity_concave`, `diversity_strictly_concave`, `concavity_identity` | Layers |
 | Theorem 14, feedback stability | `feedback_stability`, `unique_fixed_point`, `general_stable`, `general_unstable_above`, `general_unstable_below` | Dynamics, Feedback |

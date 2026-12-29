@@ -171,4 +171,5 @@ open Landscapes
 #print axioms Landscapes.leader_weight_mono
 #print axioms Landscapes.cov_neg_of_leader
 #print axioms Landscapes.selection_lowers_diversity
+#print axioms Landscapes.selection_identity
 #print axioms Landscapes.threshold_form
